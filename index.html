@@ -95,7 +95,58 @@
             align-items: center;
             gap: 6px;
             font-size: 0.88rem;
-        }
+        $('r-max').textContent=P.pts;$('r-in').max=P.pts;if(rVal>P.pts)rVal=Math.max(1,P.pts);if(rVal<1)rVal=1;$('r-in').value=rVal;
+  $('a-stat').textContent=`Rozegrane: ${P.g} | Wygrane: ${P.w} | Rekord samolotów: ${P.rec.p} | Rekord celownika: ${P.rec.s}`;
+  $('a-list').innerHTML=[['🥇 Pierwszy Triumf (1 wygrana)',P.w>=1],['💰 Złoty Kolekcjoner (250+ pkt)',P.pts>=250],['👑 Król Arkady (500+ pkt)',P.pts>=500],['✈️ As Przestworzy (10+ samolotów)',P.rec.p>=10],['🛩️ Strzelec Wyborowy (5+ w celowniku)',P.rec.s>=5]].map(x=>`<div style="padding:9px;margin:5px 0;border:1px solid ${x[1]?'#d4af37':'#333'};border-radius:8px;opacity:${x[1]?1:.4}">${x[0]}</div>`).join('');
+  $('t-hist').innerHTML=P.h.length?P.h.slice(0,15).map(x=>`<tr><td>${x.n}</td><td>${x.r}</td><td style="color:${x.c};font-weight:700">${x.d}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--mut)">Brak rozegranych gier.</td></tr>';
+  let rk=[{n:'ZłotyTygrys',l:8,p:1420},{n:'AsPik_PL',l:6,p:980},{n:'VegasQueen',l:5,p:760},{n:'NocnyJastrząb',l:4,p:540},{n:'KrupierPro',l:3,p:390},{n:P.nick+' (Ty)',l:Math.floor(P.xp/200)+1,p:P.pts}].sort((a,b)=>b.p-a.p);
+  $('t-rank').innerHTML=rk.map((x,i)=>`<tr style="${x.n.includes('(Ty)')?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${x.n}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
+}
+function setR(v){if(P.pts<=0)return;rVal=Math.min(Math.max(1,v||1),P.pts);$('r-in').value=rVal}
+function setNick(){let n=prompt('Twój nick:',P.nick);if(n&&n.trim()){P.nick=n.trim().slice(0,16);save()}}
+function openAdm(){$('adm').style.display='flex';$('adm-1').style.display=admOk?'none':'block';$('adm-2').style.display=admOk?'block':'none'}
+function chkAdm(){if($('adm-p').value.trim()==='kupa5567'){admOk=true;beep(780);openAdm();msg('Odblokowano Panel Admina!')}else{beep(220,'sawtooth');msg('Błędne hasło!')}}
+function go(id,b){back();document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));$('s-'+id).classList.add('act');b.classList.add('act');ui()}
+function back(){clearInterval(tmr);cancelAnimationFrame(raf);$('arena').style.display='none';$('lobby').style.display='grid'}
+function end(n,w,d,r,tr){P.g++;P.xp+=w?40:15;if(w){P.w++;beep(780)}else beep(240,'sawtooth');if(tr)P.trn+=d;else P.pts=Math.max(0,P.pts+d);P.h.unshift({n,r,d:tr?`+${d} tren.`:(d>=0?`+${d} pkt`:`${d} pkt`),c:tr?'#38bdf8':(d>=0?'#10b981':'#ef4444')});save()}
+function okR(){if(P.pts<rVal||rVal<1){msg('Za mało punktów!');return false}return true}
+function play(t){
+  beep(520);$('lobby').style.display='none';$('arena').style.display='block';$('r-box').style.display=(t==='free'||t==='sniper')?'none':'flex';
+  const st=$('stage');
+  if(t==='planes'){$('a-title').textContent='✈️ Podniebny Łowca';st.innerHTML='<p>Traf 10 celów w 15 sekund!</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runPl()">Start Gry</button>'}
+  else if(t==='sniper'){$('a-title').textContent='🛩️ Celownik (Trening)';st.innerHTML='<p style="text-align:center">Przesuwaj celownik palcem/myszą po radarze i klikaj <b>OGIEŃ!</b><br><small style="color:var(--blu)">Punkty treningowe nie liczą się do gier z ryzykiem.</small></p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runSn()">Start Treningu</button>'}
+  else if(t==='dice'){let g=Math.floor(7+Math.random()*4);$('a-title').textContent='🎲 Złote Kości';st.innerHTML=`<p>Wyrzuć sumę <b>${g} lub więcej</b>!</p><div style="display:flex;gap:16px;margin:16px"><div class="die">?</div><div class="die">?</div></div><button class="btn" style="max-width:210px" onclick="if(okR()){let a=Math.ceil(Math.random()*6),b=Math.ceil(Math.random()*6),s=a+b,w=s>=${g};if(s>P.rec.d)P.rec.d=s;end('Złote Kości',w,w?rVal:-rVal,'Suma '+s);st.innerHTML='<div style=display:flex;gap:16px;margin:12px><div class=die>'+a+'</div><div class=die>'+b+'</div></div><h3>Wynik: '+s+' ('+(w?'+'+rVal:'-'+rVal)+' pkt)</h3>'}">Rzuć Kośćmi</button>`}
+  else if(t==='guess'){$('a-title').textContent='🔢 Szyfr Sejfu';st.innerHTML='<p>Odgadnij liczbę 1–50 w 5 próbach</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runGs()">Start Gry</button>'}
+  else if(t==='target'){$('a-title').textContent='🎯 Mistrz Tarczy';st.innerHTML='<p>Dotknij tarczę, gdy celownik będzie w środku (min. 70 pkt)</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runTg()">Start Gry</button>'}
+  else{let a=11+Math.floor(Math.random()*22),b=6+Math.floor(Math.random()*16);$('a-title').textContent='⚡ Szybkie Wyzwanie (+15 pkt)';st.innerHTML=`<h3>Ile to jest: ${a} + ${b} ?</h3><input id="mi" type="number" style="margin:12px;width:110px;text-align:center"><button class="btn" style="max-width:170px" onclick="if(+$('mi').value===${a+b}){end('Wyzwanie',1,15,'OK (+15 pkt)');st.innerHTML='<h3 style=color:var(--grn)>Brawo! +15 pkt</h3>'}else{end('Wyzwanie',0,0,'Błąd');st.innerHTML='<h3>Błędna odpowiedź!</h3>'}">Sprawdź</button>`}
+}
+function runPl(){
+  if(!okR())return;let h=0,tl=15,r=rVal;$('stage').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between"><span>Trafienia: <b id="ph">0</b>/10</span><span style="color:var(--red)">Czas: <b id="pt">15</b>s</span></div><div id="ps" class="sky" style="margin-top:8px"></div>`;
+  let sp=setInterval(()=>{let e=document.createElement('div');e.textContent=['✈️','🛩️','🚁'][Math.floor(Math.random()*3)];e.style.cssText=`position:absolute;font-size:2.1rem;cursor:pointer;left:${Math.random()*80}%;top:${Math.random()*75}%`;e.onpointerdown=()=>{beep(820);h++;$('ph').textContent=h;e.remove()};$('ps').appendChild(e);setTimeout(()=>e.remove(),1250)},650);
+  tmr=setInterval(()=>{tl--;$('pt').textContent=tl;if(tl<=0){clearInterval(sp);clearInterval(tmr);let w=h>=10;if(h>P.rec.p)P.rec.p=h;end('Podniebny Łowca',w,w?r:-r,h+' trafień');$('stage').innerHTML=`<h3 style="color:${w?'var(--grn)':'var(--red)'}">Wynik: ${h} (${w?'+'+r:'-'+r} pkt)</h3><button class="btn" style="max-width:180px;margin-top:12px" onclick="play('planes')">Jeszcze raz</button>`}},1000);
+}
+function runSn(){
+  let h=0,tl=20;$('stage').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--blu)">Trafienia: <b id="sh">0</b></span><span>Czas: <b id="st">20</b>s</span></div><div id="sk" class="sky"><div id="sp" style="position:absolute;font-size:2.1rem;transform:translate(-50%,-50%)">✈️</div><div id="sr" class="ret"></div></div><button id="sf" class="btn" style="max-width:190px;margin-top:10px;background:#ef4444;color:#fff">🔥 OGIEŃ!</button>`;
+  let rx=120,ry=100,px=40,py=50,vx=2.6,vy=1.7,sk=$('sk');
+  sk.onpointermove=sk.onpointerdown=e=>{let rc=sk.getBoundingClientRect();rx=Math.max(20,Math.min(sk.clientWidth-20,e.clientX-rc.left));ry=Math.max(20,Math.min(sk.clientHeight-20,e.clientY-rc.top))};
+  function lp(){px+=vx;py+=vy;if(px<22||px>sk.clientWidth-22)vx=-vx;if(py<22||py>sk.clientHeight-22)vy=-vy;$('sp').style.left=px+'px';$('sp').style.top=py+'px';$('sr').style.left=rx+'px';$('sr').style.top=ry+'px';raf=requestAnimationFrame(lp)}lp();
+  $('sf').onpointerdown=()=>{beep(200,'sawtooth',.08);if(Math.hypot(rx-px,ry-py)<42){beep(850);h++;$('sh').textContent=h;msg('💥 Trafiony! (+10 tren.)');px=30+Math.random()*(sk.clientWidth-60);py=30+Math.random()*(sk.clientHeight-60)}else msg('Pudło!')};
+  tmr=setInterval(()=>{tl--;$('st').textContent=tl;if(tl<=0){cancelAnimationFrame(raf);clearInterval(tmr);if(h>P.rec.s)P.rec.s=h;end('Celownik',h>0,h*10,h+' trafień',true);$('stage').innerHTML=`<h3 style="color:var(--blu)">Koniec! +${h*10} pkt treningowych</h3><button class="btn" style="max-width:180px;margin-top:12px" onclick="play('sniper')">Jeszcze raz</button>`}},1000);
+}
+function runGs(){
+  if(!okR())return;let s=Math.ceil(Math.random()*50),pr=0,r=rVal;$('stage').innerHTML=`<p id="gh" style="color:var(--gold2)">Zgadnij liczbę 1–50 (Próba 1/5)</p><input id="gi" type="number" style="margin:12px;width:110px;text-align:center"><button id="gb" class="btn" style="max-width:160px">Sprawdź</button>`;
+  $('gb').onclick=()=>{let v=+$('gi').value;if(v<1||v>50)return;pr++;if(v===s){end('Szyfr Sejfu',1,r,'W '+pr+' próbie');$('stage').innerHTML=`<h3 style="color:var(--grn)">🔓 Otwarte! Kod: ${s} (+${r} pkt)</h3>`}else if(pr>=5){end('Szyfr Sejfu',0,-r,'Kod '+s);$('stage').innerHTML=`<h3 style="color:var(--red)">🔒 Koniec! Kod to ${s} (-${r} pkt)</h3>`}else{$('gh').textContent=(v<s?'⬆️ ZA MAŁO!':'⬇️ ZA DUŻO!')+` (Próba ${pr+1}/5)`;$('gi').value=''}};
+}
+function runTg(){
+  if(!okR())return;let a=0,r=rVal;$('stage').innerHTML=`<div id="tb" style="width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#ef4444 20%,#f9e29c 21%,#f9e29c 50%,#121d3b 51%);position:relative;cursor:pointer"><div id="ta" style="width:20px;height:20px;border:3px solid #10b981;border-radius:50%;position:absolute;transform:translate(-50%,-50%)"></div></div>`;
+  function lp(){a+=.06;let rad=85*Math.sin(a*.7);$('ta').style.left=(105+Math.cos(a)*rad)+'px';$('ta').style.top=(105+Math.sin(a)*rad)+'px';raf=requestAnimationFrame(lp)}lp();
+  $('tb').onpointerdown=()=>{cancelAnimationFrame(raf);let d=Math.hypot(parseFloat($('ta').style.left)-105,parseFloat($('ta').style.top)-105),pts=Math.max(0,Math.round(100-d));let w=pts>=70;if(pts>P.rec.t)P.rec.t=pts;end('Mistrz Tarczy',w,w?r:-r,pts+' pkt');$('stage').innerHTML=`<h3 style="color:${w?'var(--grn)':'var(--red)'}">Wynik: ${pts} pkt (${w?'+'+r:'-'+r} pkt)</h3>`};
+}
+ui();
+</script>
+</body>
+</html>
+                  
 
         .stat-pill span.gold { color: var(--gold-light); font-weight: 700; }
         .stat-pill span.blue { color: var(--accent-blue); font-weight: 700; }
