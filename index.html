@@ -42,6 +42,9 @@ table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1
 .cs-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--gold2);box-shadow:0 0 10px var(--gold);z-index:5;transform:translateX(-50%)}
 .cs-strip{display:flex;height:100%;will-change:transform}
 .cs-item{min-width:104px;height:100%;border-right:1px solid #ffffff15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;padding:4px;text-align:center}
+.slot-row{display:flex;gap:12px;margin:14px 0}
+.reel{width:72px;height:82px;background:#070c18;border:3px solid var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:inset 0 0 14px #000}
+.coin{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--gold2),var(--gold));color:#060913;font-weight:900;font-size:1.35rem;display:flex;align-items:center;justify-content:center;border:4px solid #fff5;margin:12px auto;transition:transform .8s ease}
 .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
 .mbox{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:20px;width:100%;max-width:360px}
 #toast{position:fixed;bottom:14px;right:14px;background:var(--navy);border:1px solid var(--gold);padding:10px 14px;border-radius:10px;font-size:.86rem;display:none;z-index:100}
@@ -73,6 +76,8 @@ table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1
 <div class="wrap">
   <div id="s-games" class="sec act">
     <div id="lobby" class="grid">
+      <div class="card"><div><h3>🎰 Automat 777</h3><p>Zakręć 3 bębnami! Trzy takie same symbole dają od x3 aż do x50 (777)!</p></div><button class="btn" onclick="play('slots')">Zagraj</button></div>
+      <div class="card"><div><h3>🪙 Orzeł czy Reszka</h3><p>Wybierz stronę złotej monety i rzuć — wygrana x2!</p></div><button class="btn" onclick="play('coin')">Zagraj</button></div>
       <div class="card"><div><h3>🃏 Szybki Poker (5 Kart)</h3><p>Wymień karty i ułóż min. Dwie Pary (x2) aż do Pokera (x50)!</p></div><button class="btn" onclick="play('poker')">Zagraj</button></div>
       <div class="card"><div><h3>🎡 Złote Koło</h3><p>Wpisz stawkę, wybierz Czerwony lub Czarny i zakręć kołem!</p></div><button class="btn" onclick="play('wheel')">Zagraj</button></div>
       <div class="card"><div><h3>✈️ Podniebny Łowca</h3><p>Trudne wyzwanie: zestrzel 14 celów w 13 sekund!</p></div><button class="btn" onclick="play('planes')">Zagraj</button></div>
@@ -94,8 +99,8 @@ table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1
 
   <div id="s-cases" class="sec">
     <div class="card" style="margin-bottom:14px">
-      <h3>🎁 Dzienne Skrzynie za Wygrane</h3>
-      <p>Skrzynki odblokowują się za sumę wygranych punktów w jednym dniu. Dzisiejsze wygrane: <b id="d-won" style="color:var(--gold2)">0</b> pkt</p>
+      <h3>🎁 Skrzynie CS (Zadania Dzienne + Sklep)</h3>
+      <p>Skrzynki odblokowują się za sumę wygranych w jednym dniu (Zwykłą możesz też kupić za 100 000 pkt). Dzisiejsze wygrane: <b id="d-won" style="color:var(--gold2)">0</b> pkt</p>
     </div>
     <div id="case-arena" style="display:none;margin-bottom:14px" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="ca-title">Otwieranie Skrzyni</h3><button class="btn-s" onclick="$('case-arena').style.display='none'">Zamknij</button></div>
@@ -105,59 +110,98 @@ table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1
     <div class="grid" id="cases-grid"></div>
   </div>
 
-  <div id="s-rank" class="sec"><div class="card"><h3>🏆 TOP 10 Graczy</h3><table><thead><tr><th>#</th><th>Gracz</th><th>Poziom</th><th>Punkty</th></tr></thead><tbody id="t-rank"></tbody></table></div></div>
+  <div id="s-rank" class="sec"><div class="card"><h3>🏆 TOP 15 Graczy (Online)</h3><table><thead><tr><th>#</th><th>Gracz</th><th>Poziom</th><th>Punkty</th></tr></thead><tbody id="t-rank"></tbody></table></div></div>
   <div id="s-ach" class="sec"><div class="card"><h3>🎖️ Statystyki i Odznaki</h3><p id="a-stat" style="color:var(--mut)"></p><div id="a-list" style="margin-top:10px"></div></div></div>
   <div id="s-hist" class="sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>📜 Historia</h3><button class="btn-s" onclick="if(P.pts<20){P.pts+=50;save();msg('+50 pkt!')}else msg('Dostępne poniżej 20 pkt')">🆘 +50 pkt</button></div><table><thead><tr><th>Gra</th><th>Wynik</th><th>Zmiana</th></tr></thead><tbody id="t-hist"></tbody></table></div></div>
 </div>
 
 <div id="adm" class="modal"><div class="mbox">
   <div style="display:flex;justify-content:space-between;margin-bottom:12px"><h3>🛡️ Panel Admina</h3><button onclick="$('adm').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
-  <div id="adm-1"><input type="password" id="adm-p" placeholder="Hasło..." style="width:100%;margin-bottom:10px"><button class="btn" onclick="chkAdm()">Odblokuj</button></div>
+  <div id="adm-1"><input type="password" id="adm-p" placeholder="Wpisz hasło lub kod..." style="width:100%;margin-bottom:10px"><button class="btn" onclick="chkAdm()">Zatwierdź</button></div>
   <div id="adm-2" style="display:none"><input type="number" id="adm-v" value="1000" style="width:100%;margin-bottom:10px;font-weight:700;color:var(--gold2)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" onclick="P.pts+=Math.max(0,+$('adm-v').value);save();msg('Dodano!')">+ Dodaj</button><button class="btn-s" onclick="P.pts=Math.max(0,+$('adm-v').value);save();msg('Ustawiono!')">Ustaw</button></div></div>
 </div></div>
 <div id="toast"></div>
 <script>
 const TODAY=new Date().toISOString().slice(0,10);
-let P=JSON.parse(localStorage.getItem('ca_v8')||'null')||{nick:'Gracz_'+Math.floor(100+Math.random()*900),pts:100,trn:0,xp:0,w:0,g:0,rec:{p:0,s:0},h:[],day:TODAY,dayWon:0,claimed:{}};
+const API_URL='https://npoint.io';
+let P=JSON.parse(localStorage.getItem('ca_v9')||'null')||{uid:'u_'+Math.random().toString(36).slice(2,9),nick:'Gracz_'+Math.floor(100+Math.random()*900),pts:100,trn:0,xp:0,w:0,g:0,rec:{p:0,s:0},h:new Array(),day:TODAY,dayWon:0,claimed:{}};
+if(!P.uid)P.uid='u_'+Math.random().toString(36).slice(2,9);
 if(P.day!==TODAY){P.day=TODAY;P.dayWon=0;P.claimed={}}
-let tmr=null,raf=null,admOk=false,snd=true,actx=null,wCol='red',wDeg=0,wSpin=false,cSpin=false,pkDeck=[],pkHand=[],pkHold=[0,0,0,0,0],pkBet=0;
+let tmr=null,raf=null,admOk=false,snd=true,actx=null,wCol='red',wDeg=0,wSpin=false,cSpin=false,sSpin=false,cPick='ORZEŁ',cDeg=0,pkDeck=new Array(),pkHand=new Array(),pkHold=new Array(),pkBet=0;
 const $=id=>document.getElementById(id);
 
 function beep(f,t='triangle',d=.14,dl=0){if(!snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.13,actx.currentTime+dl);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dl+d);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+dl);o.stop(actx.currentTime+dl+d)}catch(e){}}
 function fxWin(){beep(523,'triangle',.14,0);beep(659,'triangle',.14,.12);beep(784,'triangle',.25,.24);beep(1046,'triangle',.35,.36);let L=$('fx-layer'),cols=['#ffd700','#10b981','#38bdf8','#f43f5e','#a855f7'];for(let i=0;i<36;i++){let d=document.createElement('div');let a=Math.random()*Math.PI*2,dist=80+Math.random()*160;d.style.cssText=`position:fixed;left:50%;top:45%;width:9px;height:9px;border-radius:50%;background:${cols[i%5]};transition:all .9s ease-out`;L.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(0)`;d.style.opacity='0'});setTimeout(()=>d.remove(),950)}}
 function fxLose(){beep(310,'sawtooth',.2,0);beep(260,'sawtooth',.2,.18);beep(190,'sawtooth',.38,.36);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');let L=$('fx-layer');for(let i=0;i<14;i++){let d=document.createElement('div');d.textContent='💔';d.style.cssText=`position:fixed;left:${10+Math.random()*80}%;top:-20px;font-size:1.4rem;transition:all 1.1s ease-in`;L.appendChild(d);requestAnimationFrame(()=>{d.style.top='95%';d.style.opacity='0'});setTimeout(()=>d.remove(),1150)}}
 function msg(t){let e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2800)}
-function save(){try{localStorage.setItem('ca_v8',JSON.stringify(P))}catch(e){}ui()}
-
+function save(){try{localStorage.setItem('ca_v9',JSON.stringify(P))}catch(e){}ui();renderOnlineRank(true)}
 const CASES=[
   {id:'c1',name:'📦 Zwykła Skrzynia',req:500,c:'#3b82f6',loot:[{n:'10 pkt',v:10,c:'#64748b',w:4500},{n:'25 pkt',v:25,c:'#3b82f6',w:3000},{n:'50 pkt',v:50,c:'#3b82f6',w:1800},{n:'100 pkt',v:100,c:'#8b5cf6',w:600},{n:'250 pkt',v:250,c:'#ec4899',w:100}]},
   {id:'c2',name:'💠 Elitarna Skrzynia',req:10000,c:'#a855f7',loot:[{n:'100 pkt',v:100,c:'#3b82f6',w:4200},{n:'500 pkt',v:500,c:'#8b5cf6',w:3200},{n:'1 500 pkt',v:1500,c:'#ec4899',w:1800},{n:'5 000 pkt',v:5000,c:'#ef4444',w:700},{n:'15 000 pkt',v:15000,c:'#f59e0b',w:100}]},
   {id:'c3',name:'👑 Legendarna Skrzynia',req:1000000,c:'#f59e0b',loot:[{n:'5 pkt (Pech!)',v:5,c:'#64748b',w:3500},{n:'15 pkt (Pech!)',v:15,c:'#64748b',w:2500},{n:'25 000 pkt',v:25000,c:'#8b5cf6',w:2500},{n:'100 000 pkt',v:100000,c:'#ec4899',w:1200},{n:'500 000 pkt',v:500000,c:'#ef4444',w:299},{n:'★ 1 000 000 ★',v:1000000,c:'#f59e0b',w:1}]}
 ];
 
+async function renderOnlineRank(pushMe=false){
+  try{
+    let r=await fetch(API_URL+'?t='+Date.now(),{cache:'no-store'});
+    let list=await r.json();
+    if(!Array.isArray(list))list=new Array();
+    if(pushMe){
+      list=list.filter(x=>x && x.id && x.id!==P.uid);
+      list.push({id:P.uid,n:P.nick,l:Math.floor(P.xp/200)+1,p:P.pts});
+      list.sort((a,b)=>b.p-a.p);
+      list=list.slice(0,25);
+      await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
+    }else{list.sort((a,b)=>b.p-a.p)}
+    if(list.length>0){
+      $('t-rank').innerHTML=list.slice(0,15).map((x,i)=>`<tr style="${x.id===P.uid?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${x.n}${x.id===P.uid?' (Ty)':''}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
+    }
+  }catch(e){}
+}
+
 function ui(){
   $('u-nick').textContent=P.nick;$('u-pts').textContent=P.pts;$('u-trn').textContent=P.trn;$('u-lvl').textContent=Math.floor(P.xp/200)+1;$('r-max').textContent=P.pts;$('d-won').textContent=P.dayWon;
   $('a-stat').textContent=`Gry: ${P.g} | Wygrane: ${P.w} | Dzisiaj wygrano: ${P.dayWon} pkt`;
-  $('a-list').innerHTML=[['🥇 Pierwsza wygrana',P.w>=1],['💰 1 000+ punktów',P.pts>=1000],['👑 100 000+ punktów',P.pts>=100000],['✈️ 14+ celów w Łowcy',P.rec.p>=14]].map(x=>`<div style="padding:8px;margin:5px 0;border:1px solid ${x[1]?'#d4af37':'#333'};border-radius:8px;opacity:${x[1]?1:.4}">${x[0]}</div>`).join('');
+  $('a-list').innerHTML=[['🥇 Pierwsza wygrana',P.w>=1],['💰 1 000+ punktów',P.pts>=1000],['👑 100 000+ punktów',P.pts>=100000],['✈️ 14+ celów w Łowcy',P.rec.p>=14]].map(x=>`<div style="padding:8px;margin:5px 0;border:1px solid ${x?'#d4af37':'#333'};border-radius:8px;opacity:${x?1:.4}">${x}</div>`).join('');
   $('t-hist').innerHTML=P.h.slice(0,15).map(x=>`<tr><td>${x.n}</td><td>${x.r}</td><td style="color:${x.c};font-weight:700">${x.d}</td></tr>`).join('');
-  let rk=[{n:P.nick+' (Ty)',l:Math.floor(P.xp/200)+1,p:P.pts}];
-
-  $('t-rank').innerHTML=rk.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
-  $('cases-grid').innerHTML=CASES.map(c=>{let done=P.claimed[c.id],ok=P.dayWon>=c.req&&!done;return `<div class="card" style="border-color:${c.c}"><div><h3>${c.name}</h3><p>Wymagane wygrane dzisiaj: <b>${c.req.toLocaleString()} pkt</b></p></div><button class="btn" ${ok?'':'disabled'} onclick="openCS('${c.id}')">${done?'✅ Odebrano dzisiaj':(ok?'🔑 OTWÓRZ SKRZYNIĘ':`Brakuje ${(c.req-P.dayWon).toLocaleString()} pkt`)}</button></div>`}).join('');
+  $('cases-grid').innerHTML=CASES.map(c=>{let done=P.claimed[c.id],ok=P.dayWon>=c.req&&!done;let buyBtn=(c.id==='c1')?`<button class="btn-s" style="width:100%;margin-top:6px" onclick="buyBasicCS()">🛒 Kup i otwórz (100 000 pkt)</button>`:'';return `<div class="card" style="border-color:${c.c}"><div><h3>${c.name}</h3><p>Dzienne wygrane: <b>${c.req.toLocaleString()} pkt</b></p></div><div><button class="btn" ${ok?'':'disabled'} onclick="openCS('${c.id}')">${done?'✅ Odebrano dzisiaj':(ok?'🔑 OTWÓRZ DARMOWĄ':`Brakuje ${(c.req-P.dayWon).toLocaleString()} pkt`)}</button>${buyBtn}</div></div>`}).join('');
 }
 
 function getBet(){let v=Math.floor(+$('r-in').value);if(!v||v<1){msg('Wpisz poprawną stawkę (np. 67)!');return 0}if(v>P.pts){msg(`Masz tylko ${P.pts} pkt!`);return 0}return v}
 function setNick(){let n=prompt('Twój nick:',P.nick);if(n&&n.trim()){P.nick=n.trim().slice(0,16);save()}}
 function openAdm(){$('adm').style.display='flex';$('adm-1').style.display=admOk?'none':'block';$('adm-2').style.display=admOk?'block':'none'}
-function chkAdm(){if($('adm-p').value.trim()==='kupa5567'){admOk=true;openAdm();msg('Odblokowano Admina!')}else msg('Złe hasło!')}
-function go(id,b){back();document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));$('s-'+id).classList.add('act');b.classList.add('act');ui()}
-function back(){clearInterval(tmr);cancelAnimationFrame(raf);wSpin=false;$('arena').style.display='none';$('lobby').style.display='grid'}
+function chkAdm(){
+  let v=$('adm-p').value.trim();
+  if(v==='kupa67'){
+    $('adm').style.display='none';$('adm-p').value='';
+    go('cases',document.querySelectorAll('.tab'));
+    let was=P.claimed['c3'];P.claimed['c3']=false;
+    let oldReq=CASES.req;CASES.req=0;
+    openCS('c3');
+    CASES.req=oldReq;P.claimed['c3']=was;save();
+    msg('👑 Kod kupa67: Otwierasz Legendarną Skrzynię!');
+    return;
+  }
+  if(v==='kupa5567'){admOk=true;openAdm();msg('Odblokowano Admina!')}else msg('Złe hasło!');
+}
+function go(id,b){back();document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));$('s-'+id).classList.add('act');b.classList.add('act');ui();if(id==='rank')renderOnlineRank(true)}
+function back(){clearInterval(tmr);cancelAnimationFrame(raf);wSpin=false;sSpin=false;$('arena').style.display='none';$('lobby').style.display='grid'}
 function end(n,w,d,r,tr){P.g++;P.xp+=w?45:15;if(w){P.w++;fxWin()}else if(!tr){fxLose()}if(tr)P.trn+=d;else{P.pts=Math.max(0,P.pts+d);if(d>0)P.dayWon+=d}P.h.unshift({n,r,d:tr?`+${d} tren.`:(d>=0?`+${d} pkt`:`${d} pkt`),c:tr?'#38bdf8':(d>=0?'#10b981':'#ef4444')});save()}
+
+function buyBasicCS(){
+  if(cSpin)return;
+  if(P.pts<100000){msg('Potrzebujesz 100 000 pkt!');return}
+  P.pts-=100000;save();
+  let was=P.claimed['c1'];P.claimed['c1']=false;
+  let oldReq=CASES.req;CASES.req=0;
+  openCS('c1');
+  CASES.req=oldReq;P.claimed['c1']=was;save();
+}
 
 function openCS(id){
   if(cSpin)return;let cs=CASES.find(x=>x.id===id);if(!cs||P.dayWon<cs.req||P.claimed[id])return;
   cSpin=true;P.claimed[id]=true;save();$('case-arena').style.display='block';$('ca-title').textContent=cs.name;$('cs-res').textContent='Losowanie...';
-  const pick=()=>{let r=Math.random()*10000,s=0;for(let x of cs.loot){s+=x.w;if(r<s)return x}return cs.loot[0]};
+  const pick=()=>{let r=Math.random()*10000,s=0;for(let x of cs.loot){s+=x.w;if(r<s)return x}return cs.loot};
   let win=pick(),html='';for(let i=0;i<45;i++){let it=(i===38)?win:pick();html+=`<div class="cs-item" style="border-bottom:5px solid ${it.c};background:linear-gradient(180deg,transparent,${it.c}33)"><span>🎁</span><span style="color:#fff">${it.n}</span></div>`}
   let st=$('cs-st');st.style.transition='none';st.style.transform='translateX(0px)';st.innerHTML=html;
   let off=(38*104)+52-(st.parentElement.clientWidth/2)+(Math.random()*50-25);
@@ -168,7 +212,9 @@ function openCS(id){
 function play(t){
   $('lobby').style.display='none';$('arena').style.display='block';$('r-box').style.display=(t==='free'||t==='sniper')?'none':'flex';
   const st=$('stage');
-  if(t==='poker'){$('a-title').textContent='🃏 Szybki Poker (5 Kart)';st.innerHTML='<p style="text-align:center">Wpisz stawkę i rozdaj karty. Wygrywa min. Dwie Pary (x2)!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="dealPoker()">Rozdaj Karty</button>'}
+  if(t==='slots'){$('a-title').textContent='🎰 Automat 777';st.innerHTML=`<div class="slot-row"><div id="sl1" class="reel">7️⃣</div><div id="sl2" class="reel">7️⃣</div><div id="sl3" class="reel">7️⃣</div></div><p style="font-size:.82rem;color:var(--mut);margin-bottom:10px">🍒x3 | 🍋x5 | 🔔x10 | 💎x15 | 7️⃣x50</p><button class="btn" style="max-width:220px" onclick="spinSlots()">POCIĄGNIJ DŹWIGNIĘ</button>`}
+  else if(t==='coin'){$('a-title').textContent='🪙 Orzeł czy Reszka (x2)';cPick='ORZEŁ';st.innerHTML=`<div id="cn" class="coin" style="transform:rotateY(${cDeg}deg)">ORZEŁ</div><div style="display:flex;gap:12px;margin:10px 0"><button id="b-orz" class="c-btn sel" style="background:#b45309" onclick="cPick='ORZEŁ';$('b-orz').classList.add('sel');$('b-res').classList.remove('sel')">🦅 ORZEŁ</button><button id="b-res" class="c-btn" style="background:#334155" onclick="cPick='RESZKA';$('b-res').classList.add('sel');$('b-orz').classList.remove('sel')">🪙 RESZKA</button></div><button class="btn" style="max-width:220px" onclick="flipCoin()">RZUĆ MONETĄ</button>`}
+  else if(t==='poker'){$('a-title').textContent='🃏 Szybki Poker (5 Kart)';st.innerHTML='<p style="text-align:center">Wpisz stawkę i rozdaj karty. Wygrywa min. Dwie Pary (x2)!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="dealPoker()">Rozdaj Karty</button>'}
   else if(t==='wheel'){$('a-title').textContent='🎡 Złote Koło';wCol='red';st.innerHTML=`<div class="wheel-wrap"><div class="pointer"></div><div id="whl" class="wheel" style="transform:rotate(${wDeg}deg)"></div></div><div style="display:flex;gap:12px;margin:10px 0"><button id="cb-red" class="c-btn sel" style="background:#ef4444" onclick="wCol='red';$('cb-red').classList.add('sel');$('cb-blk').classList.remove('sel')">🔴 CZERWONY</button><button id="cb-blk" class="c-btn" style="background:#111827" onclick="wCol='black';$('cb-blk').classList.add('sel');$('cb-red').classList.remove('sel')">⚫ CZARNY</button></div><button class="btn" style="max-width:220px" onclick="spinWheel()">ZAKRĘĆ KOŁEM</button>`}
   else if(t==='planes'){$('a-title').textContent='✈️ Podniebny Łowca';st.innerHTML='<p>Traf minimum 14 celów w 13 sekund!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runPl()">Start</button>'}
   else if(t==='sniper'){$('a-title').textContent='🛩️ Celownik (Trening)';st.innerHTML='<p>Przesuwaj celownik i trafiaj lecący samolot!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runSn()">Start Treningu</button>'}
@@ -178,10 +224,36 @@ function play(t){
   else{let a=14+Math.floor(Math.random()*25),b=9+Math.floor(Math.random()*19);$('a-title').textContent='⚡ Wyzwanie (+15 pkt)';st.innerHTML=`<h3>${a} + ${b} = ?</h3><input id="mi" type="number" style="margin:10px;width:100px"><button class="btn" style="max-width:160px" onclick="if(+$('mi').value===${a+b}){end('Wyzwanie',1,15,'OK');st.innerHTML='<h3>+15 pkt!</h3>'}else st.innerHTML='<h3>Błąd!</h3>'">Sprawdź</button>`}
 }
 
+function spinSlots(){
+  if(sSpin)return;let b=getBet();if(!b)return;sSpin=true;P.pts-=b;save();
+  const syms=['🍒','🍒','🍒','🍋','🍋','🔔','💎','7️⃣'],mults={'🍒':3,'🍋':5,'🔔':10,'💎':15,'7️⃣':50};
+  let ticks=0,iv=setInterval(()=>{
+    ticks++;
+    $('sl1').textContent=syms[Math.floor(Math.random()*syms.length)];
+    $('sl2').textContent=syms[Math.floor(Math.random()*syms.length)];
+    $('sl3').textContent=syms[Math.floor(Math.random()*syms.length)];
+    beep(300+ticks*15,'sine',.05);
+    if(ticks>=18){
+      clearInterval(iv);sSpin=false;
+      let r1=$('sl1').textContent,r2=$('sl2').textContent,r3=$('sl3').textContent;
+      if(r1===r2&&r2===r3){let win=b*mults[r1];end('Automat 777',true,win,`${r1}${r2}${r3} (x${mults[r1]})`);msg(`🎉 JACKPOT ${r1}${r2}${r3}! +${win} pkt!`)}
+      else{end('Automat 777',false,0,`${r1}${r2}${r3}`);msg(`💥 Brak trójki (${r1}${r2}${r3})!`)}
+    }
+  },85);
+}
+
+function flipCoin(){
+  if(sSpin)return;let b=getBet();if(!b)return;sSpin=true;let pick=cPick;
+  let winSide=Math.random()<0.5?'ORZEŁ':'RESZKA';
+  cDeg+=1080+(winSide==='RESZKA'?180:0);
+  $('cn').style.transform=`rotateY(${cDeg}deg)`;
+  setTimeout(()=>{sSpin=false;$('cn').textContent=winSide;let w=(winSide===pick);end('Orzeł/Reszka',w,w?b:-b,`Wypadło: ${winSide}`);msg(w?`🎉 Wypadł ${winSide}! +${b} pkt!`:`💥 Wypadła ${winSide}! -${b} pkt`)},850);
+}
+
 function dealPoker(){
   let b=getBet();if(!b)return;pkBet=b;P.pts-=b;save();
   const suits=['♠','♥','♦','♣'],vals=[2,3,4,5,6,7,8,9,10,11,12,13,14],lbl={11:'J',12:'Q',13:'K',14:'A'};
-  pkDeck=[];suits.forEach(s=>vals.forEach(v=>pkDeck.push({s,v,t:(lbl[v]||v)+s,red:s==='♥'||s==='♦'})));
+  pkDeck=new Array();suits.forEach(s=>vals.forEach(v=>pkDeck.push({s,v,t:(lbl[v]||v)+s,red:s==='♥'||s==='♦'})));
   pkDeck.sort(()=>Math.random()-.5);pkHand=pkDeck.splice(0,5);pkHold=[0,0,0,0,0];renderPoker(false);
 }
 function renderPoker(done){
@@ -222,23 +294,10 @@ function runTg(){
   function lp(){a+=.08;let rad=82*Math.sin(a*.75);$('ta').style.left=(100+Math.cos(a)*rad)+'px';$('ta').style.top=(100+Math.sin(a)*rad)+'px';raf=requestAnimationFrame(lp)}lp();
   $('tb').onpointerdown=()=>{cancelAnimationFrame(raf);let d=Math.hypot(parseFloat($('ta').style.left)-100,parseFloat($('ta').style.top)-100),pts=Math.max(0,Math.round(100-d));let w=pts>=82;end('Tarcza',w,w?b:-b,pts+' pkt');$('stage').innerHTML=`<h3>Wynik: ${pts}/82 pkt (${w?'+'+b:'-'+b} pkt)</h3>`};
 }
-const API_URL='https://npoint.io';
-if(!P.uid)P.uid='u_'+Math.random().toString(36).slice(2,9);
-async function syncOnline(){
-  try{
-    let r=await fetch(API_URL),list=await r.json();
-    if(!Array.isArray(list))list=[];
-    list=list.filter(x=>x.id!==P.uid);
-    list.push({id:P.uid,n:P.nick,l:Math.floor(P.xp/200)+1,p:P.pts});
-    list.sort((a,b)=>b.p-a.p);list=list.slice(0,20);
-    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
-    $('t-rank').innerHTML=list.slice(0,10).map((x,i)=>`<tr style="${x.id===P.uid?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${x.n}${x.id===P.uid?' (Ty)':''}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
-  }catch(e){}
-}
-const _origSave=save;save=function(){_origSave();syncOnline()};
-syncOnline();
 
+setInterval(()=>renderOnlineRank(false),5000);
 ui();
+renderOnlineRank(true);
 </script>
 </body>
 </html>
