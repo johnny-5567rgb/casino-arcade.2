@@ -1,386 +1,244 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Casino Arcade — Ekskluzywna Strefa Zręcznościowa</title>
-    <style>
-        :root {
-            --bg-dark: #060913;
-            --bg-navy: #0d152b;
-            --bg-card: #121d3b;
-            --gold-primary: #d4af37;
-            --gold-light: #f9e29c;
-            --gold-dark: #997a15;
-            --text-main: #f4f6fb;
-            --text-muted: #94a3b8;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --accent-blue: #38bdf8;
-            --border-gold: rgba(212, 175, 55, 0.35);
-            --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.15);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Casino Arcade</title>
+<style>
+:root{--bg:#060913;--navy:#0d152b;--card:#121d3b;--gold:#d4af37;--gold2:#f9e29c;--txt:#f4f6fb;--mut:#94a3b8;--grn:#10b981;--red:#ef4444;--blu:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,var(--navy),var(--bg));color:var(--txt);min-height:100vh;overflow-x:hidden}
+header{background:#060913ee;border-bottom:1px solid #d4af3755;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:50}
+h1{color:var(--gold2);font-size:1.2rem;text-transform:uppercase;letter-spacing:1px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--card);border:1px solid #d4af3755;padding:5px 10px;border-radius:20px;font-size:.82rem}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060913;border:none;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;text-transform:uppercase}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-s{background:var(--card);border:1px solid var(--gold);color:var(--gold2);padding:6px 11px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.82rem}
+nav{display:flex;gap:6px;padding:10px 16px;background:#0d152baa;overflow-x:auto;border-bottom:1px solid #ffffff11}
+.tab{background:none;border:1px solid transparent;color:var(--mut);padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:700;white-space:nowrap}
+.tab.act{border-color:var(--gold);color:var(--gold2);background:#d4af3722}
+.wrap{max-width:1050px;margin:0 auto;padding:16px}
+.sec{display:none}.sec.act{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--card),#090f20);border:1px solid #d4af3755;border-radius:15px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.card h3{color:var(--gold2);font-size:1.08rem} .card p{color:var(--mut);font-size:.84rem}
+.stage{min-height:310px;background:#060913;border:1px solid #d4af3744;border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;margin-top:12px;user-select:none}
+.risk{background:#060913;border:1px solid #d4af3755;padding:10px 14px;border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+input{background:#060913;border:1px solid var(--gold);color:var(--txt);padding:8px 10px;border-radius:8px;font-size:1rem;outline:none}
+table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1px solid #ffffff11;text-align:left;font-size:.85rem} th{color:var(--gold)}
+.sky{width:100%;height:220px;background:radial-gradient(circle,#0d1b2a,#050a14);border:1px solid #38bdf866;border-radius:10px;position:relative;overflow:hidden;touch-action:none}
+.ret{position:absolute;width:48px;height:48px;border:3px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.wheel-wrap{position:relative;width:200px;height:200px;margin:8px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:5px solid var(--gold);background:conic-gradient(#ef4444 0deg 30deg,#111827 30deg 60deg,#ef4444 60deg 90deg,#111827 90deg 120deg,#ef4444 120deg 150deg,#111827 150deg 180deg,#ef4444 180deg 210deg,#111827 210deg 240deg,#ef4444 240deg 270deg,#111827 270deg 300deg,#ef4444 300deg 330deg,#111827 330deg 360deg);transition:transform 3s cubic-bezier(.15,.85,.25,1)}
+.pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--gold2);z-index:5}
+.c-btn{padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;border:2px solid transparent;color:#fff}
+.c-btn.sel{border-color:var(--gold2);box-shadow:0 0 12px var(--gold)}
+.p-cards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.p-card{width:58px;height:84px;background:#f8fafc;color:#060913;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;cursor:pointer;border:3px solid #cbd5e1;position:relative}
+.p-card.held{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 6px 14px #d4af3766}
+.p-card.held::after{content:'HOLD';position:absolute;top:-10px;background:var(--gold);color:#060913;font-size:.62rem;padding:1px 5px;border-radius:4px}
+.cs-box{width:100%;max-width:520px;height:110px;background:#070c18;border:2px solid var(--gold);border-radius:12px;position:relative;overflow:hidden;margin:12px 0}
+.cs-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--gold2);box-shadow:0 0 10px var(--gold);z-index:5;transform:translateX(-50%)}
+.cs-strip{display:flex;height:100%;will-change:transform}
+.cs-item{min-width:104px;height:100%;border-right:1px solid #ffffff15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;padding:4px;text-align:center}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.mbox{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:20px;width:100%;max-width:360px}
+#toast{position:fixed;bottom:14px;right:14px;background:var(--navy);border:1px solid var(--gold);padding:10px 14px;border-radius:10px;font-size:.86rem;display:none;z-index:100}
+#fx-layer{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+@keyframes shakeScreen{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(6px,3px)}}
+.shake{animation:shakeScreen .45s ease}
+</style>
+</head>
+<body>
+<div id="fx-layer"></div>
+<header>
+  <h1>♠ Casino Arcade</h1>
+  <div class="bar">
+    <div class="pill">👤 <b id="u-nick">Gracz</b> <button onclick="setNick()" style="background:none;border:none;color:var(--gold);cursor:pointer">✏️</button></div>
+    <div class="pill">⭐ Poz.<b id="u-lvl" style="color:var(--gold2)">1</b></div>
+    <div class="pill">🪙 <b id="u-pts" style="color:var(--gold2)">100</b> pkt</div>
+    <div class="pill">🎯 <b id="u-trn" style="color:var(--blu)">0</b> tren.</div>
+    <button class="btn-s" id="snd-btn" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'">🔊</button>
+    <button class="btn-s" onclick="openAdm()">🔑 Admin</button>
+  </div>
+</header>
+<nav>
+  <button class="tab act" onclick="go('games',this)">🎮 Gry</button>
+  <button class="tab" onclick="go('cases',this)">📦 Skrzynki CS</button>
+  <button class="tab" onclick="go('rank',this)">🏆 Ranking</button>
+  <button class="tab" onclick="go('ach',this)">🎖️ Osiągnięcia</button>
+  <button class="tab" onclick="go('hist',this)">📜 Historia</button>
+</nav>
+<div class="wrap">
+  <div id="s-games" class="sec act">
+    <div id="lobby" class="grid">
+      <div class="card"><div><h3>🃏 Szybki Poker (5 Kart)</h3><p>Wymień karty i ułóż min. Dwie Pary (x2) aż do Pokera (x50)!</p></div><button class="btn" onclick="play('poker')">Zagraj</button></div>
+      <div class="card"><div><h3>🎡 Złote Koło</h3><p>Wpisz stawkę, wybierz Czerwony lub Czarny i zakręć kołem!</p></div><button class="btn" onclick="play('wheel')">Zagraj</button></div>
+      <div class="card"><div><h3>✈️ Podniebny Łowca</h3><p>Trudne wyzwanie: zestrzel 14 celów w 13 sekund!</p></div><button class="btn" onclick="play('planes')">Zagraj</button></div>
+      <div class="card"><div><h3>🛩️ Celownik (Trening)</h3><p>Namierz samolot celownikiem! Osobne punkty treningowe.</p></div><button class="btn" onclick="play('sniper')">Trenuj</button></div>
+      <div class="card"><div><h3>🎲 Złote Kości</h3><p>Wysoka poprzeczka: wyrzuć sumę 9 lub więcej!</p></div><button class="btn" onclick="play('dice')">Zagraj</button></div>
+      <div class="card"><div><h3>🔢 Szyfr Sejfu</h3><p>Odgadnij liczbę 1–100 w maksymalnie 5 próbach.</p></div><button class="btn" onclick="play('guess')">Zagraj</button></div>
+      <div class="card"><div><h3>🎯 Mistrz Tarczy</h3><p>Traf ruchomy celownik w środek tarczy (min. 82 pkt).</p></div><button class="btn" onclick="play('target')">Zagraj</button></div>
+      <div class="card"><div><h3>⚡ Losowe Wyzwanie</h3><p>Darmowa zagadka (+15 pkt bez ryzyka).</p></div><button class="btn" onclick="play('free')">Start</button></div>
+    </div>
+    <div id="arena" style="display:none" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="a-title">Gra</h3><button class="btn-s" onclick="back()">← Powrót</button></div>
+      <div id="r-box" class="risk">
+        <span>Wpisz stawkę (masz <b id="r-max">100</b> pkt):</span>
+        <input type="number" id="r-in" placeholder="np. 67" min="1" style="width:130px;text-align:center;font-weight:800;color:var(--gold2)">
+      </div>
+      <div id="stage" class="stage"></div>
+    </div>
+  </div>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <div id="s-cases" class="sec">
+    <div class="card" style="margin-bottom:14px">
+      <h3>🎁 Dzienne Skrzynie za Wygrane</h3>
+      <p>Skrzynki odblokowują się za sumę wygranych punktów w jednym dniu. Dzisiejsze wygrane: <b id="d-won" style="color:var(--gold2)">0</b> pkt</p>
+    </div>
+    <div id="case-arena" style="display:none;margin-bottom:14px" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="ca-title">Otwieranie Skrzyni</h3><button class="btn-s" onclick="$('case-arena').style.display='none'">Zamknij</button></div>
+      <div class="cs-box"><div class="cs-line"></div><div id="cs-st" class="cs-strip"></div></div>
+      <div id="cs-res" style="text-align:center;font-weight:800;min-height:26px"></div>
+    </div>
+    <div class="grid" id="cases-grid"></div>
+  </div>
 
-        body {
-            background: radial-gradient(circle at top, var(--bg-navy) 0%, var(--bg-dark) 80%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
+  <div id="s-rank" class="sec"><div class="card"><h3>🏆 TOP 10 Graczy</h3><table><thead><tr><th>#</th><th>Gracz</th><th>Poziom</th><th>Punkty</th></tr></thead><tbody id="t-rank"></tbody></table></div></div>
+  <div id="s-ach" class="sec"><div class="card"><h3>🎖️ Statystyki i Odznaki</h3><p id="a-stat" style="color:var(--mut)"></p><div id="a-list" style="margin-top:10px"></div></div></div>
+  <div id="s-hist" class="sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>📜 Historia</h3><button class="btn-s" onclick="if(P.pts<20){P.pts+=50;save();msg('+50 pkt!')}else msg('Dostępne poniżej 20 pkt')">🆘 +50 pkt</button></div><table><thead><tr><th>Gra</th><th>Wynik</th><th>Zmiana</th></tr></thead><tbody id="t-hist"></tbody></table></div></div>
+</div>
 
-        header {
-            background: rgba(6, 9, 19, 0.95);
-            border-bottom: 1px solid var(--border-gold);
-            padding: 14px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
+<div id="adm" class="modal"><div class="mbox">
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px"><h3>🛡️ Panel Admina</h3><button onclick="$('adm').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
+  <div id="adm-1"><input type="password" id="adm-p" placeholder="Hasło..." style="width:100%;margin-bottom:10px"><button class="btn" onclick="chkAdm()">Odblokuj</button></div>
+  <div id="adm-2" style="display:none"><input type="number" id="adm-v" value="1000" style="width:100%;margin-bottom:10px;font-weight:700;color:var(--gold2)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" onclick="P.pts+=Math.max(0,+$('adm-v').value);save();msg('Dodano!')">+ Dodaj</button><button class="btn-s" onclick="P.pts=Math.max(0,+$('adm-v').value);save();msg('Ustawiono!')">Ustaw</button></div></div>
+</div></div>
+<div id="toast"></div>
+<script>
+const TODAY=new Date().toISOString().slice(0,10);
+let P=JSON.parse(localStorage.getItem('ca_v8')||'null')||{nick:'Gracz_'+Math.floor(100+Math.random()*900),pts:100,trn:0,xp:0,w:0,g:0,rec:{p:0,s:0},h:[],day:TODAY,dayWon:0,claimed:{}};
+if(P.day!==TODAY){P.day=TODAY;P.dayWon=0;P.claimed={}}
+let tmr=null,raf=null,admOk=false,snd=true,actx=null,wCol='red',wDeg=0,wSpin=false,cSpin=false,pkDeck=[],pkHand=[],pkHold=[0,0,0,0,0],pkBet=0;
+const $=id=>document.getElementById(id);
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+function beep(f,t='triangle',d=.14,dl=0){if(!snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.13,actx.currentTime+dl);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dl+d);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+dl);o.stop(actx.currentTime+dl+d)}catch(e){}}
+function fxWin(){beep(523,'triangle',.14,0);beep(659,'triangle',.14,.12);beep(784,'triangle',.25,.24);beep(1046,'triangle',.35,.36);let L=$('fx-layer'),cols=['#ffd700','#10b981','#38bdf8','#f43f5e','#a855f7'];for(let i=0;i<36;i++){let d=document.createElement('div');let a=Math.random()*Math.PI*2,dist=80+Math.random()*160;d.style.cssText=`position:fixed;left:50%;top:45%;width:9px;height:9px;border-radius:50%;background:${cols[i%5]};transition:all .9s ease-out`;L.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(0)`;d.style.opacity='0'});setTimeout(()=>d.remove(),950)}}
+function fxLose(){beep(310,'sawtooth',.2,0);beep(260,'sawtooth',.2,.18);beep(190,'sawtooth',.38,.36);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');let L=$('fx-layer');for(let i=0;i<14;i++){let d=document.createElement('div');d.textContent='💔';d.style.cssText=`position:fixed;left:${10+Math.random()*80}%;top:-20px;font-size:1.4rem;transition:all 1.1s ease-in`;L.appendChild(d);requestAnimationFrame(()=>{d.style.top='95%';d.style.opacity='0'});setTimeout(()=>d.remove(),1150)}}
+function msg(t){let e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2800)}
+function save(){try{localStorage.setItem('ca_v8',JSON.stringify(P))}catch(e){}ui()}
 
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #060913;
-            font-weight: 900;
-            font-size: 20px;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
-        }
+const CASES=[
+  {id:'c1',name:'📦 Zwykła Skrzynia',req:500,c:'#3b82f6',loot:[{n:'10 pkt',v:10,c:'#64748b',w:4500},{n:'25 pkt',v:25,c:'#3b82f6',w:3000},{n:'50 pkt',v:50,c:'#3b82f6',w:1800},{n:'100 pkt',v:100,c:'#8b5cf6',w:600},{n:'250 pkt',v:250,c:'#ec4899',w:100}]},
+  {id:'c2',name:'💠 Elitarna Skrzynia',req:10000,c:'#a855f7',loot:[{n:'100 pkt',v:100,c:'#3b82f6',w:4200},{n:'500 pkt',v:500,c:'#8b5cf6',w:3200},{n:'1 500 pkt',v:1500,c:'#ec4899',w:1800},{n:'5 000 pkt',v:5000,c:'#ef4444',w:700},{n:'15 000 pkt',v:15000,c:'#f59e0b',w:100}]},
+  {id:'c3',name:'👑 Legendarna Skrzynia',req:1000000,c:'#f59e0b',loot:[{n:'5 pkt (Pech!)',v:5,c:'#64748b',w:3500},{n:'15 pkt (Pech!)',v:15,c:'#64748b',w:2500},{n:'25 000 pkt',v:25000,c:'#8b5cf6',w:2500},{n:'100 000 pkt',v:100000,c:'#ec4899',w:1200},{n:'500 000 pkt',v:500000,c:'#ef4444',w:299},{n:'★ 1 000 000 ★',v:1000000,c:'#f59e0b',w:1}]}
+];
 
-        .brand h1 {
-            font-size: 1.35rem;
-            letter-spacing: 1px;
-            color: var(--gold-light);
-            text-transform: uppercase;
-        }
+function ui(){
+  $('u-nick').textContent=P.nick;$('u-pts').textContent=P.pts;$('u-trn').textContent=P.trn;$('u-lvl').textContent=Math.floor(P.xp/200)+1;$('r-max').textContent=P.pts;$('d-won').textContent=P.dayWon;
+  $('a-stat').textContent=`Gry: ${P.g} | Wygrane: ${P.w} | Dzisiaj wygrano: ${P.dayWon} pkt`;
+  $('a-list').innerHTML=[['🥇 Pierwsza wygrana',P.w>=1],['💰 1 000+ punktów',P.pts>=1000],['👑 100 000+ punktów',P.pts>=100000],['✈️ 14+ celów w Łowcy',P.rec.p>=14]].map(x=>`<div style="padding:8px;margin:5px 0;border:1px solid ${x[1]?'#d4af37':'#333'};border-radius:8px;opacity:${x[1]?1:.4}">${x[0]}</div>`).join('');
+  $('t-hist').innerHTML=P.h.slice(0,15).map(x=>`<tr><td>${x.n}</td><td>${x.r}</td><td style="color:${x.c};font-weight:700">${x.d}</td></tr>`).join('');
+  let rk=[{n:P.nick+' (Ty)',l:Math.floor(P.xp/200)+1,p:P.pts}];
 
-        .player-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .stat-pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            padding: 6px 12px;
-            border-radius: 999px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.88rem;
-        $('r-max').textContent=P.pts;$('r-in').max=P.pts;if(rVal>P.pts)rVal=Math.max(1,P.pts);if(rVal<1)rVal=1;$('r-in').value=rVal;
-  $('a-stat').textContent=`Rozegrane: ${P.g} | Wygrane: ${P.w} | Rekord samolotów: ${P.rec.p} | Rekord celownika: ${P.rec.s}`;
-  $('a-list').innerHTML=[['🥇 Pierwszy Triumf (1 wygrana)',P.w>=1],['💰 Złoty Kolekcjoner (250+ pkt)',P.pts>=250],['👑 Król Arkady (500+ pkt)',P.pts>=500],['✈️ As Przestworzy (10+ samolotów)',P.rec.p>=10],['🛩️ Strzelec Wyborowy (5+ w celowniku)',P.rec.s>=5]].map(x=>`<div style="padding:9px;margin:5px 0;border:1px solid ${x[1]?'#d4af37':'#333'};border-radius:8px;opacity:${x[1]?1:.4}">${x[0]}</div>`).join('');
-  $('t-hist').innerHTML=P.h.length?P.h.slice(0,15).map(x=>`<tr><td>${x.n}</td><td>${x.r}</td><td style="color:${x.c};font-weight:700">${x.d}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--mut)">Brak rozegranych gier.</td></tr>';
-  let rk=[{n:'ZłotyTygrys',l:8,p:1420},{n:'AsPik_PL',l:6,p:980},{n:'VegasQueen',l:5,p:760},{n:'NocnyJastrząb',l:4,p:540},{n:'KrupierPro',l:3,p:390},{n:P.nick+' (Ty)',l:Math.floor(P.xp/200)+1,p:P.pts}].sort((a,b)=>b.p-a.p);
-  $('t-rank').innerHTML=rk.map((x,i)=>`<tr style="${x.n.includes('(Ty)')?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${x.n}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
+  $('t-rank').innerHTML=rk.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
+  $('cases-grid').innerHTML=CASES.map(c=>{let done=P.claimed[c.id],ok=P.dayWon>=c.req&&!done;return `<div class="card" style="border-color:${c.c}"><div><h3>${c.name}</h3><p>Wymagane wygrane dzisiaj: <b>${c.req.toLocaleString()} pkt</b></p></div><button class="btn" ${ok?'':'disabled'} onclick="openCS('${c.id}')">${done?'✅ Odebrano dzisiaj':(ok?'🔑 OTWÓRZ SKRZYNIĘ':`Brakuje ${(c.req-P.dayWon).toLocaleString()} pkt`)}</button></div>`}).join('');
 }
-function setR(v){if(P.pts<=0)return;rVal=Math.min(Math.max(1,v||1),P.pts);$('r-in').value=rVal}
+
+function getBet(){let v=Math.floor(+$('r-in').value);if(!v||v<1){msg('Wpisz poprawną stawkę (np. 67)!');return 0}if(v>P.pts){msg(`Masz tylko ${P.pts} pkt!`);return 0}return v}
 function setNick(){let n=prompt('Twój nick:',P.nick);if(n&&n.trim()){P.nick=n.trim().slice(0,16);save()}}
 function openAdm(){$('adm').style.display='flex';$('adm-1').style.display=admOk?'none':'block';$('adm-2').style.display=admOk?'block':'none'}
-function chkAdm(){if($('adm-p').value.trim()==='kupa5567'){admOk=true;beep(780);openAdm();msg('Odblokowano Panel Admina!')}else{beep(220,'sawtooth');msg('Błędne hasło!')}}
+function chkAdm(){if($('adm-p').value.trim()==='kupa5567'){admOk=true;openAdm();msg('Odblokowano Admina!')}else msg('Złe hasło!')}
 function go(id,b){back();document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));$('s-'+id).classList.add('act');b.classList.add('act');ui()}
-function back(){clearInterval(tmr);cancelAnimationFrame(raf);$('arena').style.display='none';$('lobby').style.display='grid'}
-function end(n,w,d,r,tr){P.g++;P.xp+=w?40:15;if(w){P.w++;beep(780)}else beep(240,'sawtooth');if(tr)P.trn+=d;else P.pts=Math.max(0,P.pts+d);P.h.unshift({n,r,d:tr?`+${d} tren.`:(d>=0?`+${d} pkt`:`${d} pkt`),c:tr?'#38bdf8':(d>=0?'#10b981':'#ef4444')});save()}
-function okR(){if(P.pts<rVal||rVal<1){msg('Za mało punktów!');return false}return true}
+function back(){clearInterval(tmr);cancelAnimationFrame(raf);wSpin=false;$('arena').style.display='none';$('lobby').style.display='grid'}
+function end(n,w,d,r,tr){P.g++;P.xp+=w?45:15;if(w){P.w++;fxWin()}else if(!tr){fxLose()}if(tr)P.trn+=d;else{P.pts=Math.max(0,P.pts+d);if(d>0)P.dayWon+=d}P.h.unshift({n,r,d:tr?`+${d} tren.`:(d>=0?`+${d} pkt`:`${d} pkt`),c:tr?'#38bdf8':(d>=0?'#10b981':'#ef4444')});save()}
+
+function openCS(id){
+  if(cSpin)return;let cs=CASES.find(x=>x.id===id);if(!cs||P.dayWon<cs.req||P.claimed[id])return;
+  cSpin=true;P.claimed[id]=true;save();$('case-arena').style.display='block';$('ca-title').textContent=cs.name;$('cs-res').textContent='Losowanie...';
+  const pick=()=>{let r=Math.random()*10000,s=0;for(let x of cs.loot){s+=x.w;if(r<s)return x}return cs.loot[0]};
+  let win=pick(),html='';for(let i=0;i<45;i++){let it=(i===38)?win:pick();html+=`<div class="cs-item" style="border-bottom:5px solid ${it.c};background:linear-gradient(180deg,transparent,${it.c}33)"><span>🎁</span><span style="color:#fff">${it.n}</span></div>`}
+  let st=$('cs-st');st.style.transition='none';st.style.transform='translateX(0px)';st.innerHTML=html;
+  let off=(38*104)+52-(st.parentElement.clientWidth/2)+(Math.random()*50-25);
+  requestAnimationFrame(()=>{st.style.transition='transform 4.2s cubic-bezier(.12,.85,.22,1)';st.style.transform=`translateX(-${off}px)`});
+  setTimeout(()=>{cSpin=false;end(cs.name,win.v>=100,win.v,`Nagroda: ${win.n}`);$('cs-res').innerHTML=`<span style="color:${win.c};font-size:1.15rem">Wypadło: ${win.n}!</span>`},4350);
+}
+
 function play(t){
-  beep(520);$('lobby').style.display='none';$('arena').style.display='block';$('r-box').style.display=(t==='free'||t==='sniper')?'none':'flex';
+  $('lobby').style.display='none';$('arena').style.display='block';$('r-box').style.display=(t==='free'||t==='sniper')?'none':'flex';
   const st=$('stage');
-  if(t==='planes'){$('a-title').textContent='✈️ Podniebny Łowca';st.innerHTML='<p>Traf 10 celów w 15 sekund!</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runPl()">Start Gry</button>'}
-  else if(t==='sniper'){$('a-title').textContent='🛩️ Celownik (Trening)';st.innerHTML='<p style="text-align:center">Przesuwaj celownik palcem/myszą po radarze i klikaj <b>OGIEŃ!</b><br><small style="color:var(--blu)">Punkty treningowe nie liczą się do gier z ryzykiem.</small></p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runSn()">Start Treningu</button>'}
-  else if(t==='dice'){let g=Math.floor(7+Math.random()*4);$('a-title').textContent='🎲 Złote Kości';st.innerHTML=`<p>Wyrzuć sumę <b>${g} lub więcej</b>!</p><div style="display:flex;gap:16px;margin:16px"><div class="die">?</div><div class="die">?</div></div><button class="btn" style="max-width:210px" onclick="if(okR()){let a=Math.ceil(Math.random()*6),b=Math.ceil(Math.random()*6),s=a+b,w=s>=${g};if(s>P.rec.d)P.rec.d=s;end('Złote Kości',w,w?rVal:-rVal,'Suma '+s);st.innerHTML='<div style=display:flex;gap:16px;margin:12px><div class=die>'+a+'</div><div class=die>'+b+'</div></div><h3>Wynik: '+s+' ('+(w?'+'+rVal:'-'+rVal)+' pkt)</h3>'}">Rzuć Kośćmi</button>`}
-  else if(t==='guess'){$('a-title').textContent='🔢 Szyfr Sejfu';st.innerHTML='<p>Odgadnij liczbę 1–50 w 5 próbach</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runGs()">Start Gry</button>'}
-  else if(t==='target'){$('a-title').textContent='🎯 Mistrz Tarczy';st.innerHTML='<p>Dotknij tarczę, gdy celownik będzie w środku (min. 70 pkt)</p><button class="btn" style="max-width:210px;margin-top:14px" onclick="runTg()">Start Gry</button>'}
-  else{let a=11+Math.floor(Math.random()*22),b=6+Math.floor(Math.random()*16);$('a-title').textContent='⚡ Szybkie Wyzwanie (+15 pkt)';st.innerHTML=`<h3>Ile to jest: ${a} + ${b} ?</h3><input id="mi" type="number" style="margin:12px;width:110px;text-align:center"><button class="btn" style="max-width:170px" onclick="if(+$('mi').value===${a+b}){end('Wyzwanie',1,15,'OK (+15 pkt)');st.innerHTML='<h3 style=color:var(--grn)>Brawo! +15 pkt</h3>'}else{end('Wyzwanie',0,0,'Błąd');st.innerHTML='<h3>Błędna odpowiedź!</h3>'}">Sprawdź</button>`}
+  if(t==='poker'){$('a-title').textContent='🃏 Szybki Poker (5 Kart)';st.innerHTML='<p style="text-align:center">Wpisz stawkę i rozdaj karty. Wygrywa min. Dwie Pary (x2)!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="dealPoker()">Rozdaj Karty</button>'}
+  else if(t==='wheel'){$('a-title').textContent='🎡 Złote Koło';wCol='red';st.innerHTML=`<div class="wheel-wrap"><div class="pointer"></div><div id="whl" class="wheel" style="transform:rotate(${wDeg}deg)"></div></div><div style="display:flex;gap:12px;margin:10px 0"><button id="cb-red" class="c-btn sel" style="background:#ef4444" onclick="wCol='red';$('cb-red').classList.add('sel');$('cb-blk').classList.remove('sel')">🔴 CZERWONY</button><button id="cb-blk" class="c-btn" style="background:#111827" onclick="wCol='black';$('cb-blk').classList.add('sel');$('cb-red').classList.remove('sel')">⚫ CZARNY</button></div><button class="btn" style="max-width:220px" onclick="spinWheel()">ZAKRĘĆ KOŁEM</button>`}
+  else if(t==='planes'){$('a-title').textContent='✈️ Podniebny Łowca';st.innerHTML='<p>Traf minimum 14 celów w 13 sekund!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runPl()">Start</button>'}
+  else if(t==='sniper'){$('a-title').textContent='🛩️ Celownik (Trening)';st.innerHTML='<p>Przesuwaj celownik i trafiaj lecący samolot!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runSn()">Start Treningu</button>'}
+  else if(t==='dice'){$('a-title').textContent='🎲 Złote Kości';st.innerHTML='<p>Wyrzuć sumę <b>9 lub więcej</b>!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="let b=getBet();if(b){let s=Math.ceil(Math.random()*6)+Math.ceil(Math.random()*6),w=s>=9;end(\'Kości\',w,w?b:-b,\'Suma \'+s);st.innerHTML=\'<h3>Wynik: \'+s+\' (\'+(w?\'+\'+b:\'-\'+b)+\' pkt)</h3>\'}">Rzuć Kośćmi</button>'}
+  else if(t==='guess'){$('a-title').textContent='🔢 Szyfr Sejfu';st.innerHTML='<p>Zgadnij liczbę 1–100 w 5 próbach</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runGs()">Start</button>'}
+  else if(t==='target'){$('a-title').textContent='🎯 Mistrz Tarczy';st.innerHTML='<p>Traf środek tarczy (wymagane min. 82 pkt)</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runTg()">Start</button>'}
+  else{let a=14+Math.floor(Math.random()*25),b=9+Math.floor(Math.random()*19);$('a-title').textContent='⚡ Wyzwanie (+15 pkt)';st.innerHTML=`<h3>${a} + ${b} = ?</h3><input id="mi" type="number" style="margin:10px;width:100px"><button class="btn" style="max-width:160px" onclick="if(+$('mi').value===${a+b}){end('Wyzwanie',1,15,'OK');st.innerHTML='<h3>+15 pkt!</h3>'}else st.innerHTML='<h3>Błąd!</h3>'">Sprawdź</button>`}
+}
+
+function dealPoker(){
+  let b=getBet();if(!b)return;pkBet=b;P.pts-=b;save();
+  const suits=['♠','♥','♦','♣'],vals=[2,3,4,5,6,7,8,9,10,11,12,13,14],lbl={11:'J',12:'Q',13:'K',14:'A'};
+  pkDeck=[];suits.forEach(s=>vals.forEach(v=>pkDeck.push({s,v,t:(lbl[v]||v)+s,red:s==='♥'||s==='♦'})));
+  pkDeck.sort(()=>Math.random()-.5);pkHand=pkDeck.splice(0,5);pkHold=[0,0,0,0,0];renderPoker(false);
+}
+function renderPoker(done){
+  $('stage').innerHTML=`<p style="font-size:.85rem;color:var(--mut)">${done?'Koniec rozdania':'Dotknij karty do zatrzymania (HOLD), a potem DOBIERZ'}</p><div class="p-cards">${pkHand.map((c,i)=>`<div class="p-card ${pkHold[i]?'held':''}" style="color:${c.red?'#dc2626':'#0f172a'}" onclick="${done?'':`pkHold[${i}]=pkHold[${i}]?0:1;renderPoker(false)`}">${c.t}</div>`).join('')}</div>${done?'<button class="btn" style="max-width:200px" onclick="play(\'poker\')">Nowe rozdanie</button>':'<button class="btn" style="max-width:200px" onclick="drawPoker()">DOBIERZ KARTY</button>'}`;
+}
+function drawPoker(){
+  for(let i=0;i<5;i++)if(!pkHold[i])pkHand[i]=pkDeck.pop();
+  renderPoker(true);let vs=pkHand.map(c=>c.v).sort((a,b)=>a-b),cnt={};vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  let cs=Object.values(cnt).sort((a,b)=>b-a),fl=pkHand.every(c=>c.s===pkHand[0].s),st=vs.every((v,i)=>i===0||v===vs[i-1]+1);
+  let mult=0,name='Brak układu';
+  if(fl&&st){mult=50;name='POKER (x50)'}else if(cs[0]===4){mult=15;name='KARETA (x15)'}else if(cs[0]===3&&cs[1]===2){mult=8;name='FULL (x8)'}else if(fl){mult=5;name='KOLOR (x5)'}else if(st){mult=5;name='STRIT (x5)'}else if(cs[0]===3){mult=3;name='TRÓJKA (x3)'}else if(cs[0]===2&&cs[1]===2){mult=2;name='DWIE PARY (x2)'}
+  let win=mult*pkBet;end('Poker',mult>0,win,name);msg(mult>0?`🎉 ${name}! Wygrywasz +${win} pkt!`:`💥 ${name} — przegrana!`);
+}
+
+function spinWheel(){
+  if(wSpin)return;let b=getBet();if(!b)return;wSpin=true;let pick=wCol;wDeg+=1440+Math.floor(Math.random()*360);$('whl').style.transform=`rotate(${wDeg}deg)`;
+  setTimeout(()=>{wSpin=false;let norm=(360-(wDeg%360))%360,land=Math.floor(norm/30)%2===0?'red':'black',w=(land===pick);end('Złote Koło',w,w?b:-b,land==='red'?'Czerwony':'Czarny');msg(w?`🎉 Trafiony kolor! +${b} pkt!`:`💥 Pudło! -${b} pkt`)},3100);
 }
 function runPl(){
-  if(!okR())return;let h=0,tl=15,r=rVal;$('stage').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between"><span>Trafienia: <b id="ph">0</b>/10</span><span style="color:var(--red)">Czas: <b id="pt">15</b>s</span></div><div id="ps" class="sky" style="margin-top:8px"></div>`;
-  let sp=setInterval(()=>{let e=document.createElement('div');e.textContent=['✈️','🛩️','🚁'][Math.floor(Math.random()*3)];e.style.cssText=`position:absolute;font-size:2.1rem;cursor:pointer;left:${Math.random()*80}%;top:${Math.random()*75}%`;e.onpointerdown=()=>{beep(820);h++;$('ph').textContent=h;e.remove()};$('ps').appendChild(e);setTimeout(()=>e.remove(),1250)},650);
-  tmr=setInterval(()=>{tl--;$('pt').textContent=tl;if(tl<=0){clearInterval(sp);clearInterval(tmr);let w=h>=10;if(h>P.rec.p)P.rec.p=h;end('Podniebny Łowca',w,w?r:-r,h+' trafień');$('stage').innerHTML=`<h3 style="color:${w?'var(--grn)':'var(--red)'}">Wynik: ${h} (${w?'+'+r:'-'+r} pkt)</h3><button class="btn" style="max-width:180px;margin-top:12px" onclick="play('planes')">Jeszcze raz</button>`}},1000);
+  let b=getBet();if(!b)return;let h=0,tl=13;$('stage').innerHTML=`<div>Trafienia: <b id="ph">0</b>/14 | Czas: <b id="pt">13</b>s</div><div id="ps" class="sky" style="margin-top:8px"></div>`;
+  let sp=setInterval(()=>{let e=document.createElement('div');e.textContent='✈️';e.style.cssText=`position:absolute;font-size:2rem;cursor:pointer;left:${Math.random()*80}%;top:${Math.random()*75}%`;e.onpointerdown=()=>{beep(820);h++;$('ph').textContent=h;e.remove()};$('ps').appendChild(e);setTimeout(()=>e.remove(),950)},520);
+  tmr=setInterval(()=>{tl--;$('pt').textContent=tl;if(tl<=0){clearInterval(sp);clearInterval(tmr);let w=h>=14;if(h>P.rec.p)P.rec.p=h;end('Samoloty',w,w?b:-b,h+' traf.');$('stage').innerHTML=`<h3>Wynik: ${h}/14 (${w?'+'+b:'-'+b} pkt)</h3>`}},1000);
 }
 function runSn(){
-  let h=0,tl=20;$('stage').innerHTML=`<div style="width:100%;display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--blu)">Trafienia: <b id="sh">0</b></span><span>Czas: <b id="st">20</b>s</span></div><div id="sk" class="sky"><div id="sp" style="position:absolute;font-size:2.1rem;transform:translate(-50%,-50%)">✈️</div><div id="sr" class="ret"></div></div><button id="sf" class="btn" style="max-width:190px;margin-top:10px;background:#ef4444;color:#fff">🔥 OGIEŃ!</button>`;
-  let rx=120,ry=100,px=40,py=50,vx=2.6,vy=1.7,sk=$('sk');
-  sk.onpointermove=sk.onpointerdown=e=>{let rc=sk.getBoundingClientRect();rx=Math.max(20,Math.min(sk.clientWidth-20,e.clientX-rc.left));ry=Math.max(20,Math.min(sk.clientHeight-20,e.clientY-rc.top))};
-  function lp(){px+=vx;py+=vy;if(px<22||px>sk.clientWidth-22)vx=-vx;if(py<22||py>sk.clientHeight-22)vy=-vy;$('sp').style.left=px+'px';$('sp').style.top=py+'px';$('sr').style.left=rx+'px';$('sr').style.top=ry+'px';raf=requestAnimationFrame(lp)}lp();
-  $('sf').onpointerdown=()=>{beep(200,'sawtooth',.08);if(Math.hypot(rx-px,ry-py)<42){beep(850);h++;$('sh').textContent=h;msg('💥 Trafiony! (+10 tren.)');px=30+Math.random()*(sk.clientWidth-60);py=30+Math.random()*(sk.clientHeight-60)}else msg('Pudło!')};
-  tmr=setInterval(()=>{tl--;$('st').textContent=tl;if(tl<=0){cancelAnimationFrame(raf);clearInterval(tmr);if(h>P.rec.s)P.rec.s=h;end('Celownik',h>0,h*10,h+' trafień',true);$('stage').innerHTML=`<h3 style="color:var(--blu)">Koniec! +${h*10} pkt treningowych</h3><button class="btn" style="max-width:180px;margin-top:12px" onclick="play('sniper')">Jeszcze raz</button>`}},1000);
+  let h=0,tl=20;$('stage').innerHTML=`<div>Trafienia: <b id="sh">0</b> | Czas: <b id="st">20</b>s</div><div id="sk" class="sky"><div id="sp" style="position:absolute;font-size:2rem;transform:translate(-50%,-50%)">✈️</div><div id="sr" class="ret"></div></div><button id="sf" class="btn" style="max-width:180px;margin-top:10px;background:#ef4444;color:#fff">🔥 OGIEŃ!</button>`;
+  let rx=120,ry=100,px=40,py=50,vx=2.8,vy=1.9,sk=$('sk');
+  sk.onpointermove=sk.onpointerdown=e=>{let rc=sk.getBoundingClientRect();rx=e.clientX-rc.left;ry=e.clientY-rc.top};
+  function lp(){px+=vx;py+=vy;if(px<20||px>sk.clientWidth-20)vx=-vx;if(py<20||py>sk.clientHeight-20)vy=-vy;$('sp').style.left=px+'px';$('sp').style.top=py+'px';$('sr').style.left=rx+'px';$('sr').style.top=ry+'px';raf=requestAnimationFrame(lp)}lp();
+  $('sf').onpointerdown=()=>{if(Math.hypot(rx-px,ry-py)<40){beep(850);h++;$('sh').textContent=h;msg('💥 Trafiony!');px=30+Math.random()*(sk.clientWidth-60)}};
+  tmr=setInterval(()=>{tl--;$('st').textContent=tl;if(tl<=0){cancelAnimationFrame(raf);clearInterval(tmr);if(h>P.rec.s)P.rec.s=h;end('Celownik',h>0,h*10,h+' traf.',true);$('stage').innerHTML=`<h3>Koniec! +${h*10} pkt treningowych</h3>`}},1000);
 }
 function runGs(){
-  if(!okR())return;let s=Math.ceil(Math.random()*50),pr=0,r=rVal;$('stage').innerHTML=`<p id="gh" style="color:var(--gold2)">Zgadnij liczbę 1–50 (Próba 1/5)</p><input id="gi" type="number" style="margin:12px;width:110px;text-align:center"><button id="gb" class="btn" style="max-width:160px">Sprawdź</button>`;
-  $('gb').onclick=()=>{let v=+$('gi').value;if(v<1||v>50)return;pr++;if(v===s){end('Szyfr Sejfu',1,r,'W '+pr+' próbie');$('stage').innerHTML=`<h3 style="color:var(--grn)">🔓 Otwarte! Kod: ${s} (+${r} pkt)</h3>`}else if(pr>=5){end('Szyfr Sejfu',0,-r,'Kod '+s);$('stage').innerHTML=`<h3 style="color:var(--red)">🔒 Koniec! Kod to ${s} (-${r} pkt)</h3>`}else{$('gh').textContent=(v<s?'⬆️ ZA MAŁO!':'⬇️ ZA DUŻO!')+` (Próba ${pr+1}/5)`;$('gi').value=''}};
+  let b=getBet();if(!b)return;let s=Math.ceil(Math.random()*100),pr=0;$('stage').innerHTML=`<p id="gh">Liczba 1–100 (Próba 1/5)</p><input id="gi" type="number" style="margin:10px;width:100px"><button id="gb" class="btn" style="max-width:150px">Sprawdź</button>`;
+  $('gb').onclick=()=>{let v=+$('gi').value;pr++;if(v===s){end('Sejf',1,b,'W '+pr+' próbie');$('stage').innerHTML=`<h3>Otwarte! +${b} pkt</h3>`}else if(pr>=5){end('Sejf',0,-b,'Kod '+s);$('stage').innerHTML=`<h3>Koniec! Kod to ${s} (-${b} pkt)</h3>`}else $('gh').textContent=(v<s?'Za mało!':'Za dużo!')+` (${pr+1}/5)`};
 }
 function runTg(){
-  if(!okR())return;let a=0,r=rVal;$('stage').innerHTML=`<div id="tb" style="width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#ef4444 20%,#f9e29c 21%,#f9e29c 50%,#121d3b 51%);position:relative;cursor:pointer"><div id="ta" style="width:20px;height:20px;border:3px solid #10b981;border-radius:50%;position:absolute;transform:translate(-50%,-50%)"></div></div>`;
-  function lp(){a+=.06;let rad=85*Math.sin(a*.7);$('ta').style.left=(105+Math.cos(a)*rad)+'px';$('ta').style.top=(105+Math.sin(a)*rad)+'px';raf=requestAnimationFrame(lp)}lp();
-  $('tb').onpointerdown=()=>{cancelAnimationFrame(raf);let d=Math.hypot(parseFloat($('ta').style.left)-105,parseFloat($('ta').style.top)-105),pts=Math.max(0,Math.round(100-d));let w=pts>=70;if(pts>P.rec.t)P.rec.t=pts;end('Mistrz Tarczy',w,w?r:-r,pts+' pkt');$('stage').innerHTML=`<h3 style="color:${w?'var(--grn)':'var(--red)'}">Wynik: ${pts} pkt (${w?'+'+r:'-'+r} pkt)</h3>`};
+  let b=getBet();if(!b)return;let a=0;$('stage').innerHTML=`<div id="tb" style="width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ef4444 16%,#f9e29c 17%,#f9e29c 45%,#121d3b 46%);position:relative;cursor:pointer"><div id="ta" style="width:18px;height:18px;border:3px solid #10b981;border-radius:50%;position:absolute;transform:translate(-50%,-50%)"></div></div>`;
+  function lp(){a+=.08;let rad=82*Math.sin(a*.75);$('ta').style.left=(100+Math.cos(a)*rad)+'px';$('ta').style.top=(100+Math.sin(a)*rad)+'px';raf=requestAnimationFrame(lp)}lp();
+  $('tb').onpointerdown=()=>{cancelAnimationFrame(raf);let d=Math.hypot(parseFloat($('ta').style.left)-100,parseFloat($('ta').style.top)-100),pts=Math.max(0,Math.round(100-d));let w=pts>=82;end('Tarcza',w,w?b:-b,pts+' pkt');$('stage').innerHTML=`<h3>Wynik: ${pts}/82 pkt (${w?'+'+b:'-'+b} pkt)</h3>`};
 }
+const API_URL='https://npoint.io';
+if(!P.uid)P.uid='u_'+Math.random().toString(36).slice(2,9);
+async function syncOnline(){
+  try{
+    let r=await fetch(API_URL),list=await r.json();
+    if(!Array.isArray(list))list=[];
+    list=list.filter(x=>x.id!==P.uid);
+    list.push({id:P.uid,n:P.nick,l:Math.floor(P.xp/200)+1,p:P.pts});
+    list.sort((a,b)=>b.p-a.p);list=list.slice(0,20);
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
+    $('t-rank').innerHTML=list.slice(0,10).map((x,i)=>`<tr style="${x.id===P.uid?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${x.n}${x.id===P.uid?' (Ty)':''}</td><td>Poz.${x.l}</td><td style="color:#f9e29c">${x.p} pkt</td></tr>`).join('');
+  }catch(e){}
+}
+const _origSave=save;save=function(){_origSave();syncOnline()};
+syncOnline();
+
 ui();
 </script>
 </body>
 </html>
-                  
-
-        .stat-pill span.gold { color: var(--gold-light); font-weight: 700; }
-        .stat-pill span.blue { color: var(--accent-blue); font-weight: 700; }
-
-        .btn-icon {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-light);
-            height: 34px;
-            padding: 0 12px;
-            border-radius: 999px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            font-size: 0.88rem;
-            font-weight: 600;
-        }
-
-        nav {
-            display: flex;
-            justify-content: flex-start;
-            gap: 8px;
-            padding: 12px 16px;
-            background: rgba(13, 21, 43, 0.75);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            overflow-x: auto;
-        }
-
-        .nav-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 9px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
-
-        .nav-btn.active {
-            background: rgba(212, 175, 55, 0.18);
-            border-color: var(--gold-primary);
-            color: var(--gold-light);
-        }
-
-        .main-wrap {
-            flex: 1;
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 20px 16px;
-        }
-
-        .tab-section { display: none; }
-        .tab-section.active { display: block; }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 18px;
-        }
-
-        .game-card {
-            background: linear-gradient(160deg, var(--bg-card) 0%, #090f20 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .game-badge {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold-light);
-            border: 1px solid var(--border-gold);
-        }
-
-        .game-icon { font-size: 2.3rem; margin-bottom: 10px; }
-        .game-card h3 { color: var(--gold-light); font-size: 1.2rem; margin-bottom: 8px; }
-        .game-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 14px; }
-        .game-record { font-size: 0.84rem; color: var(--gold-primary); margin-bottom: 14px; font-weight: 600; }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
-            color: #060913;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 0.92rem;
-            cursor: pointer;
-            text-transform: uppercase;
-            width: 100%;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--gold-primary);
-            color: var(--gold-light);
-            padding: 9px 14px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .arena-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 18px;
-        }
-
-        .arena-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .risk-selector {
-            background: rgba(6, 9, 19, 0.75);
-            border: 1px solid var(--border-gold);
-            padding: 12px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .risk-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .risk-chip {
-            background: var(--bg-navy);
-            border: 1px solid var(--border-gold);
-            color: var(--text-main);
-            padding: 8px 11px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-
-        .risk-chip.max-btn {
-            background: rgba(212, 175, 55, 0.22);
-            color: var(--gold-light);
-            border-color: var(--gold-light);
-        }
-
-        .game-stage {
-            min-height: 320px;
-            background: #060913;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            user-select: none;
-        }
-
-        .plane-target {
-            position: absolute;
-            font-size: 2.2rem;
-            cursor: pointer;
-        }
-
-        .radar-sky {
-            width: 100%;
-            height: 240px;
-            background: radial-gradient(circle, #0d1b2a 0%, #050a14 100%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            touch-action: none;
-            cursor: crosshair;
-        }
-
-        .radar-plane {
-            position: absolute;
-            font-size: 2.2rem;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-        }
-
-        .sniper-reticle {
-            position: absolute;
-            width: 52px;
-            height: 52px;
-            border: 3px solid var(--accent-red);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .sniper-reticle::before, .sniper-reticle::after {
-            content: '';
-            position: absolute;
-            background: var(--accent-red);
-        }
-        .sniper-reticle::before { width: 100%; height: 2px; }
-        .sniper-reticle::after { width: 2px; height: 100%; }
-
-        .joy-pad {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            
