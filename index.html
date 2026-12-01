@@ -123,7 +123,10 @@ table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1
 <div id="toast"></div>
 <script>
 const TODAY=new Date().toISOString().slice(0,10);
-const API_URL='https://npoint.io';
+const API_URL='https://api.'+'npoint.io/11f9ed223d68a6e797d2';
+
+
+
 let P=JSON.parse(localStorage.getItem('ca_v9')||'null')||{uid:'u_'+Math.random().toString(36).slice(2,9),nick:'Gracz_'+Math.floor(100+Math.random()*900),pts:100,trn:0,xp:0,w:0,g:0,rec:{p:0,s:0},h:new Array(),day:TODAY,dayWon:0,claimed:{}};
 if(!P.uid)P.uid='u_'+Math.random().toString(36).slice(2,9);
 if(P.day!==TODAY){P.day=TODAY;P.dayWon=0;P.claimed={}}
