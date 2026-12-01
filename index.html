@@ -16,6 +16,7 @@
             --text-muted: #94a3b8;
             --accent-green: #10b981;
             --accent-red: #ef4444;
+            --accent-blue: #38bdf8;
             --border-gold: rgba(212, 175, 55, 0.35);
             --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.15);
         }
@@ -85,7 +86,7 @@
         .player-bar {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
@@ -96,7 +97,7 @@
             border-radius: 999px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             font-size: 0.9rem;
             box-shadow: var(--shadow-gold);
         }
@@ -107,18 +108,25 @@
             font-size: 1.05rem;
         }
 
+        .stat-pill span.blue {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
         .btn-icon {
             background: var(--bg-card);
             border: 1px solid var(--border-gold);
             color: var(--gold-light);
-            width: 36px;
             height: 36px;
-            border-radius: 50%;
+            padding: 0 12px;
+            border-radius: 999px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            gap: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
             transition: all 0.2s;
         }
 
@@ -344,10 +352,4 @@
             border-color: var(--gold-light);
         }
 
-        .risk-chip.selected {
-            background: var(--gold-primary);
-            color: #060913;
-        }
-
-        .risk-chip.max-btn {
-      
+        
