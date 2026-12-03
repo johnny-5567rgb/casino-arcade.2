@@ -347,9 +347,10 @@ async function chkAdm(){
   let h=codeHash(v),act=HASHES[h];
 
   $('adm-p').value='';
-    if(!act){msg('❌ Nieprawidłowy kod!');return
+  if(!act){msg('❌ Nieprawidłowy kod!');return}
 
   if(act==='ADMIN'){admOk=true;openAdm();msg('🛡️ Odblokowano Panel Admina (max 50k / 1x dziennie)!')}
+
   else if(act==='LEGEND'){
     if(P.legDay===TODAY){msg('⏳ Kod na Legendarną Skrzynię działa 1 raz dziennie!');return}
     $('adm').style.display='none';P.legDay=TODAY;save();
