@@ -325,27 +325,30 @@ function ui(){
 function getBet(){if(roundBusy||sSpin||wSpin){msg('Poczekaj na koniec aktualnej rundy!');return 0}let raw=$('r-in').value.trim();if(!/^\d+$/.test(raw)){msg('Wpisz pełną dodatnią liczbę punktów!');return 0}let v=Number(raw);if(!Number.isSafeInteger(v)||v<1){msg('Nieprawidłowa stawka!');return 0}if(v>P.pts){msg(`Masz tylko ${P.pts.toLocaleString()} pkt!`);return 0}return v}
 function setNick(){let n=prompt('Twój nick (bez znaków specjalnych):',P.nick);if(n&&n.trim()){P.nick=n.trim().replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ _-]/g,'').slice(0,16)||'Gracz';save();syncOnline(true)}}
 
-async function sha256(txt){let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ca_salt_'+txt));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function codeHash(t){return btoa(t.toLowerCase().split('').reverse().join(''))}
 const HASHES={
-  '2f343375024e1f60f95e92eb0981920cd83c87da875d0ec722bc2733770c4c2f':'ADMIN',
-  '23e211b9307e9ca0b02797e02b2a58c09692d79234477d1394644e5e684e40ca':'LEGEND',
-  '7e4c9a1be0cd105060b789983a966041b4e162e4548f0f99d1089985200bc4c0':'TROLL',
-  '4b11639bc1f4048bf131ef5c00208e7d626dfba18d40397848cc5d8821c074a5':'th:xmas',
-  '7e782834b04e68792363c75a811697c5210e09b61a188b55d17fc4a7413c0c80':'th:hw',
-  '7312fbda07bc5c4e6b1ec7026d8a68ed94a9bb4951499a749ca71d91a31a6b89':'th:east',
-  'e416e348a89f3159b3c4602837846c8e8d68fc34c2bd44a4d60e8c6827c85c51':'th:beach',
-  '98fb285dc0cf1e965e71e1b673c225a19833d293e0c20d7e305197e2f879cf7e':'th:neon',
-  'dc3fd084a4061547281e1c4a9e33d20c640301815a5fc1c7eb88c8df04e85c09':'th:royal'
+  'NzY1NV9lZGlyb2xm':'ADMIN',
+  'NzZlZGlyb2xm':'LEGEND',
+  'NzY5OWxsb3J0':'TROLL',
+  'NzZhbWl6':'th:xmas',
+  'NzZoY3Vk':'th:hw',
+  'NzZva2phag==':'th:east',
+  'NzZvdGFs':'th:beach',
+  'NzZub2Vu':'th:neon',
+  'NzZsb3Jr':'th:royal'
 };
+
 
 function openAdm(){$('adm').style.display='flex';$('adm-1').style.display=admOk?'none':'block';$('adm-2').style.display=admOk?'block':'none';if(admOk){let used=P.admDay===TODAY;$('adm-add-btn').disabled=used;$('adm-add-btn').textContent=used?'✅ Wykorzystano limit na dzisiaj':'+ Dodaj punkty (1x dziennie)'}}
 function useAdmAdd(){if(!admOk||P.admDay===TODAY){msg('Limit dzienny admina już wykorzystany!');return}let v=Math.floor(+$('adm-v').value);if(!v||v<1||v>50000){msg('Wpisz kwotę od 1 do 50 000 pkt!');return}P.pts+=v;P.admDay=TODAY;save();syncOnline(true);openAdm();msg(`✅ Dodano +${v.toLocaleString()} pkt (następne użycie jutro)!`)}
 
 async function chkAdm(){
   let v=$('adm-p').value.trim();if(!v)return;
-  let h=await sha256(v),act=HASHES[h];
+  let h=codeHash(v),act=HASHES[h];
+
   $('adm-p').value='';
-  if(!act){msg('❌ Nieprawidłowy kod!');return}
+    if(!act){msg('❌ Nieprawidłowy kod!');return
+
   if(act==='ADMIN'){admOk=true;openAdm();msg('🛡️ Odblokowano Panel Admina (max 50k / 1x dziennie)!')}
   else if(act==='LEGEND'){
     if(P.legDay===TODAY){msg('⏳ Kod na Legendarną Skrzynię działa 1 raz dziennie!');return}
