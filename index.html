@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Casino Arcade</title>
+<title>Casino Arcade Deluxe HARD</title>
 <style>
 :root{--bg:#060913;--navy:#0d152b;--card:#121d3b;--gold:#d4af37;--gold2:#f9e29c;--txt:#f4f6fb;--mut:#94a3b8;--grn:#10b981;--red:#ef4444;--blu:#38bdf8;--felt:#0b5d3b}
 body.th-xmas{--bg:#120508;--navy:#260a10;--card:#1a2e1f;--gold:#eab308;--gold2:#fef08a;--felt:#14532d}
@@ -12,34 +12,44 @@ body.th-east{--bg:#081711;--navy:#112e22;--card:#193d2d;--gold:#f472b6;--gold2:#
 body.th-beach{--bg:#041b24;--navy:#083344;--card:#0e485e;--gold:#f59e0b;--gold2:#fde68a;--felt:#0284c7}
 body.th-neon{--bg:#05010d;--navy:#120429;--card:#1b073d;--gold:#06b6d4;--gold2:#67e8f9;--felt:#311042}
 body.th-royal{--bg:#0c0a09;--navy:#1c1917;--card:#292524;--gold:#e2e8f0;--gold2:#ffffff;--felt:#1e293b}
+body.th-space{--bg:#02040f;--navy:#0a1128;--card:#121e42;--gold:#818cf8;--gold2:#c7d2fe;--felt:#1e1b4b}
+body.th-lava{--bg:#140402;--navy:#2b0904;--card:#3d1008;--gold:#ef4444;--gold2:#fca5a5;--felt:#7f1d1d}
+body.th-gold{--bg:#141002;--navy:#292004;--card:#3b2e07;--gold:#facc15;--gold2:#fef9c3;--felt:#713f12}
+body.th-matrix{--bg:#010a02;--navy:#041c06;--card:#082e0b;--gold:#22c55e;--gold2:#86efac;--felt:#052e16}
+body.th-dragon{--bg:#120307;--navy:#290610;--card:#3d0a19;--gold:#fb7185;--gold2:#ffe4e6;--felt:#881337}
+body.th-pirate{--bg:#0d0905;--navy:#1f160c;--card:#2e2112;--gold:#d97706;--gold2:#fde68a;--felt:#451a03}
+body.th-diamond{--bg:#031217;--navy:#082630;--card:#0e3a47;--gold:#22d3ee;--gold2:#cffafe;--felt:#155e75}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at top,var(--navy),var(--bg));color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .4s,transform .4s}
+body{background:radial-gradient(circle at top,var(--navy),var(--bg));color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .4s,transform .4s,filter .3s}
 body.flipped{transform:rotate(180deg)}
+body.glitch{filter:hue-rotate(140deg) contrast(1.4) saturate(2)}
+body.inv{filter:invert(1)}
 header{background:#060913ee;border-bottom:1px solid #d4af3755;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:50}
-h1{color:var(--gold2);font-size:1.15rem;text-transform:uppercase;letter-spacing:1px}
+h1{color:var(--gold2);font-size:1.05rem;text-transform:uppercase;letter-spacing:1px}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pill{background:var(--card);border:1px solid #d4af3755;padding:4px 9px;border-radius:20px;font-size:.8rem}
+.pill{background:var(--card);border:1px solid #d4af3755;padding:4px 9px;border-radius:20px;font-size:.78rem}
 .ev-pill{background:#1e1b4b;border:1px solid #818cf8;color:#c7d2fe;padding:4px 9px;border-radius:20px;font-size:.72rem;transition:all .3s}
-.ev-pill.live{background:linear-gradient(90deg,#b91c1c,#d97706);border:2px solid #fef08a;color:#fff;font-size:.92rem;font-weight:900;padding:6px 12px;animation:pulseEv 1s infinite}
+.ev-pill.live{background:linear-gradient(90deg,#b91c1c,#d97706);border:2px solid #fef08a;color:#fff;font-size:.86rem;font-weight:900;padding:5px 11px;animation:pulseEv 1s infinite}
 @keyframes pulseEv{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060913;border:none;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;text-transform:uppercase}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060913;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;text-transform:uppercase;font-size:.85rem}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn-s{background:var(--card);border:1px solid var(--gold);color:var(--gold2);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.8rem}
+.btn-s{background:var(--card);border:1px solid var(--gold);color:var(--gold2);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.78rem}
+.btn-s:disabled{opacity:.4;cursor:not-allowed}
 nav{display:flex;gap:6px;padding:9px 14px;background:#0d152baa;overflow-x:auto;border-bottom:1px solid #ffffff11}
-.tab{background:none;border:1px solid transparent;color:var(--mut);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700;white-space:nowrap}
+.tab{background:none;border:1px solid transparent;color:var(--mut);padding:7px 11px;border-radius:8px;cursor:pointer;font-weight:700;white-space:nowrap;font-size:.84rem}
 .tab.act{border-color:var(--gold);color:var(--gold2);background:#d4af3722}
-.wrap{max-width:1050px;margin:0 auto;padding:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
 .sec{display:none}.sec.act{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:linear-gradient(160deg,var(--card),#090f20);border:1px solid #d4af3755;border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.card h3{color:var(--gold2);font-size:1.05rem}.card p{color:var(--mut);font-size:.83rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,var(--card),#090f20);border:1px solid #d4af3755;border-radius:15px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.card h3{color:var(--gold2);font-size:1.02rem}.card p{color:var(--mut);font-size:.82rem}
 .stage{min-height:310px;background:#060913;border:1px solid #d4af3744;border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;margin-top:12px;user-select:none}
 .risk{background:#060913;border:1px solid #d4af3755;padding:10px 12px;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
-input{background:#060913;border:1px solid var(--gold);color:var(--txt);padding:8px 10px;border-radius:8px;font-size:1rem;outline:none}
-table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-bottom:1px solid #ffffff11;text-align:left;font-size:.84rem}th{color:var(--gold)}
+input,select{background:#060913;border:1px solid var(--gold);color:var(--txt);padding:8px 10px;border-radius:8px;font-size:.95rem;outline:none}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-bottom:1px solid #ffffff11;text-align:left;font-size:.82rem}th{color:var(--gold)}
 .sky{width:100%;height:230px;background:radial-gradient(circle,#0d1b2a,#050a14);border:1px solid #38bdf866;border-radius:10px;position:relative;overflow:hidden;touch-action:none}
 .ret{position:absolute;width:44px;height:44px;border:3px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.wheel-wrap{position:relative;width:195px;height:195px;margin:8px auto}
+.wheel-wrap{position:relative;width:190px;height:190px;margin:8px auto}
 .wheel{width:100%;height:100%;border-radius:50%;border:5px solid var(--gold);background:conic-gradient(#ef4444 0deg 30deg,#111827 30deg 60deg,#ef4444 60deg 90deg,#111827 90deg 120deg,#ef4444 120deg 150deg,#111827 150deg 180deg,#ef4444 180deg 210deg,#111827 210deg 240deg,#ef4444 240deg 270deg,#111827 270deg 300deg,#ef4444 300deg 330deg,#111827 330deg 360deg);transition:transform 3s cubic-bezier(.15,.85,.25,1)}
 .pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--gold2);z-index:5}
 .c-btn{padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;border:2px solid transparent;color:#fff}
@@ -51,16 +61,28 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;border-bottom:1p
 .cs-box{width:100%;max-width:520px;height:110px;background:#070c18;border:2px solid var(--gold);border-radius:12px;position:relative;overflow:hidden;margin:12px 0}
 .cs-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--gold2);box-shadow:0 0 10px var(--gold);z-index:5;transform:translateX(-50%)}
 .cs-strip{display:flex;height:100%;will-change:transform}
-.cs-item{min-width:104px;height:100%;border-right:1px solid #ffffff15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;padding:4px;text-align:center}
+.cs-item{min-width:104px;height:100%;border-right:1px solid #ffffff15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;padding:4px;text-align:center}
 .slot-row{display:flex;gap:12px;margin:14px 0}
 .reel{width:70px;height:80px;background:#070c18;border:3px solid var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;box-shadow:inset 0 0 14px #000}
-.coin{width:106px;height:106px;border-radius:50%;background:radial-gradient(circle,var(--gold2),var(--gold));color:#060913;font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:4px solid #fff5;margin:12px auto;transition:transform .8s ease}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
-.mbox{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:18px;width:100%;max-width:380px;max-height:88vh;overflow-y:auto}
-#toast{position:fixed;bottom:14px;right:14px;background:var(--navy);border:1px solid var(--gold);padding:10px 14px;border-radius:10px;font-size:.86rem;display:none;z-index:110}
+.coin{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,var(--gold2),var(--gold));color:#060913;font-weight:900;font-size:1.25rem;display:flex;align-items:center;justify-content:center;border:4px solid #fff5;margin:12px auto}
+.mine-grid{display:grid;grid-template-columns:repeat(5,48px);gap:6px;margin:10px auto}
+.m-cell{width:48px;height:48px;background:#1e293b;border:2px solid #475569;border-radius:8px;font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800}
+.m-cell.open{background:#0f172a;border-color:var(--gold)}
+.keno-grid{display:grid;grid-template-columns:repeat(6,42px);gap:5px;margin:10px auto}
+.k-num{width:42px;height:38px;background:#1e293b;border:1px solid #475569;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;font-size:.85rem}
+.k-num.sel{background:var(--gold);color:#060913;border-color:#fff}
+.k-num.hit{background:#10b981;color:#fff}
+.chess-board{display:grid;grid-template-columns:repeat(8,36px);grid-template-rows:repeat(8,36px);border:3px solid var(--gold);margin:8px auto}
+.sq{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;cursor:pointer;user-select:none}
+.sq.l{background:#e2e8f0;color:#0f172a}.sq.d{background:#475569;color:#0f172a}
+.sq.sel{outline:3px solid #f59e0b;z-index:2}
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:14px;z-index:99}
+.mbox{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:16px;width:100%;max-width:430px;max-height:88vh;overflow-y:auto}
+#toast{position:fixed;bottom:14px;right:14px;background:var(--navy);border:1px solid var(--gold);padding:10px 14px;border-radius:10px;font-size:.85rem;display:none;z-index:110}
 #fx-layer,#amb-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #amb-layer{z-index:2}#fx-layer{z-index:999}
 #scare-layer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:#ef4444;text-align:center}
+#freeze-layer{position:fixed;inset:0;background:#38bdf822;backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:9998;font-size:1.6rem;font-weight:900;color:#e0f2fe;text-shadow:0 2px 10px #000}
 @keyframes shakeScreen{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(6px,3px)}}
 .shake{animation:shakeScreen .45s ease}
 canvas{border-radius:12px;border:2px solid var(--gold);touch-action:none;max-width:100%}
@@ -70,49 +92,62 @@ canvas{border-radius:12px;border:2px solid var(--gold);touch-action:none;max-wid
 <div id="amb-layer"></div>
 <div id="fx-layer"></div>
 <div id="scare-layer"><div id="scare-ico" style="font-size:7rem">👹</div><div id="scare-txt" style="font-size:1.8rem;font-weight:900;margin-top:10px">BOO!</div></div>
+<div id="freeze-layer">❄️ ZAMROŻONY PRZEZ TROLLA!</div>
 <header>
-  <h1>♠ Casino Arcade</h1>
+  <h1>♠ Casino Arcade HARD</h1>
   <div class="bar">
     <div id="ev-badge" class="ev-pill">⏳ Event (Sob 20:00 PL): ...</div>
-    <div class="pill">👤 <b id="u-nick">Gracz</b> <button onclick="setNick()" style="background:none;border:none;color:var(--gold);cursor:pointer">✏️</button></div>
+    <div class="pill"><span id="u-av">😎</span> <b id="u-nick">Gracz</b> <button onclick="setNick()" style="background:none;border:none;color:var(--gold);cursor:pointer">✏️</button></div>
     <div class="pill">⭐ Poz.<b id="u-lvl" style="color:var(--gold2)">1</b></div>
     <div class="pill">🪙 <b id="u-pts" style="color:var(--gold2)">100</b> pkt</div>
     <div class="pill">🎯 <b id="u-trn" style="color:var(--blu)">0</b></div>
     <button class="btn-s" id="snd-btn" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'">🔊</button>
+    <button class="btn-s" id="adm-btn" style="display:none;border-color:#38bdf8;color:#7dd3fc" onclick="openAdmPanel()">🛡️ Admin</button>
     <button class="btn-s" id="tr-btn" style="display:none;border-color:#ef4444;color:#fca5a5" onclick="openTroll()">😈 Troll</button>
     <button class="btn-s" onclick="openAdm()">🔑 Kody</button>
   </div>
 </header>
 <nav>
-  <button class="tab act" onclick="go('games',this)">🎮 Gry</button>
+  <button class="tab act" onclick="go('games',this)">🎮 Gry HARD (18)</button>
   <button class="tab" onclick="go('cases',this)">📦 Skrzynki CS</button>
-  <button class="tab" onclick="go('themes',this)">🎨 Motywy</button>
+  <button class="tab" onclick="go('shop',this)">🛒 Sklep & Bonus</button>
+  <button class="tab" onclick="go('themes',this)">🎨 Motywy (14)</button>
   <button class="tab" onclick="go('rank',this)">🏆 Ranking</button>
-  <button class="tab" onclick="go('ach',this)">🎖️ Odznaki</button>
+  <button class="tab" onclick="go('ach',this)">🎖️ Misje & Odznaki</button>
   <button class="tab" onclick="go('hist',this)">📜 Historia</button>
 </nav>
 <div class="wrap">
   <div id="s-games" class="sec act">
     <div id="lobby" class="grid">
-      <div class="card"><div><h3>🎱 Bilard 8-Ball</h3><p>Wbij wszystkie kolorowe bile, a na końcu czarną 8 w limicie ruchów! Wygrana x3 (x4 za szybkie czyszczenie)!</p></div><button class="btn" onclick="play('pool')">Zagraj</button></div>
-      <div class="card"><div><h3>🧽 Graj w Gąbkę</h3><p>Mega szybki wyścig klikania! Zalej gąbkę-chlebek płynem szybciej niż boty — wygrana x3!</p></div><button class="btn" onclick="play('sponge')">Zagraj</button></div>
-      <div class="card"><div><h3>⛓️ Klatka Refleksu</h3><p>Zniszcz wszystkie czarne ludziki w klatce! Jedno kliknięcie w białego = natychmiastowa przegrana (x2.5)!</p></div><button class="btn" onclick="play('cage')">Zagraj</button></div>
-      <div class="card"><div><h3>🎰 Automat 777</h3><p>Zakręć 3 bębnami! Trzy takie same symbole dają od x3 aż do x50 (777)!</p></div><button class="btn" onclick="play('slots')">Zagraj</button></div>
-      <div class="card"><div><h3>🪙 Orzeł czy Reszka</h3><p>Wybierz stronę złotej monety i rzuć — wygrana x2!</p></div><button class="btn" onclick="play('coin')">Zagraj</button></div>
-      <div class="card"><div><h3>🃏 Szybki Poker (5 Kart)</h3><p>Wymień karty i ułóż min. Dwie Pary (x2) aż do Pokera (x50)!</p></div><button class="btn" onclick="play('poker')">Zagraj</button></div>
-      <div class="card"><div><h3>🎡 Złote Koło</h3><p>Wpisz stawkę, wybierz Czerwony lub Czarny i zakręć kołem!</p></div><button class="btn" onclick="play('wheel')">Zagraj</button></div>
-      <div class="card"><div><h3>✈️ Podniebny Łowca (HARD)</h3><p>Ekstremalne tempo: zestrzel 18 szybkich myśliwców w 11 sekund!</p></div><button class="btn" onclick="play('planes')">Zagraj</button></div>
-      <div class="card"><div><h3>🛩️ Celownik (HARD Trening)</h3><p>Błyskawiczny myśliwiec zmieniający kurs! Osobne punkty treningowe.</p></div><button class="btn" onclick="play('sniper')">Trenuj</button></div>
-      <div class="card"><div><h3>🎲 Złote Kości</h3><p>Wysoka poprzeczka: wyrzuć sumę 9 lub więcej!</p></div><button class="btn" onclick="play('dice')">Zagraj</button></div>
-      <div class="card"><div><h3>🔢 Szyfr Sejfu</h3><p>Odgadnij liczbę 1–100 w maksymalnie 5 próbach.</p></div><button class="btn" onclick="play('guess')">Zagraj</button></div>
-      <div class="card"><div><h3>🎯 Mistrz Tarczy</h3><p>Traf szybki ruchomy celownik w środek tarczy (min. 85 pkt).</p></div><button class="btn" onclick="play('target')">Zagraj</button></div>
+      <div class="card"><div><h3>💣 Saper HARD (5×5)</h3><p>8–14 min na planszy! Odkrywaj diamenty Solo lub Online vs Gracz i wypłać rosnący mnożnik!</p></div><button class="btn" onclick="play('mines')">Zagraj</button></div>
+      <div class="card"><div><h3>📈 Crash HARD</h3><p>Błyskawiczna rakieta! Wypłać zanim wybuchnie — Solo lub rywalizuj z wynikiem gracza Online!</p></div><button class="btn" onclick="play('crash')">Zagraj</button></div>
+      <div class="card"><div><h3>🎡 Ruletka HARD (0–24)</h3><p>25 pól! Czerwone/Czarne (x2.1) lub dokładny numer 0–24 (x24)! Solo lub Online!</p></div><button class="btn" onclick="play('roulette')">Zagraj</button></div>
+      <div class="card"><div><h3>🎱 Keno HARD (1–30)</h3><p>Wybierz 3–5 liczb, losujemy tylko 6 kul z 30! Trafienia płacą do x80! Solo lub Online!</p></div><button class="btn" onclick="play('keno')">Zagraj</button></div>
+      <div class="card"><div><h3>🃏 Blackjack 21 (HARD)</h3><p>Krupier dobiera do 18! Pokonaj krupiera lub wynik gracza Online (x2.3 / x3)!</p></div><button class="btn" onclick="play('bj')">Zagraj</button></div>
+      <div class="card"><div><h3>♟️ Szachy AI (HARD)</h3><p>Mądry bot analizujący bicia i obronę lub pojedynek na ruchy Online! Wygrana x4!</p></div><button class="btn" onclick="play('chess')">Zagraj</button></div>
+      <div class="card"><div><h3>🎱 Bilard 8-Ball (HARD)</h3><p>Tylko 8 lub 6 strzałów na 5 bil + czarną 8! Tryb Solo lub wyzwanie Online (x4 / x6)!</p></div><button class="btn" onclick="play('pool')">Zagraj</button></div>
+      <div class="card"><div><h3>🧽 Graj w Gąbkę (HARD)</h3><p>Gąbka-chlebek i 4 postacie! Szybkie klikanie Solo vs szybkie boty lub 4 graczy Online (x4)!</p></div><button class="btn" onclick="play('sponge')">Zagraj</button></div>
+      <div class="card"><div><h3>⛓️ Klatka Refleksu (HARD)</h3><p>12 szybkich czarnych celów i 6 białych pułapek! Solo lub pojedynek na czas Online (x3.5)!</p></div><button class="btn" onclick="play('cage')">Zagraj</button></div>
+      <div class="card"><div><h3>🎰 Automat 777 (HARD)</h3><p>6 symboli na 3 bębnach! Trzy identyczne dają od x8 aż do x100 (777)! Solo lub Online!</p></div><button class="btn" onclick="play('slots')">Zagraj</button></div>
+      <div class="card"><div><h3>🪙 Orzeł czy Reszka (HARD)</h3><p>Seria 2 rzutów z rzędu lub pojedynek Online z innym graczem (x3.5)!</p></div><button class="btn" onclick="play('coin')">Zagraj</button></div>
+      <div class="card"><div><h3>♠️ Poker HARD (Two Pair+)</h3><p>Wygrywa od Dwóch Par (x2.5) przez Trójkę (x4), Strita (x7) aż do Pokera (x80)! Solo/Online!</p></div><button class="btn" onclick="play('poker')">Zagraj</button></div>
+      <div class="card"><div><h3>🎯 Złote Koło (HARD)</h3><p>Koło z polami pułapkami (0)! Obstaw kolor Solo lub Online (x2.5)!</p></div><button class="btn" onclick="play('wheel')">Zagraj</button></div>
+      <div class="card"><div><h3>✈️ Podniebny Łowca (HARD)</h3><p>Zestrzel 22 ultraszybkie myśliwce w 10 sekund! Solo lub rekord Online (x4)!</p></div><button class="btn" onclick="play('planes')">Zagraj</button></div>
+      <div class="card"><div><h3>🛩️ Celownik (HARD Trening)</h3><p>Myśliwiec robi uniki! Zdobywaj punkty treningowe Solo lub w rankingu Online.</p></div><button class="btn" onclick="play('sniper')">Trenuj</button></div>
+      <div class="card"><div><h3>🎲 Złote Kości (HARD 10+)</h3><p>Wyrzuć sumę 10 lub więcej (x3) albo pokonaj rzut gracza Online!</p></div><button class="btn" onclick="play('dice')">Zagraj</button></div>
+      <div class="card"><div><h3>🔢 Szyfr Sejfu (HARD)</h3><p>Odgadnij liczbę 1–100 w zaledwie 4 próbach! Solo lub wyścig Online (x3.5)!</p></div><button class="btn" onclick="play('guess')">Zagraj</button></div>
+      <div class="card"><div><h3>🏹 Mistrz Tarczy (HARD 92+)</h3><p>Błyskawiczny pasek! Traf minimum 92/100 pkt Solo lub pobij wynik Online (x3.5)!</p></div><button class="btn" onclick="play('target')">Zagraj</button></div>
     </div>
     <div id="arena" style="display:none" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="a-title">Gra</h3><button class="btn-s" onclick="back()">← Powrót</button></div>
       <div id="r-box" class="risk">
-        <span>Stawka (masz <b id="r-max">100</b> pkt):</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span>Tryb:</span>
+          <select id="g-mode"><option value="solo">🤖 Solo (HARD)</option><option value="online">🌐 Online vs Gracz</option></select>
+          <span>Stawka (<b id="r-max">100</b>):</span>
+        </div>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-          <input type="number" id="r-in" placeholder="np. 50" min="1" step="1" style="width:115px;text-align:center;font-weight:800;color:var(--gold2)">
+          <input type="number" id="r-in" placeholder="np. 50" min="1" step="1" style="width:100px;text-align:center;font-weight:800;color:var(--gold2)">
           <button class="btn-s" onclick="$('r-in').value=Math.max(1,Math.floor(P.pts/2))">1/2</button>
           <button class="btn-s" onclick="$('r-in').value=P.pts">MAX</button>
         </div>
@@ -124,7 +159,7 @@ canvas{border-radius:12px;border:2px solid var(--gold);touch-action:none;max-wid
   <div id="s-cases" class="sec">
     <div class="card" style="margin-bottom:12px">
       <h3>🎁 Skrzynie CS (Zadania Dzienne + Sklep)</h3>
-      <p>Odblokuj za dzienne wygrane w grach lub kup od razu za punkty! W każdej skrzynce możesz trafić punkty, rzadkie motywy/efekty... albo <b>Pusto / Pudło</b>! Dzisiaj wygrano w grach: <b id="d-won" style="color:var(--gold2)">0</b> pkt</p>
+      <p>Odblokuj za dzienne wygrane lub kup za punkty! Dzisiaj wygrano w grach: <b id="d-won" style="color:var(--gold2)">0</b> pkt</p>
     </div>
     <div id="case-arena" style="display:none;margin-bottom:12px" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="ca-title">Otwieranie Skrzyni</h3><button class="btn-s" onclick="if(!cSpin)$('case-arena').style.display='none'">Zamknij</button></div>
@@ -134,545 +169,396 @@ canvas{border-radius:12px;border:2px solid var(--gold);touch-action:none;max-wid
     <div class="grid" id="cases-grid"></div>
   </div>
 
-  <div id="s-themes" class="sec"><div class="card"><h3>🎨 Kolekcja Motywów i Efektów</h3><p>Trafiaj motywy w Skrzynkach CS lub odblokowuj kodami. Zmieniają wygląd kasyna, stołu do bilarda oraz efekty w tle!</p><div class="grid" id="themes-grid" style="margin-top:10px"></div></div></div>
-  <div id="s-rank" class="sec"><div class="card"><h3>🏆 TOP 15 Graczy (Online)</h3><table><thead><tr><th>#</th><th>Gracz</th><th>Poziom</th><th>Punkty</th></tr></thead><tbody id="t-rank"></tbody></table></div></div>
-  <div id="s-ach" class="sec"><div class="card"><h3>🎖️ Statystyki i Odznaki</h3><p id="a-stat" style="color:var(--mut)"></p><div id="a-list" style="margin-top:10px"></div></div></div>
-  <div id="s-hist" class="sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>📜 Historia</h3><button class="btn-s" onclick="if(P.pts<20&&!roundBusy){P.pts+=50;save();msg('+50 pkt ratunkowych!')}else msg('Dostępne poniżej 20 pkt (poza grą)')">🆘 +50 pkt</button></div><table><thead><tr><th>Gra</th><th>Wynik</th><th>Zmiana</th></tr></thead><tbody id="t-hist"></tbody></table></div></div>
-</div>
+  <div id="s-shop" class="sec">
+    <div class="card" style="margin-bottom:12px">
+      <h3>🎁 Darmowy Bonus Dzienny (Co 24h)</h3>
+      <p>Odbierz codzienną paczkę punktów i XP!</p>
+      <button id="daily-btn" class="btn" style="max-width:260px" onclick="claimDaily()">🎁 Odbierz Bonus Dzienny</button>
+    </div>
+    <div class="card">
+      <h3>🎭 Sklep z Avatarami VIP</h3>
+      <p>Kup unikalny avatar widoczny w rankingu online i w grach!</p>
+      <div class="grid" id="av-grid" style="margin-top:10px"></div>
+    </div>
+  </div>
 
+  <div id="s-themes" class="sec"><div class="card"><h3>🎨 Kolekcja 14 Motywów i Efektów</h3><p>Trafiaj motywy w Skrzynkach CS lub odblokowuj tajnymi kodami!</p><div class="grid" id="themes-grid" style="margin-top:10px"></div></div></div>
+  <div id="s-rank" class="sec"><div class="card"><h3>🏆 TOP 15 Graczy (Online)</h3><table><thead><tr><th>#</th><th>Gracz</th><th>Poziom</th><th>Punkty</th></tr></thead><tbody id="t-rank"></tbody></table></div></div>
+  <div id="s-ach" class="sec"><div class="card"><h3>🎖️ Misje Dzienne & Odznaki</h3><p id="a-stat" style="color:var(--mut)"></p><div id="m-list" style="margin:10px 0"></div><h4 style="color:var(--gold2);margin-top:10px">Odznaki</h4><div id="a-list" style="margin-top:6px"></div></div></div>
+  <div id="s-hist" class="sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><h3>📜 Historia</h3><div style="display:flex;gap:6px"><select id="h-flt" onchange="ui()"><option value="all">Wszystkie</option><option value="win">Wygrane</option><option value="lose">Przegrane</option></select><button class="btn-s" onclick="if(P.pts<20&&!roundBusy){P.pts+=50;save();msg('+50 pkt ratunkowych!')}else msg('Dostępne poniżej 20 pkt (poza grą)')">🆘 +50 pkt</button></div></div><table><thead><tr><th>Gra</th><th>Wynik</th><th>Zmiana</th></tr></thead><tbody id="t-hist"></tbody></table></div></div>
+</div>
 <div id="adm" class="modal"><div class="mbox">
-  <div style="display:flex;justify-content:space-between;margin-bottom:12px"><h3>🔑 Kody & Panel Admina</h3><button onclick="$('adm').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
-  <div id="adm-1"><input type="password" id="adm-p" placeholder="Wpisz tajny kod..." style="width:100%;margin-bottom:10px"><button class="btn" onclick="chkAdm()">Zatwierdź kod</button></div>
-  <div id="adm-2" style="display:none"><p id="adm-info" style="font-size:.82rem;color:var(--mut);margin-bottom:8px">Limit: max 50 000 pkt, 1 raz dziennie.</p><input type="number" id="adm-v" value="10000" min="1" max="50000" style="width:100%;margin-bottom:10px;font-weight:700;color:var(--gold2)"><button id="adm-add-btn" class="btn" onclick="useAdmAdd()">+ Dodaj punkty (1x dziennie)</button></div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>🔑 Wprowadź Tajny Kod</h3><button onclick="$('adm').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
+  <input type="password" id="adm-p" onkeydown="if(event.key==='Enter')chkAdm()" placeholder="Wpisz tajny kod..." style="width:100%;margin-bottom:10px">
+  <button class="btn" onclick="chkAdm()">Zatwierdź kod</button>
+</div></div>
+
+<div id="adm-m" class="modal"><div class="mbox" style="border-color:#38bdf8">
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3 style="color:#7dd3fc">🛡️ Panel Admina (15 min)</h3><button onclick="$('adm-m').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
+  <p style="font-size:.8rem;color:#7dd3fc;margin-bottom:6px">Czas sesji: <b id="adm-left">15:00</b> (potem blokada 48h) | Limit dzienny: <b id="adm-lim">0</b>/50 000 pkt</p>
+  <div style="display:flex;gap:5px;margin-bottom:8px"><input type="number" id="adm-v" value="10000" style="flex:1"><button class="btn-s" onclick="admSelf('add')">+ Dodaj</button><button class="btn-s" onclick="admSelf('sub')">- Odejmij</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
+    <button class="btn-s" onclick="P.xp+=500;save();msg('+500 XP')">⭐ +500 XP</button>
+    <button class="btn-s" onclick="P.trn+=50;save();msg('+50 Tren.')">🎯 +50 Tren.</button>
+    <button class="btn-s" onclick="P.themes=Object.keys(THEMES);P.avs=AVATARS.map(a=>a.i);save();msg('Odblokowano motywy!')">🎨 Motywy/Avatary</button>
+    <button class="btn-s" onclick="forceEv=!forceEv;updateEventClock();msg(forceEv?'🔥 Wymuszono Event x3.5!':'Event normalny')">🔥 Przełącz Event x3.5</button>
+  </div>
+  <hr style="border-color:#ffffff22;margin:8px 0">
+  <p style="font-size:.8rem;color:var(--gold2);margin-bottom:5px">🌐 Zarządzaj Graczami Online (w ramach limitu 50k/dzień):</p>
+  <div style="display:flex;gap:5px;margin-bottom:6px"><select id="adm-usr" style="flex:1"></select><input type="number" id="adm-uv" value="5000" style="width:90px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+    <button class="btn-s" onclick="admUser('add')">+ Daj pkt</button>
+    <button class="btn-s" style="border-color:#ef4444;color:#fca5a5" onclick="admUser('sub')">- Zabierz pkt</button>
+  </div>
 </div></div>
 
 <div id="troll-m" class="modal"><div class="mbox" style="border-color:#ef4444">
-  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3 style="color:#fca5a5">😈 Troll Panel Online</h3><button onclick="$('troll-m').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
-  <p style="font-size:.8rem;color:#fca5a5;margin-bottom:10px">Pozostały czas sesji: <b id="tr-left">15:00</b> (potem blokada 48h)</p>
-  <button class="btn-s" style="width:100%;margin-bottom:10px" onclick="loadTrollTargets()">🔄 Odśwież listę graczy online</button>
+  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3 style="color:#fca5a5">😈 Mega Troll Panel (15 min)</h3><button onclick="$('troll-m').style.display='none'" style="background:none;border:none;color:#fff;font-size:1.2rem">✕</button></div>
+  <p style="font-size:.8rem;color:#fca5a5;margin-bottom:8px">Pozostały czas sesji: <b id="tr-left">15:00</b> (potem blokada 48h)</p>
+  <button class="btn-s" style="width:100%;margin-bottom:8px" onclick="loadTrollTargets()">🔄 Odśwież listę graczy online</button>
   <div id="tr-list" style="display:flex;flex-direction:column;gap:8px"></div>
 </div></div>
-
 <div id="toast"></div>
 <script>
-const TODAY=new Date().toISOString().slice(0,10);
-const API_URL=['https://','api.','npoint.','io/','11f9ed223d68a6e797d2'].join('');
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJC'.includes(e.key.toUpperCase()))||(e.ctrlKey&&'US'.includes(e.key.toUpperCase())))e.preventDefault();});
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function sig(o){let s=`${o.uid}|${o.pts}|${o.trn}|${o.xp}|${o.w}|ca_sec_991`;let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
-let rawP=JSON.parse(localStorage.getItem('ca_v9')||'null');
-let P=rawP||{uid:'u_'+Math.random().toString(36).slice(2,9),sec:Math.random().toString(36).slice(2,12),nick:'Gracz_'+Math.floor(100+Math.random()*900),pts:100,trn:0,xp:0,w:0,g:0,rec:{p:0,s:0},h:[],day:TODAY,dayWon:0,claimed:{},themes:['def'],curTheme:'def',admDay:'',legDay:'',trUntil:0,trCdUntil:0,seenTr:{}};if(!P.s2){P.pts=100;P.dayWon=0;P.claimed={};P.h=[];P.s2=true}
-
-if(rawP&&rawP.sig&&rawP.sig!==sig(rawP)){P.pts=100;P.xp=0;P.w=0;P.themes=['def'];P.curTheme='def'}
-if(!P.uid)P.uid='u_'+Math.random().toString(36).slice(2,9);
-if(!P.sec)P.sec=Math.random().toString(36).slice(2,12);
-if(!Array.isArray(P.themes))P.themes=['def'];
-if(!P.curTheme)P.curTheme='def';
-if(!P.seenTr)P.seenTr={};
-if(P.day!==TODAY){P.day=TODAY;P.dayWon=0;P.claimed={}}
-
-let tmr=null,raf=null,admOk=false,snd=true,actx=null,wCol='red',wDeg=0,wSpin=false,cSpin=false,sSpin=false,cPick='ORZEŁ',cDeg=0,pkDeck=[],pkHand=[],pkHold=[],pkBet=0,roundBusy=false,activeBet=0;
-
+const _U=atob('aHR0cHM6Ly9hcGkubnBvaW50LmlvLzQ0MmU5ZTBlNTA5MThiN2UzZTRk');
+const todayStr=()=>new Date().toISOString().slice(0,10);
 const THEMES={
-  def:{name:'♠ Klasyczne Złoto',cls:'',ico:'✨',felt:'#0b5d3b',desc:'Eleganckie kasyno i klasyczny zielony stół.'},
-  xmas:{name:'🎄 Boże Narodzenie',cls:'th-xmas',ico:'❄️',felt:'#14532d',desc:'Świąteczna atmosfera, padający śnieg i choinkowe sukno!'},
-  hw:{name:'🎃 Halloween',cls:'th-hw',ico:'🦇',felt:'#2e1065',desc:'Mroczny, straszny klimat, latające nietoperze i upiorny stół!'},
-  east:{name:'🐣 Wielkanoc',cls:'th-east',ico:'🥚',felt:'#15803d',desc:'Wiosenne barwy, spadające pisanki i radosne efekty!'},
-  beach:{name:'🏖️ Plażowy Raj',cls:'th-beach',ico:'☀️',felt:'#0284c7',desc:'Wakacyjne słońce, turkusowa woda i plażowy luz!'},
-  neon:{name:'🌌 Cyberpunk Neon',cls:'th-neon',ico:'⚡',felt:'#311042',desc:'Futurystyczne neony i laserowe wyładowania!'},
-  royal:{name:'👑 Królewski Diament',cls:'th-royal',ico:'💎',felt:'#1e293b',desc:'Ekskluzywny motyw dla prawdziwych milionerów kasyna!'}
+  default:{n:'Klasyczne Złoto',c:'',p:'✨'},xmas:{n:'Zimowy Mróz',c:'th-xmas',p:'❄️'},
+  hw:{n:'Mroczny Duch',c:'th-hw',p:'👻'},east:{n:'Wiosenny Ogród',c:'th-east',p:'🌸'},
+  beach:{n:'Złota Plaża',c:'th-beach',p:'🌴'},neon:{n:'Cyber Neon',c:'th-neon',p:'⚡'},
+  royal:{n:'Królewska Platyna',c:'th-royal',p:'👑'},space:{n:'Głęboki Kosmos',c:'th-space',p:'🪐'},
+  lava:{n:'Wulkaniczna Lawa',c:'th-lava',p:'🔥'},gold:{n:'Czyste Złoto',c:'th-gold',p:'💰'},
+  matrix:{n:'Haker Matrix',c:'th-matrix',p:'📟'},dragon:{n:'Smoczy Ogień',c:'th-dragon',p:'🐉'},
+  pirate:{n:'Skarb Piratów',c:'th-pirate',p:'🏴‍☠️'},diamond:{n:'Lodowy Diament',c:'th-diamond',p:'💎'}
 };
-
-const CASES=[
-  {id:'c1',name:'📦 Zwykła Skrzynia',req:200,price:2500,c:'#3b82f6',loot:[
-    {n:'💨 Pusto / Pudło!',v:0,c:'#64748b',w:2600},
-    {n:'25 pkt',v:25,c:'#3b82f6',w:2800},
-    {n:'75 pkt',v:75,c:'#3b82f6',w:2000},
-    {n:'200 pkt',v:200,c:'#8b5cf6',w:1200},
-    {n:'🏖️ Motyw: Plażowy',th:'beach',v:0,c:'#f59e0b',w:800},
-    {n:'🐣 Motyw: Wielkanoc',th:'east',v:0,c:'#ec4899',w:600}
-  ]},
-  {id:'c2',name:'💠 Elitarna Skrzynia',req:2500,price:35000,c:'#a855f7',loot:[
-    {n:'💨 Pusto / Pudło!',v:0,c:'#64748b',w:2200},
-    {n:'500 pkt',v:500,c:'#3b82f6',w:2600},
-    {n:'2 500 pkt',v:2500,c:'#8b5cf6',w:2200},
-    {n:'10 000 pkt',v:10000,c:'#ec4899',w:1400},
-    {n:'🎄 Motyw: Boże Narodzenie',th:'xmas',v:0,c:'#10b981',w:900},
-    {n:'🎃 Motyw: Halloween',th:'hw',v:0,c:'#f97316',w:700}
-  ]},
-  {id:'c3',name:'👑 Legendarna Skrzynia',req:50000,price:1000000,c:'#f59e0b',loot:[
-    {n:'💨 Pusto / Pudło!',v:0,c:'#64748b',w:1800},
-    {n:'150 000 pkt',v:150000,c:'#8b5cf6',w:2700},
-    {n:'500 000 pkt',v:500000,c:'#ec4899',w:2300},
-    {n:'1 500 000 pkt',v:1500000,c:'#ef4444',w:1500},
-    {n:'🌌 Motyw: Cyberpunk Neon',th:'neon',v:0,c:'#06b6d4',w:950},
-    {n:'👑 Motyw: Królewski Diament',th:'royal',v:0,c:'#f59e0b',w:650},
-    {n:'★ MEGA JACKPOT 5 000 000 ★',v:5000000,c:'#fde047',w:100}
-  ]}
+const AVATARS=[
+  {i:'😎',n:'Klasyk',c:0},{i:'🦊',n:'Sprytny Lis',c:350},{i:'🐺',n:'Alfa Wilk',c:900},
+  {i:'🦁',n:'Król Dżungli',c:2000},{i:'🐉',n:'Smok VIP',c:5000},{i:'👑',n:'Imperator',c:12000},
+  {i:'👽',n:'Kosmita',c:25000},{i:'💀',n:'Żniwiarz',c:50000}
 ];
-
-function applyTheme(id){
-  if(!THEMES[id]||!P.themes.includes(id))id='def';
-  P.curTheme=id;document.body.className=THEMES[id].cls;
-  let amb=$('amb-layer');amb.innerHTML='';
-  if(id!=='def'){
-    let count=id==='xmas'||id==='hw'?18:10;
-    for(let i=0;i<count;i++){
-      let d=document.createElement('div');d.textContent=THEMES[id].ico;
-      d.style.cssText=`position:fixed;left:${Math.random()*96}%;top:${Math.random()*92}%;font-size:${.9+Math.random()*1.1}rem;opacity:.22;transition:transform 6s ease-in-out`;
-      amb.appendChild(d);
-    }
-  }
+const CASES=[
+  {id:'daily',n:'Skrzynia Dnia',req:400,cost:600,drops:[{t:'pts',v:450,l:'450 pkt',w:35},{t:'pts',v:900,l:'900 pkt',w:25},{t:'xp',v:200,l:'+200 XP',w:20},{t:'th',v:'beach',l:'Motyw: Plaża',w:8},{t:'th',v:'xmas',l:'Motyw: Zima',w:7},{t:'th',v:'pirate',l:'Motyw: Pirat',w:5}]},
+  {id:'pro',n:'Skrzynia Gracza',req:2000,cost:3000,drops:[{t:'pts',v:2200,l:'2 200 pkt',w:35},{t:'pts',v:4500,l:'4 500 pkt',w:25},{t:'xp',v:500,l:'+500 XP',w:18},{t:'th',v:'east',l:'Motyw: Wiosna',w:8},{t:'th',v:'hw',l:'Motyw: Duch',w:7},{t:'th',v:'matrix',l:'Motyw: Matrix',w:7}]},
+  {id:'elite',n:'Skrzynia Elitarna',req:7000,cost:10000,drops:[{t:'pts',v:7500,l:'7 500 pkt',w:35},{t:'pts',v:15000,l:'15 000 pkt',w:25},{t:'xp',v:1200,l:'+1200 XP',w:18},{t:'th',v:'neon',l:'Motyw: Neon',w:8},{t:'th',v:'space',l:'Motyw: Kosmos',w:7},{t:'th',v:'lava',l:'Motyw: Lawa',w:7}]},
+  {id:'leg',n:'Skrzynia Legendarna',req:25000,cost:35000,drops:[{t:'pts',v:30000,l:'30 000 pkt',w:35},{t:'pts',v:60000,l:'60 000 pkt',w:25},{t:'xp',v:3000,l:'+3000 XP',w:18},{t:'th',v:'royal',l:'Motyw: Platyna',w:8},{t:'th',v:'dragon',l:'Motyw: Smok',w:7},{t:'th',v:'diamond',l:'Motyw: Diament',w:7}]}
+];
+const MISSIONS=[
+  {id:'m1',n:'Wygraj 3 gry HARD dzisiaj',g:3,k:'dWins',r:350},
+  {id:'m2',n:'Zdobądź 800 pkt z wygranych dzisiaj',g:800,k:'dayWon',r:500},
+  {id:'m3',n:'Zagraj 6 rund dzisiaj',g:6,k:'dPlays',r:300}
+];
+function sig(o){let s=`${o.id}|${o.pts}|${o.xp}|${o.trn}|${o.admAdded}|${o.themes.length}|CA_SEC_99`;let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16);}
+let def={id:'u_'+Math.random().toString(36).slice(2,9),nick:'Gracz',av:'😎',avs:['😎'],pts:100,trn:0,xp:0,wins:0,plays:0,dWins:0,dPlays:0,claimed:{},hist:[],themes:['default'],theme:'default',day:todayStr(),dayWon:0,cases:{},codes:{},admAdded:0,admEnd:0,admCdUntil:0,legDay:'',c1Day:'',c2Day:'',c3Day:'',dailyDay:'',trEnd:0,trCdUntil:0,seenTr:{}};
+let raw=JSON.parse(localStorage.getItem('ca_sec_v4')||'null');
+let P=Object.assign({},def,(raw&&raw.d&&raw.s===sig(Object.assign({},def,raw.d)))?raw.d:{});
+if(P.day!==todayStr()){P.day=todayStr();P.dayWon=0;P.dWins=0;P.dPlays=0;P.cases={};P.claimed={};P.admAdded=0;}
+let snd=true,cSpin=false,roundBusy=false,forceEv=false,evMult=1,loopId=null,onlineCache={users:{},trolls:[]};
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+function beep(f,d=.1,t='sine'){if(!snd)return;try{let o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function msg(t){let e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2700)}
+function getPLNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Warsaw'}));}
+function updateEventClock(){
+  let pl=getPLNow(),d=pl.getDay(),h=pl.getHours(),m=pl.getMinutes(),s=pl.getSeconds();
+  let live=forceEv||(d===6&&h>=20&&h<21),b=$('ev-badge');
+  if(live){evMult=3.5;b.className='ev-pill live';b.textContent=forceEv?'🔥 EVENT ADMINA: x3.5 PKT!':`🔥 EVENT NA ŻYWO (x3.5 PKT): ${59-m}m ${59-s}s`;}
+  else{evMult=1;b.className='ev-pill';let days=(6-d+7)%7;if(d===6&&h>=21)days=7;let tgt=new Date(pl);tgt.setDate(pl.getDate()+days);tgt.setHours(20,0,0,0);let diff=Math.max(0,Math.floor((tgt-pl)/1000));let dd=Math.floor(diff/86400),hh=Math.floor((diff%86400)/3600),mm=Math.floor((diff%3600)/60);b.textContent=`⏳ Event x3.5 (Sob 20:00): ${dd}d ${hh}h ${mm}m`;}
+}
+setInterval(updateEventClock,1000);
+function applyTheme(t){
+  if(!P.themes.includes(t))return;P.theme=t;document.body.className=THEMES[t].c;
+  let amb=$('amb-layer');amb.innerHTML='';let em={xmas:'❄️',hw:'🦇',east:'🌸',beach:'☀️',neon:'⚡',royal:'✨',space:'🪐',lava:'🔥',gold:'💰',matrix:'01',dragon:'🔥',pirate:'🪙',diamond:'💎'}[t];
+  if(em)for(let i=0;i<14;i++){let s=document.createElement('span');s.textContent=em;s.style.cssText=`position:absolute;left:${Math.random()*95}vw;top:${Math.random()*95}vh;opacity:.22;font-size:${14+Math.random()*16}px`;amb.appendChild(s);}
   save();
 }
-
-function getPlTime(){
-  let now=new Date();
-  let parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(now);
-  let m={};parts.forEach(p=>m[p.type]=p.value);
-  let days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-  return{dow:days[m.weekday],h:+m.hour,min:+m.minute,s:+m.second};
-}
-function isEventLive(){let t=getPlTime();return t.dow===6&&t.h===20&&t.min<30}
-function updateEventClock(){
-  let t=getPlTime(),b=$('ev-badge');
-  if(t.dow===6&&t.h===20&&t.min<30){
-    let rem=(29-t.min)*60+(60-t.s);
-    b.className='ev-pill live';
-    b.textContent=`🔥 MEGA EVENT x3.5! Koniec za: ${Math.floor(rem/60)}m ${rem%60}s`;
-  }else{
-    let daysAhead=(6-t.dow+7)%7;
-    let secToday=t.h*3600+t.min*60+t.s;
-    let targetSec=20*3600;
-    if(daysAhead===0&&secToday>=targetSec)daysAhead=7;
-    let diff=daysAhead*86400+(targetSec-secToday);
-    let d=Math.floor(diff/86400),h=Math.floor((diff%86400)/3600),m=Math.floor((diff%3600)/60),s=diff%60;
-    b.className='ev-pill';
-    b.textContent=`⏳ Event (Sob 20:00 PL): ${d}d ${h}g ${m}m ${s}s`;
-  }
-  let tb=$('tr-btn');
-  if(Date.now()<P.trUntil){
-    tb.style.display='inline-block';
-    let r=Math.max(0,Math.ceil((P.trUntil-Date.now())/1000));
-    if($('tr-left'))$('tr-left').textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;
-  }else{
-    if(P.trUntil>0){P.trUntil=0;P.trCdUntil=Date.now()+48*3600*1000;save();$('troll-m').style.display='none';msg('😈 Czas Troll Panelu minął! Blokada na 48h.')}
-    tb.style.display='none';
-  }
-}
-function beep(f,t='triangle',d=.14,dl=0){if(!snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();let o=actx.createOscillator(),g=actx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.13,actx.currentTime+dl);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dl+d);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+dl);o.stop(actx.currentTime+dl+d)}catch(e){}}
-function fxWin(){beep(523,'triangle',.14,0);beep(659,'triangle',.14,.12);beep(784,'triangle',.25,.24);beep(1046,'triangle',.35,.36);let L=$('fx-layer'),cols=['#ffd700','#10b981','#38bdf8','#f43f5e','#a855f7'],ico=THEMES[P.curTheme]?.ico||'✨';for(let i=0;i<32;i++){let d=document.createElement('div');let a=Math.random()*Math.PI*2,dist=80+Math.random()*160;if(i%3===0&&P.curTheme!=='def'){d.textContent=ico;d.style.cssText='position:fixed;left:50%;top:45%;font-size:1.3rem;transition:all .95s ease-out'}else{d.style.cssText=`position:fixed;left:50%;top:45%;width:9px;height:9px;border-radius:50%;background:${cols[i%5]};transition:all .9s ease-out`}L.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(0)`;d.style.opacity='0'});setTimeout(()=>d.remove(),950)}}
-function fxLose(){beep(310,'sawtooth',.2,0);beep(260,'sawtooth',.2,.18);beep(190,'sawtooth',.38,.36);document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');let L=$('fx-layer');for(let i=0;i<14;i++){let d=document.createElement('div');d.textContent='💔';d.style.cssText=`position:fixed;left:${10+Math.random()*80}%;top:-20px;font-size:1.4rem;transition:all 1.1s ease-in`;L.appendChild(d);requestAnimationFrame(()=>{d.style.top='95%';d.style.opacity='0'});setTimeout(()=>d.remove(),1150)}}
-function triggerJumpScare(txt='KTOŚ CIĘ OBSERWUJE...'){let s=$('scare-layer');$('scare-ico').textContent=['👹','💀','🕷️','👻','🤡'][Math.floor(Math.random()*5)];$('scare-txt').textContent=txt;s.style.display='flex';for(let i=0;i<6;i++)beep(110+Math.random()*420,'sawtooth',.25,i*.12);document.body.classList.add('shake');setTimeout(()=>{s.style.display='none';document.body.classList.remove('shake')},2200)}
-function msg(t){let e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3000)}
-function save(){P.sig=sig(P);try{localStorage.setItem('ca_v9',JSON.stringify(P))}catch(e){}ui()}
-
-async function syncOnline(pushMe=false,trollAction=null){
-  try{
-    let r=await fetch(API_URL+'?t='+Date.now(),{cache:'no-store'});
-    let list=await r.json();if(!Array.isArray(list))list=[];list=list.filter(x=>x&&x.s2);
-
-    let me=list.find(x=>x&&x.id===P.uid);
-    if(me&&Array.isArray(me.tr)){
-      let changed=false;
-      for(let ev of me.tr){
-        if(!ev||!ev.tid||P.seenTr[ev.tid])continue;
-        P.seenTr[ev.tid]=1;changed=true;
-        if(ev.type==='scare')triggerJumpScare(ev.msg||'BOO!');
-        else if(ev.type==='flip'){document.body.classList.add('flipped');msg('🙃 Ktoś użył Troll Panelu! Ekran obrócony na 10s!');setTimeout(()=>document.body.classList.remove('flipped'),10000)}
-        else if(ev.type==='msg')msg('📢 Wiadomość: '+esc(ev.msg||'Dziwny głos z mroku...'));
-        else if(ev.type==='tax'&&ev.amt>0){let take=Math.min(P.pts,Math.max(0,Math.floor(ev.amt)));if(take>0){P.pts-=take;msg(`💸 Podatek Trolla! Ktoś zabrał Ci ${take} pkt!`)}}
-      }
-      if(changed)save();
-    }
-    if(trollAction){
-      let target=list.find(x=>x&&x.id===trollAction.to);
-      if(target){
-        if(!Array.isArray(target.tr))target.tr=[];
-        target.tr.push(trollAction.ev);
-        if(target.tr.length>6)target.tr=target.tr.slice(-6);
-        if(trollAction.ev.type==='tax'){target.p=Math.max(0,(target.p||0)-trollAction.ev.amt)}
-      }
-    }
-    if(pushMe||trollAction){
-      if(pushMe){
-        let keepTr=me&&Array.isArray(me.tr)?me.tr.filter(e=>!P.seenTr[e.tid]):[];
-        list=list.filter(x=>x&&x.id&&x.id!==P.uid);
-        list.push({id:P.uid,sec:P.sec,n:P.nick,l:Math.floor(P.xp/200)+1,p:P.pts,ts:Date.now(),tr:keepTr,s2:true
-});
-      }
-      list.sort((a,b)=>(b.p||0)-(a.p||0));
-      list=list.slice(0,30);
-      await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
-    }
-    window._lastOnline=list;
-    if(list.length>0){
-      $('t-rank').innerHTML=list.slice(0,15).map((x,i)=>`<tr style="${x.id===P.uid?'background:#d4af3722;font-weight:700':''}"><td>${i+1}</td><td>${esc(x.n)}${x.id===P.uid?' (Ty)':''}</td><td>Poz.${x.l||1}</td><td style="color:#f9e29c">${(x.p||0).toLocaleString()} pkt</td></tr>`).join('');
-    }
-  }catch(e){}
-}
-
-function ui(){
-  $('u-nick').textContent=P.nick;$('u-pts').textContent=P.pts.toLocaleString();$('u-trn').textContent=P.trn;$('u-lvl').textContent=Math.floor(P.xp/200)+1;$('r-max').textContent=P.pts.toLocaleString();$('d-won').textContent=P.dayWon.toLocaleString();
-  $('a-stat').textContent=`Gry: ${P.g} | Wygrane: ${P.w} | Dzisiaj wygrano w grach: ${P.dayWon.toLocaleString()} pkt`;
-  const achs=[['🥇 Pierwsza wygrana',P.w>=1],['💰 1 000+ punktów',P.pts>=1000],['👑 100 000+ punktów',P.pts>=100000],['💎 1 000 000+ punktów',P.pts>=1000000],['✈️ 18+ celów w Łowcy HARD',P.rec.p>=18]];
-  $('a-list').innerHTML=achs.map(x=>`<div style="padding:8px;margin:5px 0;border:1px solid ${x[1]?'#d4af37':'#333'};border-radius:8px;opacity:${x[1]?1:.4}">${x[0]} ${x[1]?'✅':'🔒'}</div>`).join('');
-  $('t-hist').innerHTML=P.h.slice(0,15).map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.r)}</td><td style="color:${x.c};font-weight:700">${esc(x.d)}</td></tr>`).join('');
-  $('cases-grid').innerHTML=CASES.map(c=>{let done=P.claimed[c.id],ok=P.dayWon>=c.req&&!done;return `<div class="card" style="border-color:${c.c}"><div><h3>${c.name}</h3><p>Darmowa po wygraniu: <b>${c.req.toLocaleString()} pkt</b></p></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn" ${ok?'':'disabled'} onclick="openCS('${c.id}',false)">${done?'✅ Darmowa odebrana':(ok?'🔑 OTWÓRZ DARMOWĄ':`Brakuje ${(c.req-P.dayWon).toLocaleString()} pkt`)}</button><button class="btn-s" style="width:100%" onclick="openCS('${c.id}',true)">🛒 Kup i otwórz (${c.price.toLocaleString()} pkt)</button></div></div>`}).join('');
-  $('themes-grid').innerHTML=Object.entries(THEMES).map(([k,t])=>{let own=P.themes.includes(k),act=P.curTheme===k;return `<div class="card" style="border-color:${act?'var(--gold2)':'#ffffff22'}"><div><h3>${t.name}</h3><p>${t.desc}</p></div><button class="btn-s" ${own?'':'disabled'} onclick="applyTheme('${k}');msg('Założono: ${t.name}')">${act?'✅ Aktywny':(own?'Załóż motyw':'🔒 Zablokowany (Skrzynka/Kod)')}</button></div>`}).join('');
-}
-
-function getBet(){if(roundBusy||sSpin||wSpin){msg('Poczekaj na koniec aktualnej rundy!');return 0}let raw=$('r-in').value.trim();if(!/^\d+$/.test(raw)){msg('Wpisz pełną dodatnią liczbę punktów!');return 0}let v=Number(raw);if(!Number.isSafeInteger(v)||v<1){msg('Nieprawidłowa stawka!');return 0}if(v>P.pts){msg(`Masz tylko ${P.pts.toLocaleString()} pkt!`);return 0}return v}
-function setNick(){let n=prompt('Twój nick (bez znaków specjalnych):',P.nick);if(n&&n.trim()){P.nick=n.trim().replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ _-]/g,'').slice(0,16)||'Gracz';save();syncOnline(true)}}
-
-function codeHash(t){return btoa(t.toLowerCase().split('').reverse().join(''))}
-const HASHES={
-  'NzY1NV9lZGlyb2xm':'ADMIN',
-  'NzZlZGlyb2xm':'LEGEND',
-  'NzY5OWxsb3J0':'TROLL',
-  'NzZhbWl6':'th:xmas',
-  'NzZoY3Vk':'th:hw',
-  'NzZva2phag==':'th:east',
-  'NzZvdGFs':'th:beach',
-  'NzZub2Vu':'th:neon',
-  'NzZsb3Jr':'th:royal'
-};
-
-
-function openAdm(){$('adm').style.display='flex';$('adm-1').style.display=admOk?'none':'block';$('adm-2').style.display=admOk?'block':'none';if(admOk){let used=P.admDay===TODAY;$('adm-add-btn').disabled=used;$('adm-add-btn').textContent=used?'✅ Wykorzystano limit na dzisiaj':'+ Dodaj punkty (1x dziennie)'}}
-function useAdmAdd(){if(!admOk||P.admDay===TODAY){msg('Limit dzienny admina już wykorzystany!');return}let v=Math.floor(+$('adm-v').value);if(!v||v<1||v>50000){msg('Wpisz kwotę od 1 do 50 000 pkt!');return}P.pts+=v;P.admDay=TODAY;save();syncOnline(true);openAdm();msg(`✅ Dodano +${v.toLocaleString()} pkt (następne użycie jutro)!`)}
-
-async function chkAdm(){
-  let v=$('adm-p').value.trim();if(!v)return;
-  let h=codeHash(v),act=HASHES[h];
-
-  $('adm-p').value='';
-  if(!act){msg('❌ Nieprawidłowy kod!');return}
-
-  if(act==='ADMIN'){admOk=true;openAdm();msg('🛡️ Odblokowano Panel Admina (max 50k / 1x dziennie)!')}
-
-  else if(act==='LEGEND'){
-    if(P.legDay===TODAY){msg('⏳ Kod na Legendarną Skrzynię działa 1 raz dziennie!');return}
-    $('adm').style.display='none';P.legDay=TODAY;save();
-    go('cases',document.querySelectorAll('.tab')[1]);openCS('c3',false,true);
-    msg('👑 Aktywowano darmową Legendarną Skrzynię!');
-  }else if(act==='TROLL'){
-    if(Date.now()<P.trCdUntil){let hLeft=Math.ceil((P.trCdUntil-Date.now())/3600000);msg(`⏳ Troll Panel zablokowany jeszcze przez ${hLeft}h!`);return}
-    $('adm').style.display='none';P.trUntil=Date.now()+15*60*1000;save();updateEventClock();openTroll();
-    msg('😈 Troll Panel aktywny przez 15 minut!');
-  }else if(act.startsWith('th:')){
-    let k=act.slice(3);if(!P.themes.includes(k))P.themes.push(k);
-    applyTheme(k);$('adm').style.display='none';msg(`🎨 Odblokowano i założono motyw: ${THEMES[k].name}!`);
-  }
-}
-
-function openTroll(){if(Date.now()>=P.trUntil){msg('Sesja Troll Panelu wygasła!');return}$('troll-m').style.display='flex';loadTrollTargets()}
-async function loadTrollTargets(){
-  $('tr-list').innerHTML='<p style="color:var(--mut)">Ładowanie graczy...</p>';
-  await syncOnline(false);
-  let list=(window._lastOnline||[]).filter(x=>x&&x.id&&x.id!==P.uid);
-  if(!list.length){$('tr-list').innerHTML='<p style="color:var(--mut)">Brak innych graczy w rankingu online.</p>';return}
-  $('tr-list').innerHTML=list.slice(0,12).map(x=>{let tax=Math.max(5,Math.floor((x.p||0)*0.15));return `<div style="background:#060913;border:1px solid #ef444455;padding:9px;border-radius:10px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${esc(x.n)}</b><span style="color:var(--gold2)">${(x.p||0).toLocaleString()} pkt</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><button class="btn-s" onclick="sendTroll('${x.id}','scare',0)">👻 Jump Scare</button><button class="btn-s" onclick="sendTroll('${x.id}','flip',0)">🙃 Obróć ekran</button><button class="btn-s" onclick="sendTroll('${x.id}','msg',0)">📢 Dziwny tekst</button><button class="btn-s" style="border-color:#ef4444;color:#fca5a5" onclick="sendTroll('${x.id}','tax',${tax})">💸 Zabierz ${tax} pkt</button></div></div>`}).join('');
-}
-async function sendTroll(toId,type,amt){
-  if(Date.now()>=P.trUntil){$('troll-m').style.display='none';msg('Czas Troll Panelu minął!');return}
-  let customMsg=type==='msg'?(prompt('Wpisz tekst na ekran gracza:','Kasyno Cię obserwuje 👀')||'Kasyno Cię obserwuje 👀'):(type==='scare'?'NIE ODWRACAJ SIĘ...':'');
-  let ev={tid:'t_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),type,amt,msg:customMsg.slice(0,50)};
-  await syncOnline(false,{to:toId,ev});
-  msg('😈 Wysłano efekt Trolla!');loadTrollTargets();
-}
-
-function go(id,b){if(roundBusy||sSpin||wSpin){msg('Dokończ najpierw obecną rundę!');return}back(true);document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));$('s-'+id).classList.add('act');b.classList.add('act');ui();if(id==='rank')syncOnline(true)}
-function back(silent){if(roundBusy&&!silent){if(!confirm('Wyjście w trakcie rundy oznacza utratę postawionej stawki! Wyjść?'))return}clearInterval(tmr);cancelAnimationFrame(raf);roundBusy=false;wSpin=false;sSpin=false;activeBet=0;$('arena').style.display='none';$('lobby').style.display='grid'}
-
-function end(n,w,d,r,tr){
-  roundBusy=false;activeBet=0;P.g++;P.xp+=w?45:15;
-  let evMult=1;
-  if(w&&!tr&&d>0&&isEventLive()){evMult=Math.random()<0.5?3:4;d=Math.round(d*evMult);r+=` [EVENT x${evMult}!]`}
-  if(w){P.w++;fxWin()}else if(!tr){fxLose()}
-  if(tr)P.trn+=d;
-  else{P.pts=Math.max(0,P.pts+d);if(d>0&&!n.includes('Skrzynia'))P.dayWon+=d}
-  P.h.unshift({n,r,d:tr?`+${d} tren.`:(d>=0?`+${d.toLocaleString()} pkt`:`${d.toLocaleString()} pkt`),c:tr?'#38bdf8':(d>0?'#10b981':(d===0?'#94a3b8':'#ef4444'))});
+function fxBurst(em='✨',n=24){let l=$('fx-layer');for(let i=0;i<n;i++){let s=document.createElement('span');s.textContent=em;s.style.cssText=`position:fixed;left:${5+Math.random()*90}vw;top:-30px;font-size:${18+Math.random()*16}px;transition:transform 2.2s linear,opacity 2.2s`;l.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translateY(108vh) rotate(${Math.random()*360}deg)`;s.style.opacity='0'});setTimeout(()=>s.remove(),2300);}}
+function save(){P.pts=Math.max(0,Math.round(P.pts));localStorage.setItem('ca_sec_v4',JSON.stringify({d:P,s:sig(P)}));ui();}
+function lvl(){return Math.floor(P.xp/250)+1}
+function addHist(g,r,d){P.hist.unshift({g,r,d});if(P.hist.length>40)P.hist.pop();}
+function finish(g,win,bet,mult=2,extra=''){
+  roundBusy=false;P.plays++;P.dPlays++;let em=win?evMult:1;
+  if(win){let gross=Math.round(bet*mult*em),net=gross-bet;P.pts+=gross;P.wins++;P.dWins++;P.dayWon+=Math.max(0,net);P.xp+=50;addHist(g,'Wygrana'+extra,'+'+net);beep(660,.25,'triangle');if(em>1)fxBurst('🔥',20);msg(`Wygrana! +${net} pkt${em>1?' (EVENT x3.5!)':''}`);}
+  else{P.xp+=10;addHist(g,'Przegrana'+extra,'-'+bet);beep(150,.3,'sawtooth');msg(`Przegrana (-${bet} pkt)`);}
   save();syncOnline(true);
 }
+function claimDaily(){if(P.dailyDay===todayStr())return msg('Dzisiejszy bonus już odebrany!');P.dailyDay=todayStr();P.pts+=250;P.xp+=100;addHist('Bonus Dzienny','Odbiór','+250');fxBurst('🎁',25);save();msg('Odebrano +250 pkt i +100 XP!');}
+function claimMission(id){let m=MISSIONS.find(x=>x.id===id);if(!m||P.claimed[id]||(P[m.k]||0)<m.g)return;P.claimed[id]=true;P.pts+=m.r;P.xp+=90;addHist('Misja',m.n,'+'+m.r);fxBurst('🎖️',20);save();msg(`Misja ukończona! +${m.r} pkt`);}
+function buyAv(i,c){if(P.avs.includes(i)){P.av=i;save();return msg('Zmieniono avatar!');}if(P.pts<c)return msg('Za mało punktów!');P.pts-=c;P.avs.push(i);P.av=i;addHist('Sklep','Avatar '+i,'-'+c);save();msg('Kupiono avatar '+i);}
+async function sha24(t){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('CA_SALT_2026_'+t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
+function openAdm(){$('adm').style.display='flex';$('adm-p').value='';}
+function openAdmPanel(){if(Date.now()>P.admEnd)return msg('Sesja Admina wygasła!');$('adm-m').style.display='flex';refreshAdmUsers();}
+async function chkAdm(){
+  let raw=$('adm-p').value.trim().toLowerCase(),d=todayStr();if(!raw)return;let h=await sha24(raw);
+  const thH={'8636178886e71c954c1c28c8':'xmas','24aa331dc75860efd006dca8':'hw','76736d473dbbf5821c4075de':'east','08c923f6e411f71388b974b2':'beach','d17a215e25eb202699ca19bc':'neon','e9ff63a0692b0f7849f86a19':'royal','00f668b80549370d5050c5bc':'space','8277deb749fbf865f34fad5c':'lava','979898405f42629c2352e4f1':'gold','4b6f826d78cefd3c739054c0':'matrix','f16af7f164432daaec52db0e':'dragon','188b709afcb631fcd51efe57':'pirate','ffecde07d5e55f94593b71fb':'diamond'};
+  const giftH={'d4f858ed1c84fbe1174ed3b2':['pts',1000],'d1c6a979092a771c9761466d':['pts',2500],'edaeada270b9b78e557fd3c6':['pts',5000],'2c3ee89354e90e89176fdd2b':['xp',1000],'8c8b6589ba32e703208502cf':['trn',100],'6fc58e105a46d39ebbbb3599':['av','🐉'],'b64245f3f92069dbafe38eac':['av','👑'],'7b567a293b42f722393e3963':['av','👽']};
+  const caseH={'bb5e39e04b3a3e3c100ea0ab':['leg','legDay'],'353743038fd694ed5a9cefd0':['daily','c1Day'],'1f463d70c80ff41cc61abfc5':['pro','c2Day'],'5a296c7f9538449b505d54a6':['elite','c3Day']};
+  if(h==='2d1771b8cd711c0a40960a02'){
+    if(Date.now()<P.admCdUntil)return msg('Panel Admina dostępny co 2 dni (blokada 48h aktywna)!');
+    P.admEnd=Date.now()+15*60*1000;P.admCdUntil=P.admEnd+48*3600*1000;save();$('adm').style.display='none';openAdmPanel();msg('🛡️ Panel Admina aktywny na 15 minut!');
+  }else if(h==='20901d4a9d445c4fc0deaa30'){
+    if(Date.now()<P.trCdUntil)return msg('Troll Panel dostępny co 2 dni (blokada 48h aktywna)!');
+    P.trEnd=Date.now()+15*60*1000;P.trCdUntil=P.trEnd+48*3600*1000;save();$('adm').style.display='none';openTroll();msg('😈 Mega Troll aktywny na 15 minut!');
+  }else if(caseH[h]){
+    let [cid,dk]=caseH[h];if(P[dk]===d)return msg('Ten kod na skrzynkę użyto już dzisiaj!');P[dk]=d;save();$('adm').style.display='none';openCase(cid,true);
+  }else if(thH[h]){
+    let t=thH[h];if(!P.themes.includes(t))P.themes.push(t);applyTheme(t);$('adm').style.display='none';fxBurst(THEMES[t].p,25);msg('Odblokowano motyw: '+THEMES[t].n);
+  }else if(giftH[h]){
+    if(P.codes[h])return msg('Ten kod bonusowy został już użyty!');P.codes[h]=true;let [tp,val]=giftH[h];
+    if(tp==='pts')P.pts+=val;else if(tp==='xp')P.xp+=val;else if(tp==='trn')P.trn+=val;else if(tp==='av'){if(!P.avs.includes(val))P.avs.push(val);P.av=val;}
+    save();$('adm').style.display='none';fxBurst('🎁',25);msg('Kod bonusowy aktywowany!');
+  }else msg('Nieprawidłowy kod!');
+}
+function admSelf(op){
+  if(Date.now()>P.admEnd)return msg('Sesja Admina wygasła!');
+  let v=Math.max(0,parseInt($('adm-v').value)||0);
+  if(op==='add'){let left=50000-P.admAdded;if(left<=0)return msg('Wykorzystano dzienny limit 50 000 pkt!');v=Math.min(v,left);P.admAdded+=v;P.pts+=v;}
+  else P.pts=Math.max(0,P.pts-v);
+  save();msg('Zaktualizowano saldo! Pozostały limit: '+(50000-P.admAdded)+' pkt');
+}
+function refreshAdmUsers(){let s=$('adm-usr');s.innerHTML='';Object.values(onlineCache.users||{}).forEach(u=>{let o=document.createElement('option');o.value=u.id;o.textContent=`${u.av||'😎'} ${u.nick} (${u.pts} pkt)`;s.appendChild(o);});}
+async function admUser(op){
+  if(Date.now()>P.admEnd)return msg('Sesja Admina wygasła!');
+  let uid=$('adm-usr').value,v=Math.max(0,parseInt($('adm-uv').value)||0);if(!uid||!v)return;
+  if(op==='add'){let left=50000-P.admAdded;if(left<=0)return msg('Wykorzystano dzienny limit 50 000 pkt!');v=Math.min(v,left);P.admAdded+=v;save();}
+  await sendTroll(uid,'adm_pts',{op,val:v});msg('Wysłano polecenie Admina!');
+}
+function openCase(id,free=false){
+  if(cSpin)return;let c=CASES.find(x=>x.id===id);if(!c)return;
+  if(!free){if(P.dayWon<c.req||P.cases[id])return msg('Skrzynia zablokowana lub już odebrana dziś!');P.cases[id]=true;}
+  cSpin=true;$('case-arena').style.display='block';$('ca-title').textContent=c.n;$('cs-res').textContent='Losowanie...';
+  let st=$('cs-st');st.style.transition='none';st.style.transform='translateX(0)';st.innerHTML='';
+  let pool=[];c.drops.forEach(d=>{for(let i=0;i<d.w;i++)pool.push(d)});let items=[];
+  for(let i=0;i<36;i++)items.push(pool[Math.floor(Math.random()*pool.length)]);
+  let win=items[28];items.forEach(it=>{let d=document.createElement('div');d.className='cs-item';d.style.color=it.t==='th'?'#f472b6':'#fde68a';d.textContent=it.l;st.appendChild(d)});
+  let off=28*104-($('case-arena').clientWidth/2-70)+(Math.random()*40-20);
+  requestAnimationFrame(()=>{st.style.transition='transform 3.5s cubic-bezier(.12,.85,.22,1)';st.style.transform=`translateX(-${Math.max(0,off)}px)`});
+  setTimeout(()=>{cSpin=false;if(win.t==='pts')P.pts+=win.v;else if(win.t==='xp')P.xp+=win.v;else if(win.t==='th'){if(!P.themes.includes(win.v))P.themes.push(win.v);applyTheme(win.v);}addHist(c.n,win.l,'Nagroda');fxBurst('🎁',25);$('cs-res').textContent='🎉 Trafiono: '+win.l;$('cs-res').style.color='var(--grn)';save();},3700);
+}
+function buyCase(id){let c=CASES.find(x=>x.id===id);if(!c||cSpin)return;if(P.pts<c.cost)return msg('Za mało punktów!');P.pts-=c.cost;save();openCase(id,true);}
+function openTroll(){if(Date.now()>P.trEnd)return msg('Sesja Trolla wygasła!');$('troll-m').style.display='flex';loadTrollTargets();}
+async function loadTrollTargets(){
+  await syncOnline(true);let box=$('tr-list');box.innerHTML='';
+  let list=Object.values(onlineCache.users||{}).filter(u=>u.id!==P.id);
+  if(!list.length){box.innerHTML='<p style="color:var(--mut);font-size:.82rem">Brak innych graczy online w bazie.</p>';return;}
+  list.forEach(u=>{
+    let d=document.createElement('div');d.style.cssText='background:#060913;border:1px solid #ef444455;padding:9px;border-radius:10px';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${u.av||'😎'} ${u.nick}</b><span style="color:var(--gold2)">${u.pts} pkt</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+      <button class="btn-s" onclick="sendTroll('${u.id}','scare')">👹 Straszak</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','flip')">🙃 Obrót 180°</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','freeze')">❄️ Zamroź 8s</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','shake')">🌋 Trzęsienie</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','glitch')">🌈 Glitch 10s</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','inv')">🔄 Negatyw 8s</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','trash')">💩 Deszcz</button>
+      <button class="btn-s" onclick="sendTroll('${u.id}','fakewin')">🤑 Fake 999k</button>
+      <button class="btn-s" onclick="let t=prompt('Tekst na ekran ofiary:');if(t)sendTroll('${u.id}','alert',{txt:t})">💬 Tekst</button>
+      <button class="btn-s" style="grid-column:span 3;border-color:#ef4444;color:#fca5a5" onclick="let p=parseInt(prompt('Ile % zabrać (1-100)?','40'));if(p>0)sendTroll('${u.id}','tax',{pct:Math.min(100,p)})">💸 Podatek Trolla (%)</button>
+    </div>`;box.appendChild(d);
+  });
+}
+async function sendTroll(to,type,extra={}){
+  try{
+    let r=await fetch(_U).then(x=>x.json()).catch(()=>({users:{},trolls:[]}));
+    r.trolls=r.trolls||[];r.trolls.push(Object.assign({id:'t_'+Date.now()+Math.random().toString(36).slice(2,5),to,from:P.nick,type,ts:Date.now()},extra));
+    if(r.trolls.length>50)r.trolls=r.trolls.slice(-50);
+    await fetch(_U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+    msg('😈 Wysłano efekt: '+type);
+  }catch(e){msg('Błąd sieci');}
+}
+function execTroll(t){
+  if(t.type==='adm_pts'){let v=t.val||0;if(t.op==='add')P.pts+=v;else P.pts=Math.max(0,P.pts-v);save();msg('🛡️ Admin zmienił Twoje saldo!');}
+  else if(t.type==='scare'){$('scare-txt').textContent=t.from+' POZDRAWIA! 👹';$('scare-layer').style.display='flex';beep(90,.7,'sawtooth');setTimeout(()=>$('scare-layer').style.display='none',2600);}
+  else if(t.type==='flip'){document.body.classList.toggle('flipped');msg('🙃 Ekran obrócony przez '+t.from);}
+  else if(t.type==='freeze'){$('freeze-layer').style.display='flex';setTimeout(()=>$('freeze-layer').style.display='none',8000);}
+  else if(t.type==='shake'){document.body.classList.add('shake');beep(110,.4,'square');setTimeout(()=>document.body.classList.remove('shake'),1500);}
+  else if(t.type==='glitch'){document.body.classList.add('glitch');setTimeout(()=>document.body.classList.remove('glitch'),10000);}
+  else if(t.type==='inv'){document.body.classList.add('inv');setTimeout(()=>document.body.classList.remove('inv'),8000);}
+  else if(t.type==='trash'){fxBurst('💩',45);msg('💩 Prezent od '+t.from+'!');}
+  else if(t.type==='fakewin'){fxBurst('🤑',35);alert('🎉 GRATULACJE! Wygrałeś 999 999 pkt!\n\n...żartowałem, pozdrawia '+t.from+' 😈');}
+  else if(t.type==='alert')alert('😈 Wiadomość od '+t.from+':\n\n'+(t.txt||'BOO!'));
+  else if(t.type==='tax'){let loss=Math.floor(P.pts*(t.pct||20)/100);P.pts=Math.max(0,P.pts-loss);addHist('Podatek Trolla',t.from,'-'+loss);save();msg(`😈 ${t.from} zabrał Ci ${loss} pkt!`);}
+}
+async function syncOnline(push=false){
+  try{
+    let r=await fetch(_U).then(x=>x.json()).catch(()=>({users:{},trolls:[]}));
+    r.users=r.users||{};r.trolls=r.trolls||[];
+    (r.trolls||[]).forEach(t=>{if(t.to===P.id&&!P.seenTr[t.id]&&Date.now()-t.ts<600000){P.seenTr[t.id]=true;save();execTroll(t);}});
+    if(push){r.users[P.id]={id:P.id,nick:P.nick,av:P.av,pts:P.pts,lvl:lvl(),ts:Date.now()};await fetch(_U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});}
+    onlineCache=r;renderRank();
+  }catch(e){}
+}
+setInterval(()=>syncOnline(true),9000);
+function setNick(){let n=prompt('Podaj swój nick (max 15 znaków):',P.nick);if(n&&n.trim()){P.nick=n.trim().slice(0,15);save();syncOnline(true);}}
+function go(s,el){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));$('s-'+s).classList.add('act');el.classList.add('act');if(s==='rank')syncOnline(true);}
+function ui(){
+  $('u-av').textContent=P.av;$('u-nick').textContent=P.nick;$('u-lvl').textContent=lvl();$('u-pts').textContent=P.pts;$('u-trn').textContent=P.trn;$('r-max').textContent=P.pts;$('d-won').textContent=P.dayWon;
+  let trA=Date.now()<P.trEnd;$('tr-btn').style.display=trA?'inline-block':'none';
+  if(trA){let rem=Math.max(0,Math.floor((P.trEnd-Date.now())/1000));$('tr-left').textContent=`${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;}
+  let admA=Date.now()<P.admEnd;$('adm-btn').style.display=admA?'inline-block':'none';
+  if(admA){let rem=Math.max(0,Math.floor((P.admEnd-Date.now())/1000));$('adm-left').textContent=`${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;$('adm-lim').textContent=P.admAdded;}
+  let db=$('daily-btn');if(db){let ok=P.dailyDay!==todayStr();db.disabled=!ok;db.textContent=ok?'🎁 Odbierz +250 pkt & +100 XP':'✅ Odebrano dzisiaj';}
+  $('cases-grid').innerHTML=CASES.map(c=>{let ok=P.dayWon>=c.req&&!P.cases[c.id];return `<div class="card"><div><h3>📦 ${c.n}</h3><p>Zadanie: ${Math.min(P.dayWon,c.req)}/${c.req} pkt</p></div><div style="display:flex;gap:6px"><button class="btn" ${ok?'':'disabled'} onclick="openCase('${c.id}')">${P.cases[c.id]?'Odebrano':ok?'Otwórz':'Zablok.'}</button><button class="btn-s" onclick="buyCase('${c.id}')">Kup (${c.cost})</button></div></div>`;}).join('');
+  $('av-grid').innerHTML=AVATARS.map(a=>{let has=P.avs.includes(a.i);return `<div class="card" style="text-align:center"><div style="font-size:2.4rem">${a.i}</div><h3>${a.n}</h3><button class="btn" onclick="buyAv('${a.i}',${a.c})">${P.av===a.i?'✅ Wybrany':has?'Załóż':'Kup ('+a.c+' pkt)'}</button></div>`;}).join('');
+  $('themes-grid').innerHTML=Object.entries(THEMES).map(([k,v])=>{let has=P.themes.includes(k);return `<div class="card"><div><h3>${v.p} ${v.n}</h3><p>${has?'Odblokowany':'Skrzynia CS lub kod'}</p></div><button class="btn" ${has?'':'disabled'} onclick="applyTheme('${k}')">${P.theme===k?'✅ Aktywny':has?'Załóż':'Zablok.'}</button></div>`;}).join('');
+  $('m-list').innerHTML=MISSIONS.map(m=>{let cur=Math.min(P[m.k]||0,m.g),done=cur>=m.g;return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff11"><span>${m.n} (${cur}/${m.g})</span><button class="btn-s" ${done&&!P.claimed[m.id]?'':'disabled'} onclick="claimMission('${m.id}')">${P.claimed[m.id]?'✅':'+'+m.r+' pkt'}</button></div>`;}).join('');
+  $('a-stat').textContent=`Rozegrane: ${P.plays} | Wygrane: ${P.wins} | Trening: ${P.trn}`;
+  $('a-list').innerHTML=[['Pierwsza wygrana HARD',P.wins>=1],['Bogacz (10 000 pkt)',P.pts>=10000],['Weteran HARD (30 gier)',P.plays>=30],['Snajper HARD (25 tren.)',P.trn>=25],['Kolekcjoner (5 motywów)',P.themes.length>=5]].map(([n,ok])=>`<div style="padding:5px 0">${ok?'✅':'🔒'} ${n}</div>`).join('');
+  let flt=$('h-flt').value;$('t-hist').innerHTML=P.hist.filter(h=>flt==='all'||(flt==='win'&&h.d.startsWith('+'))||(flt==='lose'&&h.d.startsWith('-'))).map(h=>`<tr><td>${h.g}</td><td>${h.r}</td><td style="color:${h.d.startsWith('+')?'var(--grn)':'var(--red)'}">${h.d}</td></tr>`).join('');
+}
+function renderRank(){let arr=Object.values(onlineCache.users||{});if(!arr.find(x=>x.id===P.id))arr.push({id:P.id,nick:P.nick,av:P.av,pts:P.pts,lvl:lvl()});arr.sort((a,b)=>b.pts-a.pts);$('t-rank').innerHTML=arr.slice(0,15).map((u,i)=>`<tr style="${u.id===P.id?'color:var(--gold2);font-weight:800':''}"><td>${i+1}</td><td>${u.av||'😎'} ${u.nick}</td><td>${u.lvl||1}</td><td>${u.pts}</td></tr>`).join('');}
+function getOpp(){if($('g-mode').value!=='online')return null;let list=Object.values(onlineCache.users||{}).filter(u=>u.id!==P.id);if(!list.length)return{nick:'Mistrz Online',av:'👑'};return list[Math.floor(Math.random()*list.length)];}
+function takeBet(){let b=Math.floor(Number($('r-in').value));if(!b||b<1||b>P.pts){msg('Wpisz poprawną stawkę!');return 0;}P.pts-=b;roundBusy=true;save();return b;}
+function back(){clearInterval(loopId);roundBusy=false;$('arena').style.display='none';$('lobby').style.display='grid';}
+function play(g){
+  clearInterval(loopId);roundBusy=false;$('lobby').style.display='none';$('arena').style.display='block';
+  $('r-box').style.display=g==='sniper'?'none':'flex';const st=$('stage');st.innerHTML='';
+  const names={mines:'💣 Saper HARD',crash:'📈 Crash HARD',roulette:'🎡 Ruletka HARD (0–24)',keno:'🎱 Keno HARD (1–30)',bj:'🃏 Blackjack HARD',chess:'♟️ Szachy AI HARD',pool:'🎱 Bilard 8-Ball HARD',sponge:'🧽 Graj w Gąbkę HARD',cage:'⛓️ Klatka Refleksu HARD',slots:'🎰 Automat 777 HARD',coin:'🪙 Orzeł/Reszka HARD',poker:'♠️ Poker HARD',wheel:'🎯 Złote Koło HARD',planes:'✈️ Podniebny Łowca HARD',sniper:'🛩️ Celownik HARD',dice:'🎲 Złote Kości HARD',guess:'🔢 Szyfr Sejfu HARD',target:'🏹 Mistrz Tarczy HARD'};
+  $('a-title').textContent=names[g]||g;
 
-function openCS(id,byBuy=false,byCode=false){
-  if(cSpin)return;let cs=CASES.find(x=>x.id===id);if(!cs)return;
-  if(byBuy){if(P.pts<cs.price){msg(`Potrzebujesz ${cs.price.toLocaleString()} pkt!`);return}P.pts-=cs.price}
-  else if(!byCode){if(P.dayWon<cs.req||P.claimed[id])return;P.claimed[id]=true}
-  cSpin=true;save();$('case-arena').style.display='block';$('ca-title').textContent=cs.name;$('cs-res').textContent='Losowanie...';
-  const pick=()=>{let r=Math.random()*10000,s=0;for(let x of cs.loot){s+=x.w;if(r<s)return x}return cs.loot[0]};
-  let win=pick(),html='';for(let i=0;i<45;i++){let it=(i===38)?win:pick();html+=`<div class="cs-item" style="border-bottom:5px solid ${it.c};background:linear-gradient(180deg,transparent,${it.c}33)"><span>${it.th?'🎨':(it.v>0?'🪙':'💨')}</span><span style="color:#fff">${it.n}</span></div>`}
-  let st=$('cs-st');st.style.transition='none';st.style.transform='translateX(0px)';st.innerHTML=html;
-  let off=(38*104)+52-(st.parentElement.clientWidth/2)+(Math.random()*46-23);
-  requestAnimationFrame(()=>{st.style.transition='transform 4.2s cubic-bezier(.12,.85,.22,1)';st.style.transform=`translateX(-${off}px)`});
-  setTimeout(()=>{
-    cSpin=false;
-    if(win.th){let isNew=!P.themes.includes(win.th);if(isNew)P.themes.push(win.th);end(cs.name,true,isNew?0:500,`Trafiono motyw: ${win.n}${isNew?'':' (Duplikat +500 pkt)'}`);$('cs-res').innerHTML=`<span style="color:${win.c};font-size:1.1rem">🎉 Wypadło: ${win.n}!</span>`}
-    else if(win.v>0){end(cs.name,true,win.v,`Nagroda: ${win.n}`);$('cs-res').innerHTML=`<span style="color:${win.c};font-size:1.15rem">🎉 Wypadło: ${win.n}!</span>`}
-    else{end(cs.name,false,0,'Pusto / Pudło!');$('cs-res').innerHTML=`<span style="color:#94a3b8;font-size:1.1rem">💨 Pusto! Nic nie wypadło tym razem.</span>`}
-  },4350);
-}
-function play(t){
-  if(roundBusy||sSpin||wSpin)return;
-  $('lobby').style.display='none';$('arena').style.display='block';$('r-box').style.display=(t==='sniper')?'none':'flex';
-  const st=$('stage');
-  if(t==='pool'){$('a-title').textContent='🎱 Bilard 8-Ball';st.innerHTML='<p style="text-align:center">Przeciągnij od białej bili, aby wycelować. Wbij wszystkie <b>5 kolorowych bil</b>, a na końcu <b>czarną 8</b> w max 6 strzałach!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="runPool()">Rozpocznij Mecz</button>'}
-  else if(t==='sponge'){$('a-title').textContent='🧽 Graj w Gąbkę (HARD)';st.innerHTML='<p style="text-align:center">Klikaj ekran z całej siły, aby zalać gąbkę-chlebek płynem szybciej niż boty!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="runSponge()">Start Wyścigu</button>'}
-  else if(t==='cage'){$('a-title').textContent='⛓️ Klatka Refleksu (HARD)';st.innerHTML='<p style="text-align:center">Zniszcz wszystkie <b>czarne ludziki</b> w 10s! Dotknięcie białego = natychmiastowa przegrana!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="runCage()">Wejdź do Klatki</button>'}
-  else if(t==='slots'){$('a-title').textContent='🎰 Automat 777';st.innerHTML=`<div class="slot-row"><div id="sl1" class="reel">7️⃣</div><div id="sl2" class="reel">7️⃣</div><div id="sl3" class="reel">7️⃣</div></div><p style="font-size:.82rem;color:var(--mut);margin-bottom:10px">🍒x3 | 🍋x5 | 🔔x10 | 💎x15 | 7️⃣x50</p><button class="btn" style="max-width:220px" onclick="spinSlots()">POCIĄGNIJ DŹWIGNIĘ</button>`}
-  else if(t==='coin'){$('a-title').textContent='🪙 Orzeł czy Reszka (x2)';cPick='ORZEŁ';st.innerHTML=`<div id="cn" class="coin" style="transform:rotateY(${cDeg}deg)">ORZEŁ</div><div style="display:flex;gap:12px;margin:10px 0"><button id="b-orz" class="c-btn sel" style="background:#b45309" onclick="if(!sSpin){cPick='ORZEŁ';$('b-orz').classList.add('sel');$('b-res').classList.remove('sel')}">🦅 ORZEŁ</button><button id="b-res" class="c-btn" style="background:#334155" onclick="if(!sSpin){cPick='RESZKA';$('b-res').classList.add('sel');$('b-orz').classList.remove('sel')}">🪙 RESZKA</button></div><button class="btn" style="max-width:220px" onclick="flipCoin()">RZUĆ MONETĄ</button>`}
-  else if(t==='poker'){$('a-title').textContent='🃏 Szybki Poker (5 Kart)';st.innerHTML='<p style="text-align:center">Wpisz stawkę i rozdaj karty. Wygrywa min. Dwie Pary (x2)!</p><button class="btn" style="max-width:210px;margin-top:12px" onclick="dealPoker()">Rozdaj Karty</button>'}
-  else if(t==='wheel'){$('a-title').textContent='🎡 Złote Koło';wCol='red';st.innerHTML=`<div class="wheel-wrap"><div class="pointer"></div><div id="whl" class="wheel" style="transform:rotate(${wDeg}deg)"></div></div><div style="display:flex;gap:12px;margin:10px 0"><button id="cb-red" class="c-btn sel" style="background:#ef4444" onclick="if(!wSpin){wCol='red';$('cb-red').classList.add('sel');$('cb-blk').classList.remove('sel')}">🔴 CZERWONY</button><button id="cb-blk" class="c-btn" style="background:#111827" onclick="if(!wSpin){wCol='black';$('cb-blk').classList.add('sel');$('cb-red').classList.remove('sel')}">⚫ CZARNY</button></div><button class="btn" style="max-width:220px" onclick="spinWheel()">ZAKRĘĆ KOŁEM</button>`}
-  else if(t==='planes'){$('a-title').textContent='✈️ Podniebny Łowca (HARD)';st.innerHTML='<p>Zestrzel <b>18 szybkich myśliwców</b> w 11 sekund!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runPl()">Start HARD</button>'}
-  else if(t==='sniper'){$('a-title').textContent='🛩️ Celownik (HARD Trening)';st.innerHTML='<p>Namierz szybki myśliwiec zmieniający tor lotu!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runSn()">Start Treningu</button>'}
-  else if(t==='dice'){$('a-title').textContent='🎲 Złote Kości';st.innerHTML='<p>Wyrzuć sumę <b>9 lub więcej</b>!</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="playDice()">Rzuć Kośćmi</button>'}
-  else if(t==='guess'){$('a-title').textContent='🔢 Szyfr Sejfu';st.innerHTML='<p>Zgadnij liczbę 1–100 w 5 próbach</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runGs()">Start</button>'}
-  else if(t==='target'){$('a-title').textContent='🎯 Mistrz Tarczy';st.innerHTML='<p>Traf szybki celownik w środek (min. 85 pkt)</p><button class="btn" style="max-width:200px;margin-top:12px" onclick="runTg()">Start</button>'}
-}
-
-function playDice(){
-  let b=getBet();if(!b)return;
-  let ev=isEventLive(),s=Math.ceil(Math.random()*6)+Math.ceil(Math.random()*6);
-  if(ev&&s<9&&Math.random()<0.45)s=9+Math.floor(Math.random()*4);
-  let w=s>=9;end('Złote Kości',w,w?b:-b,'Suma '+s);
-  $('stage').innerHTML=`<h3>Wynik: ${s} (${w?'+'+b:'-'+b} pkt)</h3><button class="btn" style="max-width:190px;margin-top:12px" onclick="play('dice')">Zagraj ponownie</button>`;
-}
-
-function spinSlots(){
-  if(sSpin)return;let b=getBet();if(!b)return;sSpin=true;roundBusy=true;P.pts-=b;save();
-  const syms=isEventLive()?['🍒','🍒','🍋','🍋','🔔','💎','7️⃣']:['🍒','🍒','🍒','🍋','🍋','🔔','💎','7️⃣'],mults={'🍒':3,'🍋':5,'🔔':10,'💎':15,'7️⃣':50};
-  let ticks=0,iv=setInterval(()=>{
-    ticks++;
-    $('sl1').textContent=syms[Math.floor(Math.random()*syms.length)];
-    $('sl2').textContent=syms[Math.floor(Math.random()*syms.length)];
-    $('sl3').textContent=syms[Math.floor(Math.random()*syms.length)];
-    beep(300+ticks*15,'sine',.05);
-    if(ticks>=18){
-      clearInterval(iv);sSpin=false;
-      let r1=$('sl1').textContent,r2=$('sl2').textContent,r3=$('sl3').textContent;
-      if(r1===r2&&r2===r3){let win=b*mults[r1];end('Automat 777',true,win,`${r1}${r2}${r3} (x${mults[r1]})`);msg(`🎉 JACKPOT ${r1}${r2}${r3}! +${win.toLocaleString()} pkt!`)}
-      else{end('Automat 777',false,0,`${r1}${r2}${r3}`);msg(`💥 Brak trójki (${r1}${r2}${r3})!`)}
-    }
-  },85);
-}
-
-function flipCoin(){
-  if(sSpin)return;let b=getBet();if(!b)return;sSpin=true;roundBusy=true;P.pts-=b;save();
-  let pick=cPick,winChance=isEventLive()?0.66:0.5;
-  let winSide=Math.random()<winChance?pick:(pick==='ORZEŁ'?'RESZKA':'ORZEŁ');
-  cDeg+=1080+(winSide==='RESZKA'?180:0);
-  $('cn').style.transform=`rotateY(${cDeg}deg)`;
-  setTimeout(()=>{sSpin=false;$('cn').textContent=winSide;let w=(winSide===pick);end('Orzeł/Reszka',w,w?b*2:0,`Wypadło: ${winSide}`);msg(w?`🎉 Wypadł ${winSide}!`:`💥 Wypadła ${winSide}!`)},850);
-}
-
-function dealPoker(){
-  let b=getBet();if(!b)return;roundBusy=true;pkBet=b;P.pts-=b;save();
-  const suits=['♠','♥','♦','♣'],vals=[2,3,4,5,6,7,8,9,10,11,12,13,14],lbl={11:'J',12:'Q',13:'K',14:'A'};
-  pkDeck=[];suits.forEach(s=>vals.forEach(v=>pkDeck.push({s,v,t:(lbl[v]||v)+s,red:s==='♥'||s==='♦'})));
-  pkDeck.sort(()=>Math.random()-.5);pkHand=pkDeck.splice(0,5);pkHold=[0,0,0,0,0];renderPoker(false);
-}
-function renderPoker(done){
-  $('stage').innerHTML=`<p style="font-size:.85rem;color:var(--mut)">${done?'Koniec rozdania':'Dotknij karty do zatrzymania (HOLD), a potem DOBIERZ'}</p><div class="p-cards">${pkHand.map((c,i)=>`<div class="p-card ${pkHold[i]?'held':''}" style="color:${c.red?'#dc2626':'#0f172a'}" onclick="${done?'':`pkHold[${i}]=pkHold[${i}]?0:1;renderPoker(false)`}">${c.t}</div>`).join('')}</div>${done?'<button class="btn" style="max-width:200px" onclick="play(\'poker\')">Nowe rozdanie</button>':'<button class="btn" style="max-width:200px" onclick="drawPoker()">DOBIERZ KARTY</button>'}`;
-}
-function drawPoker(){
-  if(!roundBusy)return;
-  for(let i=0;i<5;i++)if(!pkHold[i])pkHand[i]=pkDeck.pop();
-  renderPoker(true);let vs=pkHand.map(c=>c.v).sort((a,b)=>a-b),cnt={};vs.forEach(v=>cnt[v]=(cnt[v]||0)+1);
-  let cs=Object.values(cnt).sort((a,b)=>b-a),fl=pkHand.every(c=>c.s===pkHand[0].s),st=vs.every((v,i)=>i===0||v===vs[i-1]+1);
-  let mult=0,name='Brak układu';
-  if(fl&&st){mult=50;name='POKER (x50)'}else if(cs[0]===4){mult=15;name='KARETA (x15)'}else if(cs[0]===3&&cs[1]===2){mult=8;name='FULL (x8)'}else if(fl){mult=5;name='KOLOR (x5)'}else if(st){mult=5;name='STRIT (x5)'}else if(cs[0]===3){mult=3;name='TRÓJKA (x3)'}else if(cs[0]===2&&cs[1]===2){mult=2;name='DWIE PARY (x2)'}
-  let win=mult*pkBet;end('Poker',mult>0,win,name);msg(mult>0?`🎉 ${name}! Wygrywasz!`:`💥 ${name} — przegrana!`);
-}
-
-function spinWheel(){
-  if(wSpin)return;let b=getBet();if(!b)return;wSpin=true;roundBusy=true;P.pts-=b;save();
-  let pick=wCol;wDeg+=1440+Math.floor(Math.random()*360);
-  if(isEventLive()){let norm=(360-(wDeg%360))%360,land=Math.floor(norm/30)%2===0?'red':'black';if(land!==pick&&Math.random()<0.45)wDeg+=30}
-  $('whl').style.transform=`rotate(${wDeg}deg)`;
-  setTimeout(()=>{wSpin=false;let norm=(360-(wDeg%360))%360,land=Math.floor(norm/30)%2===0?'red':'black',w=(land===pick);end('Złote Koło',w,w?b*2:0,land==='red'?'Czerwony':'Czarny');msg(w?'🎉 Trafiony kolor!':'💥 Pudło!')},3100);
-}
-function runPool(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let shots=isEventLive()?8:6,felt=THEMES[P.curTheme]?.felt||'#0b5d3b';
-  $('stage').innerHTML=`<div style="margin-bottom:6px">Strzały: <b id="pl-sh">${shots}</b> | Zostało bil: <b id="pl-cnt">6</b></div><canvas id="pool-cv" width="320" height="200"></canvas><p style="font-size:.76rem;color:var(--mut);margin-top:5px">Przeciągnij palcem od białej bili do tyłu, aby strzelić!</p>`;
-  let cv=$('pool-cv'),ctx=cv.getContext('2d'),R=9,pockets=[[12,12],[160,10],[308,12],[12,188],[160,190],[308,188]];
-  let balls=[
-    {x:75,y:100,vx:0,vy:0,c:'#ffffff',t:'cue',ok:true},
-    {x:215,y:100,vx:0,vy:0,c:'#ef4444',t:'col',ok:true},
-    {x:233,y:90,vx:0,vy:0,c:'#3b82f6',t:'col',ok:true},
-    {x:233,y:110,vx:0,vy:0,c:'#eab308',t:'col',ok:true},
-    {x:251,y:80,vx:0,vy:0,c:'#a855f7',t:'col',ok:true},
-    {x:251,y:120,vx:0,vy:0,c:'#f97316',t:'col',ok:true},
-    {x:251,y:100,vx:0,vy:0,c:'#111827',t:'8',ok:true}
-  ];
-  let drag=null,shotInProgress=false;
-  function moving(){return balls.some(bl=>bl.ok&&(Math.abs(bl.vx)>0.06||Math.abs(bl.vy)>0.06))}
-  cv.onpointerdown=e=>{if(moving()||shotInProgress)return;let rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)*(320/rc.width),y=(e.clientY-rc.top)*(200/rc.height);if(Math.hypot(x-balls[0].x,y-balls[0].y)<38)drag={x,y}};
-  cv.onpointermove=e=>{if(!drag)return;let rc=cv.getBoundingClientRect();drag.x=(e.clientX-rc.left)*(320/rc.width);drag.y=(e.clientY-rc.top)*(200/rc.height)};
-  cv.onpointerup=()=>{
-    if(!drag)return;
-    let dx=balls[0].x-drag.x,dy=balls[0].y-drag.y,dist=Math.hypot(dx,dy);drag=null;
-    if(dist<8)return;
-    let spd=Math.min(11,dist*0.14);
-    balls[0].vx=(dx/dist)*spd;balls[0].vy=(dy/dist)*spd;
-    shots--;$('pl-sh').textContent=shots;shotInProgress=true;beep(420,'triangle',.08);
-  };
-  function step(){
-    ctx.fillStyle=felt;ctx.fillRect(0,0,320,200);
-    ctx.strokeStyle='#78350f';ctx.lineWidth=10;ctx.strokeRect(0,0,320,200);
-    pockets.forEach(([px,py])=>{ctx.beginPath();ctx.arc(px,py,13,0,Math.PI*2);ctx.fillStyle='#030712';ctx.fill()});
-    for(let bl of balls){
-      if(!bl.ok)continue;
-      bl.x+=bl.vx;bl.y+=bl.vy;bl.vx*=0.982;bl.vy*=0.982;
-      if(Math.abs(bl.vx)<0.05)bl.vx=0;if(Math.abs(bl.vy)<0.05)bl.vy=0;
-      if(bl.x<14){bl.x=14;bl.vx*=-0.85}if(bl.x>306){bl.x=306;bl.vx*=-0.85}
-      if(bl.y<14){bl.y=14;bl.vy*=-0.85}if(bl.y>186){bl.y=186;bl.vy*=-0.85}
-      for(let [px,py] of pockets){
-        if(Math.hypot(bl.x-px,bl.y-py)<14){
-          beep(220,'sine',.12);
-          if(bl.t==='cue'){bl.x=75;bl.y=100;bl.vx=0;bl.vy=0;msg('⚠️ Faul! Biała bila wpadła!')}
-          else if(bl.t==='8'){
-            let remCol=balls.filter(x=>x.t==='col'&&x.ok).length;
-            bl.ok=false;cancelAnimationFrame(raf);
-            if(remCol>0){end('Bilard 8-Ball',false,0,'Przedwczesna 8!');$('stage').innerHTML='<h3>💥 Czarna 8 wbita za wcześnie! Przegrana!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'pool\')">Zagraj ponownie</button>';return}
-            else{let mult=shots>=2?4:3;end('Bilard 8-Ball',true,b*mult,`Wygrana x${mult}`);$('stage').innerHTML=`<h3>🎱 CZYSTY STÓŁ! Wygrana x${mult}!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('pool')">Zagraj ponownie</button>`;return}
-          }else{bl.ok=false;$('pl-cnt').textContent=balls.filter(x=>x.ok&&x.t!=='cue').length}
-        }
-      }
-    }
-    for(let i=0;i<balls.length;i++){
-      for(let j=i+1;j<balls.length;j++){
-        let a=balls[i],c=balls[j];if(!a.ok||!c.ok)continue;
-        let dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);
-        if(d>0&&d<R*2){
-          let nx=dx/d,ny=dy/d,ov=(R*2-d)/2;a.x-=nx*ov;a.y-=ny*ov;c.x+=nx*ov;c.y+=ny*ov;
-          let p=(a.vx*nx+a.vy*ny)-(c.vx*nx+c.vy*ny);
-          if(p>0){a.vx-=p*nx;a.vy-=p*ny;c.vx+=p*nx;c.vy+=p*ny;beep(600,'sine',.03)}
-        }
-      }
-    }
-    for(let bl of balls){
-      if(!bl.ok)continue;
-      ctx.beginPath();ctx.arc(bl.x,bl.y,R,0,Math.PI*2);ctx.fillStyle=bl.c;ctx.fill();
-      if(bl.t==='8'){ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.fillText('8',bl.x-3,bl.y+3.5)}
-    }
-    if(drag){
-      ctx.beginPath();ctx.moveTo(balls[0].x,balls[0].y);ctx.lineTo(balls[0].x+(balls[0].x-drag.x)*1.6,balls[0].y+(balls[0].y-drag.y)*1.6);
-      ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
-    }
-    if(shotInProgress&&!moving()){
-      shotInProgress=false;
-      if(shots<=0){cancelAnimationFrame(raf);end('Bilard 8-Ball',false,0,'Brak strzałów');$('stage').innerHTML='<h3>💥 Skończyły się strzały! Przegrana!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'pool\')">Zagraj ponownie</button>';return}
-    }
-    raf=requestAnimationFrame(step);
+  if(g==='mines'){
+    st.innerHTML=`<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span>Miny:</span><select id="m-cnt"><option value="8">8 min</option><option value="11" selected>11 min</option><option value="14">14 min</option></select><button class="btn-s" id="m-go">Start Gry</button></div><div id="m-info" style="font-weight:800;color:var(--gold2);min-height:22px"></div><div class="mine-grid" id="m-grid"></div><button class="btn" id="m-cash" style="display:none;max-width:240px;margin-top:8px">💰 Wypłać</button>`;
+    let b=0,mines=[],safe=0,mult=1,act=false,opp=null,oppTgt=1.6;
+    $('m-go').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;safe=0;mult=1;opp=getOpp();oppTgt=+(1.5+Math.random()*2.5).toFixed(2);let cnt=+$('m-cnt').value;mines=[];while(mines.length<cnt){let r=Math.floor(Math.random()*25);if(!mines.includes(r))mines.push(r);}$('m-cash').style.display='inline-block';$('m-cash').textContent=`💰 Wypłać (${b} pkt)`;$('m-info').textContent=opp?`Online vs ${opp.nick} (cel: x${oppTgt})`:'Odkrywaj bezpieczne pola!';let gd=$('m-grid');gd.innerHTML='';for(let i=0;i<25;i++){let c=document.createElement('div');c.className='m-cell';c.textContent='❓';c.onclick=()=>{if(!act||c.classList.contains('open'))return;c.classList.add('open');if(mines.includes(i)){act=false;$('m-cash').style.display='none';mines.forEach(idx=>gd.children[idx].textContent='💣');finish('Saper HARD',false,b,1,opp?` (vs ${opp.nick})`:'');}else{safe++;mult=+(mult*(25/(25-cnt))).toFixed(2);c.textContent='💎';beep(500+safe*40,.08);$('m-info').textContent=`Mnożnik: x${mult}${opp?' | '+opp.nick+': x'+oppTgt:''}`;$('m-cash').textContent=`💰 Wypłać (${Math.round(b*mult)} pkt)`;if(safe===25-cnt){act=false;$('m-cash').style.display='none';finish('Saper HARD',true,b,mult,' (Pełna plansza)');}}};gd.appendChild(c);}};
+    $('m-cash').onclick=()=>{if(!act)return;act=false;$('m-cash').style.display='none';let win=!opp||mult>=oppTgt;finish('Saper HARD',win,b,mult,opp?` (x${mult} vs ${opp.nick} x${oppTgt})`:` (x${mult})`);};
   }
-  step();
-}
-
-function runSponge(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let goal=isEventLive()?65:92,me=0,bot=0,lastTap=0;
-  $('stage').innerHTML=`<div style="width:100%;max-width:340px;text-align:center"><div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px"><span>🤖 Boty: <b id="sp-b">0%</b></span><span>👤 TY: <b id="sp-m" style="color:var(--gold2)">0%</b></span></div><div style="height:10px;background:#1e293b;border-radius:6px;overflow:hidden;margin-bottom:10px"><div id="sp-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div><div id="sp-arena" style="height:175px;background:#0b132b;border:2px solid var(--gold);border-radius:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation"><div style="font-size:.78rem;color:var(--mut);position:absolute;top:8px">🤖 Bot 1 &nbsp;&nbsp;|&nbsp;&nbsp; 🤖 Bot 2</div><div id="sp-bread" style="width:120px;height:95px;background:radial-gradient(circle,#fde047,#eab308);border:6px solid #92400e;border-radius:26px 26px 14px 14px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;position:relative;box-shadow:0 8px 20px #000">🍞<div id="sp-foam" style="position:absolute;inset:0;background:radial-gradient(circle,#38bdf8cc,#10b981cc);border-radius:18px;opacity:0"></div></div><div style="font-size:.82rem;color:var(--gold2);margin-top:8px;font-weight:800">👆 STUKAJ SZYBKO W GĄBKĘ!</div></div></div>`;
-  let ar=$('sp-arena');
-  ar.onpointerdown=e=>{
-    if(!e.isTrusted||!roundBusy)return;
-    let now=performance.now();if(now-lastTap<45)return;lastTap=now;
-    me++;beep(520+me*3,'sine',.03);
-    let pct=Math.min(100,Math.round((me/goal)*100));
-    $('sp-m').textContent=pct+'%';$('sp-bar').style.width=pct+'%';$('sp-foam').style.opacity=(me/goal)*0.88;
-    let dr=document.createElement('div');dr.textContent='🫧';dr.style.cssText=`position:absolute;left:${35+Math.random()*30}%;bottom:15px;font-size:1.2rem;transition:all .35s ease-out;pointer-events:none`;
-    ar.appendChild(dr);requestAnimationFrame(()=>{dr.style.bottom='85px';dr.style.opacity='0'});setTimeout(()=>dr.remove(),360);
-    if(me>=goal){clearInterval(tmr);end('Graj w Gąbkę',true,b*3,'Pierwszy zalał gąbkę!');$('stage').innerHTML=`<h3>🫧 ZALAŁEŚ GĄBKĘ PIERWSZY! Wygrana x3!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('sponge')">Zagraj ponownie</button>`}
-  };
-  let botStep=isEventLive()?0.62:0.92;
-  tmr=setInterval(()=>{
-    bot+=botStep*(0.75+Math.random()*0.6);
-    let bp=Math.min(100,Math.round((bot/goal)*100));
-    $('sp-b').textContent=bp+'%';
-    if(bot>=goal){clearInterval(tmr);end('Graj w Gąbkę',false,0,'Boty były szybsze');$('stage').innerHTML='<h3>💥 Boty pierwsze zalały gąbkę-chlebek!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'sponge\')">Zagraj ponownie</button>'}
-  },100);
-}
-
-function runCage(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let blacks=isEventLive()?8:11,whites=14,tl=isEventLive()?12:10;
-  $('stage').innerHTML=`<div>Czarne do zniszczenia: <b id="cg-b">${blacks}</b> | Czas: <b id="cg-t">${tl}</b>s</div><div id="cg-box" style="width:100%;max-width:340px;height:225px;background:repeating-linear-gradient(90deg,#090d16 0px,#090d16 24px,#334155 25px,#334155 27px);border:3px solid #64748b;border-radius:12px;position:relative;overflow:hidden;margin-top:8px;touch-action:none"></div>`;
-  let box=$('cg-box'),guys=[];
-  function spawn(isBlack){
-    let el=document.createElement('div');
-    el.style.cssText=`position:absolute;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;user-select:none;background:${isBlack?'#020617':'#f8fafc'};border:2px solid ${isBlack?'#ef4444':'#94a3b8'};box-shadow:0 0 6px #000`;
-    el.textContent=isBlack?'🥷':'🧍';
-    let obj={el,isBlack,x:20+Math.random()*260,y:20+Math.random()*170,vx:(Math.random()<.5?-1:1)*(2.4+Math.random()*2.2),vy:(Math.random()<.5?-1:1)*(2.4+Math.random()*2.2),alive:true};
-    el.onpointerdown=e=>{
-      e.stopPropagation();if(!e.isTrusted||!roundBusy||!obj.alive)return;
-      if(!obj.isBlack){
-        clearInterval(tmr);cancelAnimationFrame(raf);
-        end('Klatka Refleksu',false,0,'Trafiono białego ludzika!');
-        $('stage').innerHTML='<h3>💥 Zniszczyłeś białego ludzika! Natychmiastowa przegrana!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'cage\')">Zagraj ponownie</button>';return;
-      }
-      obj.alive=false;el.remove();beep(760,'triangle',.06);
-      let rem=guys.filter(g=>g.isBlack&&g.alive).length;$('cg-b').textContent=rem;
-      if(rem<=0){clearInterval(tmr);cancelAnimationFrame(raf);end('Klatka Refleksu',true,Math.round(b*2.5),'Oczyszczono klatkę!');$('stage').innerHTML='<h3>⛓️ WSZYSTKIE CZARNE ZNISZCZONE! Wygrana x2.5!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'cage\')">Zagraj ponownie</button>'}
+  else if(g==='crash'){
+    st.innerHTML=`<div id="cr-m" style="font-size:3rem;font-weight:900;color:var(--gold2)">1.00x</div><div id="cr-st" style="color:var(--mut);margin:8px 0">Błyskawiczny wykres! Kliknij Start!</div><button class="btn" id="cr-btn" style="max-width:240px">🚀 Start Rakiety</button>`;
+    let act=false,b=0,cur=1,boom=1,opp=null,oppTgt=1.8;
+    $('cr-btn').onclick=()=>{
+      if(!act){b=takeBet();if(!b)return;act=true;cur=1;opp=getOpp();oppTgt=+(1.4+Math.random()*2.2).toFixed(2);boom=Math.random()<0.25?1.01:+(1+(Math.random()**2.5)*8).toFixed(2);$('cr-btn').textContent='💰 WYPŁAĆ TERAZ';$('cr-st').textContent=opp?`Online vs ${opp.nick} (wypłaci przy ${oppTgt}x)`:'Rakieta przyspiesza...';
+        loopId=setInterval(()=>{cur=+(cur+0.045+cur*0.025).toFixed(2);$('cr-m').textContent=cur.toFixed(2)+'x';$('cr-btn').textContent=`💰 WYPŁAĆ (${Math.round(b*cur)} pkt)`;if(cur>=boom){clearInterval(loopId);act=false;$('cr-m').style.color='var(--red)';$('cr-st').textContent=`💥 WYBUCH przy ${boom}x!`;$('cr-btn').textContent='🚀 Zagraj ponownie';finish('Crash HARD',false,b,1,opp?` (vs ${opp.nick})`:'');}},65);
+      }else{clearInterval(loopId);act=false;let win=!opp||cur>=oppTgt;$('cr-m').style.color=win?'var(--grn)':'var(--red)';$('cr-st').textContent=opp?`Ty: ${cur}x vs ${opp.nick}: ${oppTgt}x`:`Wypłacono przy ${cur}x!`;$('cr-btn').textContent='🚀 Zagraj ponownie';finish('Crash HARD',win,b,cur,opp?` (vs ${opp.nick})`:` (${cur}x)`);}
     };
-    box.appendChild(el);guys.push(obj);
   }
-  for(let i=0;i<blacks;i++)spawn(true);
-  for(let i=0;i<whites;i++)spawn(false);
-  function loop(){
-    let w=box.clientWidth-28,h=box.clientHeight-28;
-    for(let g of guys){
-      if(!g.alive)continue;
-      if(Math.random()<0.03){g.vx+=(Math.random()-.5)*1.6;g.vy+=(Math.random()-.5)*1.6}
-      g.x+=g.vx;g.y+=g.vy;
-      if(g.x<2){g.x=2;g.vx=Math.abs(g.vx)}if(g.x>w){g.x=w;g.vx=-Math.abs(g.vx)}
-      if(g.y<2){g.y=2;g.vy=Math.abs(g.vy)}if(g.y>h){g.y=h;g.vy=-Math.abs(g.vy)}
-      g.el.style.left=g.x+'px';g.el.style.top=g.y+'px';
-    }
-    raf=requestAnimationFrame(loop);
+  else if(g==='roulette'){
+    st.innerHTML=`<div id="rl-res" style="font-size:2.2rem;font-weight:900;margin-bottom:8px">🎡 ?</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px"><button class="c-btn sel" data-t="red" style="background:#ef4444">Czerwone (x2.1)</button><button class="c-btn" data-t="blk" style="background:#111827">Czarne (x2.1)</button><button class="c-btn" data-t="even" style="background:#1e3a8a">Parzyste (x2.1)</button><button class="c-btn" data-t="odd" style="background:#581c87">Nieparzyste (x2.1)</button></div><div style="margin-bottom:10px">Lub numer 0–24 (x24): <input type="number" id="rl-num" min="0" max="24" placeholder="brak" style="width:80px;text-align:center"></div><button class="btn" id="rl-go" style="max-width:240px">Zakręć Ruletką</button>`;
+    let pick='red';st.querySelectorAll('.c-btn').forEach(b=>b.onclick=()=>{st.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b.dataset.t;$('rl-num').value='';});
+    $('rl-go').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),n=Math.floor(Math.random()*25),reds=[1,3,5,7,9,12,14,16,18,19,21,23],isRed=reds.includes(n);$('rl-res').textContent=`🎲 Wypadło: ${n} (${n===0?'Zielone':isRed?'Czerwone':'Czarne'})`;let numVal=$('rl-num').value;if(numVal!==''){let w=Number(numVal)===n;finish('Ruletka HARD',w,b,24,opp?` (vs ${opp.nick})`:` (Nr ${n})`);}else{let w=(pick==='red'&&isRed)||(pick==='blk'&&n>0&&!isRed)||(pick==='even'&&n>0&&n%2===0)||(pick==='odd'&&n%2===1);finish('Ruletka HARD',w,b,2.1,opp?` (vs ${opp.nick})`:'');}};
   }
-  loop();
-  tmr=setInterval(()=>{tl--;$('cg-t').textContent=tl;if(tl<=0){clearInterval(tmr);cancelAnimationFrame(raf);end('Klatka Refleksu',false,0,'Koniec czasu');$('stage').innerHTML='<h3>⏰ Czas minął! Przegrana!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'cage\')">Zagraj ponownie</button>'}},1000);
+  else if(g==='keno'){
+    st.innerHTML=`<p style="font-size:.82rem;color:var(--mut)">Wybierz 3–5 liczb (1–30), losujemy tylko 6 kul (do x80)!</p><div class="keno-grid" id="k-grid"></div><button class="btn" id="k-go" style="max-width:240px">🎱 Losuj 6 Kul</button>`;
+    let sel=[],gd=$('k-grid');for(let i=1;i<=30;i++){let d=document.createElement('div');d.className='k-num';d.textContent=i;d.onclick=()=>{if(sel.includes(i)){sel=sel.filter(x=>x!==i);d.classList.remove('sel');}else if(sel.length<5){sel.push(i);d.classList.add('sel');}};gd.appendChild(d);}
+    $('k-go').onclick=()=>{if(sel.length<3)return msg('Wybierz minimum 3 liczby!');let b=takeBet();if(!b)return;let opp=getOpp();Array.from(gd.children).forEach(x=>x.classList.remove('hit'));let draw=[];while(draw.length<6){let r=1+Math.floor(Math.random()*30);if(!draw.includes(r))draw.push(r);}draw.forEach(n=>gd.children[n-1].classList.add('hit'));let hits=sel.filter(x=>draw.includes(x)).length;const pay={3:[0,0,5,30],4:[0,0,3,15,50],5:[0,0,2.5,10,30,80]};let m=pay[sel.length][hits]||0;finish('Keno HARD',m>0,b,m,opp?` (${hits} trafień vs ${opp.nick})`:` (${hits}/${sel.length})`);};
+  }
+  else if(g==='bj'){
+    st.innerHTML=`<div id="bj-d" style="font-size:1.1rem;margin-bottom:6px">Krupier: ?</div><div id="bj-p" style="font-size:1.2rem;font-weight:800;color:var(--gold2);margin-bottom:10px">Twoje karty: -</div><div style="display:flex;gap:8px"><button class="btn-s" id="bj-start">Rozdaj</button><button class="btn-s" id="bj-hit" disabled>Dobierz</button><button class="btn-s" id="bj-stand" disabled>Pas</button></div>`;
+    let b=0,deck=[],p=[],d=[],act=false,opp=null;
+    const val=h=>{let s=0,a=0;h.forEach(c=>{if(c.v>10)s+=10;else if(c.v===1){s+=11;a++;}else s+=c.v;});while(s>21&&a>0){s-=10;a--;}return s;};
+    const show=(hide=true)=>{$('bj-d').textContent=`${opp?opp.nick:'Krupier'} (${hide?'?':val(d)}): ${hide?d[0].t+' 🂠':d.map(x=>x.t).join(' ')}`;$('bj-p').textContent=`Ty (${val(p)}): ${p.map(x=>x.t).join(' ')}`;};
+    $('bj-start').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;opp=getOpp();deck=[];['♠','♥','♦','♣'].forEach(s=>{for(let v=1;v<=13;v++)deck.push({v,t:(v===1?'A':v===11?'J':v===12?'Q':v===13?'K':v)+s});});deck.sort(()=>Math.random()-.5);p=[deck.pop(),deck.pop()];d=[deck.pop(),deck.pop()];show(true);$('bj-hit').disabled=false;$('bj-stand').disabled=false;if(val(p)===21){act=false;$('bj-hit').disabled=true;$('bj-stand').disabled=true;show(false);finish('Blackjack HARD',true,b,3,' (Blackjack!)');}};
+    $('bj-hit').onclick=()=>{if(!act)return;p.push(deck.pop());show(true);if(val(p)>21){act=false;$('bj-hit').disabled=true;$('bj-stand').disabled=true;show(false);finish('Blackjack HARD',false,b,1,' (Fura)');}};
+    $('bj-stand').onclick=()=>{if(!act)return;act=false;$('bj-hit').disabled=true;$('bj-stand').disabled=true;while(val(d)<18)d.push(deck.pop());show(false);let pv=val(p),dv=val(d);finish('Blackjack HARD',dv>21||pv>dv,b,2.3,` (${pv} vs ${dv})`);};
+  }
+  else if(g==='chess'){
+    st.innerHTML=`<div id="ch-st" style="font-size:.85rem;color:var(--gold2);margin-bottom:6px">Szachy AI HARD: zbij króla przeciwnika (x4)!</div><div class="chess-board" id="ch-b"></div><button class="btn" id="ch-go" style="max-width:220px">♟️ Start Partii (x4)</button>`;
+    let bd=[],sel=null,act=false,b=0,opp=null;
+    const initB=()=>{bd=[['♜','♞','♝','♛','♚','♝','♞','♜'],['♟','♟','♟','♟','♟','♟','♟','♟'],Array(8).fill(''),Array(8).fill(''),Array(8).fill(''),Array(8).fill(''),['♙','♙','♙','♙','♙','♙','♙','♙'],['♖','♘','♗','♕','♔','♗','♘','♖']];};
+    const isW=p=>'♙♖♘♗♕♔'.includes(p)&&p!=='';const isB=p=>'♟♜♞♝♛♚'.includes(p)&&p!=='';
+    const valid=(r1,c1,r2,c2)=>{let p=bd[r1][c1],t=bd[r2][c2];if(r1===r2&&c1===c2)return false;if(isW(p)&&isW(t))return false;if(isB(p)&&isB(t))return false;let dr=r2-r1,dc=c2-c1,ar=Math.abs(dr),ac=Math.abs(dc);if(p==='♙')return(dc===0&&!t&&(dr===-1||(r1===6&&dr===-2&&!bd[5][c1])))||(ar===1&&ac===1&&dr===-1&&isB(t));if(p==='♟')return(dc===0&&!t&&(dr===1||(r1===1&&dr===2&&!bd[2][c1])))||(ar===1&&ac===1&&dr===1&&isW(t));if(p==='♘'||p==='♞')return(ar===2&&ac===1)||(ar===1&&ac===2);if(p==='♔'||p==='♚')return ar<=1&&ac<=1;if(p==='♖'||p==='♜'||p==='♗'||p==='♝'||p==='♕'||p==='♛'){if((p==='♖'||p==='♜')&&dr!==0&&dc!==0)return false;if((p==='♗'||p==='♝')&&ar!==ac)return false;if((p==='♕'||p==='♛')&&dr!==0&&dc!==0&&ar!==ac)return false;let sr=Math.sign(dr),sc=Math.sign(dc),cr=r1+sr,cc=c1+sc;while(cr!==r2||cc!==c2){if(bd[cr][cc])return false;cr+=sr;cc+=sc;}return true;}return false;};
+    const pv=p=>({'♙':1,'♟':1,'♘':3,'♞':3,'♗':3,'♝':3,'♖':5,'♜':5,'♕':9,'♛':9,'♔':99,'♚':99}[p]||0);
+    const drawB=()=>{let el=$('ch-b');el.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){let d=document.createElement('div');d.className='sq '+((r+c)%2?'d':'l')+(sel&&sel[0]===r&&sel[1]===c?' sel':'');d.textContent=bd[r][c];d.onclick=()=>{if(!act)return;if(isW(bd[r][c])){sel=[r,c];drawB();}else if(sel&&valid(sel[0],sel[1],r,c)){let cap=bd[r][c];bd[r][c]=bd[sel[0]][sel[1]];bd[sel[0]][sel[1]]='';if(bd[r][c]==='♙'&&r===0)bd[r][c]='♕';sel=null;drawB();if(cap==='♚'){act=false;return finish('Szachy HARD',true,b,4,opp?` (vs ${opp.nick})`:'');}setTimeout(()=>{let mvs=[];for(let r1=0;r1<8;r1++)for(let c1=0;c1<8;c1++)if(isB(bd[r1][c1]))for(let r2=0;r2<8;r2++)for(let c2=0;c2<8;c2++)if(valid(r1,c1,r2,c2))mvs.push([r1,c1,r2,c2,pv(bd[r2][c2])+(r2>r1?0.2:0)]);if(!mvs.length){act=false;return finish('Szachy HARD',true,b,4);}mvs.sort((a,z)=>z[4]-a[4]);let top=mvs.filter(x=>x[4]>=mvs[0][4]-0.3);let m=top[Math.floor(Math.random()*top.length)];let bcap=bd[m[2]][m[3]];bd[m[2]][m[3]]=bd[m[0]][m[1]];bd[m[0]][m[1]]='';if(bd[m[2]][m[3]]==='♟'&&m[2]===7)bd[m[2]][m[3]]='♛';drawB();if(bcap==='♔'){act=false;finish('Szachy HARD',false,b,1,opp?` (${opp.nick} zbił Króla)`:' (Bot zbił Króla)');}},220);}};el.appendChild(d);}};
+    initB();drawB();$('ch-go').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;sel=null;opp=getOpp();initB();drawB();$('ch-st').textContent=opp?`Online vs ${opp.nick} (Białe zaczynają)`:'Twój ruch (Białe vs AI HARD)!';};
+  }
+  else if(g==='pool'){
+    st.innerHTML=`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><select id="pl-lvl"><option value="1">HARD (9 strzałów, x4)</option><option value="2">EXTREME (6 strzałów, x6)</option></select><button class="btn-s" id="pl-go">Start</button><span id="pl-s" style="font-size:.82rem;color:var(--gold2)">Przeciągnij od białej bili!</span></div><canvas id="pl-c" width="340" height="190"></canvas>`;
+    const cv=$('pl-c'),c=cv.getContext('2d'),pock=[[12,12],[170,10],[328,12],[12,178],[170,180],[328,178]];
+    let balls=[],shots=0,act=false,drag=null,b=0,mult=4,opp=null;
+    const reset=()=>{balls=[{x:85,y:95,vx:0,vy:0,col:'#fff',n:0},{x:220,y:80,vx:0,vy:0,col:'#ef4444',n:1},{x:220,y:110,vx:0,vy:0,col:'#3b82f6',n:2},{x:240,y:65,vx:0,vy:0,col:'#eab308',n:3},{x:240,y:125,vx:0,vy:0,col:'#a855f7',n:4},{x:260,y:95,vx:0,vy:0,col:'#22c55e',n:5},{x:240,y:95,vx:0,vy:0,col:'#111827',n:8}];};
+    const draw=()=>{c.fillStyle='#0b5d3b';c.fillRect(0,0,340,190);c.strokeStyle='#78350f';c.lineWidth=10;c.strokeRect(0,0,340,190);pock.forEach(p=>{c.fillStyle='#000';c.beginPath();c.arc(p[0],p[1],10,0,7);c.fill();});balls.forEach(o=>{c.fillStyle=o.col;c.beginPath();c.arc(o.x,o.y,8,0,7);c.fill();if(o.n===8){c.fillStyle='#fff';c.font='bold 9px sans-serif';c.fillText('8',o.x-3,o.y+3);}});if(drag){c.strokeStyle='#fde047';c.lineWidth=2;c.beginPath();c.moveTo(balls[0].x,balls[0].y);c.lineTo(drag.x,drag.y);c.stroke();}};
+    reset();draw();
+    const pos=e=>{let r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(340/r.width),y:(t.clientY-r.top)*(190/r.height)};};
+    cv.onpointerdown=e=>{if(!act||balls.some(o=>Math.hypot(o.vx,o.vy)>0.15))return;drag=pos(e);};
+    cv.onpointermove=e=>{if(drag){drag=pos(e);draw();}};
+    cv.onpointerup=()=>{if(!drag||!act)return;let dx=balls[0].x-drag.x,dy=balls[0].y-drag.y;drag=null;if(Math.hypot(dx,dy)<5)return draw();let sp=Math.min(14,Math.hypot(dx,dy)*0.17),ang=Math.atan2(dy,dx);balls[0].vx=Math.cos(ang)*sp;balls[0].vy=Math.sin(ang)*sp;shots--;beep(280,.06);};
+    $('pl-go').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;opp=getOpp();let lv=$('pl-lvl').value;shots=lv==='1'?9:6;mult=lv==='1'?4:6;reset();
+      loopId=setInterval(()=>{let mov=false;balls.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vx*=0.985;o.vy*=0.985;if(Math.abs(o.vx)<0.05)o.vx=0;if(Math.abs(o.vy)<0.05)o.vy=0;if(o.vx||o.vy)mov=true;if(o.x<14){o.x=14;o.vx*=-1;}if(o.x>326){o.x=326;o.vx*=-1;}if(o.y<14){o.y=14;o.vy*=-1;}if(o.y>176){o.y=176;o.vy*=-1;}});
+        for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){let a=balls[i],d=balls[j],dx=d.x-a.x,dy=d.y-a.y,dist=Math.hypot(dx,dy);if(dist<16&&dist>0){let nx=dx/dist,ny=dy/dist,ov=16-dist;a.x-=nx*ov/2;a.y-=ny*ov/2;d.x+=nx*ov/2;d.y+=ny*ov/2;let p=(a.vx-d.vx)*nx+(a.vy-d.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;d.vx+=p*nx;d.vy+=p*ny;}}}
+        for(let i=balls.length-1;i>=0;i--){let o=balls[i];if(pock.some(p=>Math.hypot(o.x-p[0],o.y-p[1])<12)){beep(500,.08);if(o.n===0){o.x=85;o.y=95;o.vx=0;o.vy=0;}else if(o.n===8){clearInterval(loopId);act=false;let left=balls.filter(x=>x.n>0&&x.n<8).length;return finish('Bilard HARD',left===0,b,mult,opp?` (vs ${opp.nick})`:'');}else balls.splice(i,1);}}
+        let rem=balls.filter(x=>x.n>0&&x.n<8).length;$('pl-s').textContent=`Strzały: ${shots} | Bile: ${rem}${opp?' | vs '+opp.nick:''}`;draw();
+        if(!mov&&shots<=0&&act){clearInterval(loopId);act=false;finish('Bilard HARD',false,b,1,' (Brak strzałów)');}},20);
+    };
+  }
+  else if(g==='sponge'){
+    st.innerHTML=`<button class="btn-s" id="sp-go" style="margin-bottom:6px">🧽 Start Gąbki HARD (x4)</button><p id="sp-info" style="font-size:.8rem;color:var(--gold2);margin-bottom:4px">Klikaj ultraszybko w gąbkę-chlebek na środku (100% = wygrana)!</p><canvas id="sp-c" width="320" height="220"></canvas>`;
+    const cv=$('sp-c'),c=cv.getContext('2d');let act=false,b=0,prog=[0,0,0,0],names4=[P.nick,'Bot Marek','Bot Kasia','Bot Olek'],avs4=[P.av,'🤖','🦊','🐺'],splash=0;
+    const drawS=()=>{c.fillStyle='#091124';c.fillRect(0,0,320,220);c.fillStyle='#facc15';c.strokeStyle='#b45309';c.lineWidth=4;c.beginPath();c.roundRect(122,76,76,56,16);c.fill();c.stroke();c.fillStyle='#ca8a04';[[140,94],[165,90],[152,112],[180,108]].forEach(p=>{c.beginPath();c.arc(p[0],p[1],4,0,7);c.fill();});
+      [[160,26],[282,110],[160,196],[38,110]].forEach((p,i)=>{c.fillStyle=i===0?'#fde047':'#e2e8f0';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText(`${avs4[i]} ${names4[i]} (${Math.floor(prog[i])}%)`,p[0],p[1]);c.fillStyle='#1e293b';c.fillRect(p[0]-35,p[1]+5,70,7);c.fillStyle=i===0?'#10b981':'#38bdf8';c.fillRect(p[0]-35,p[1]+5,Math.min(70,prog[i]*0.7),7);});
+      if(splash>0){c.fillStyle='rgba(255,255,255,0.92)';for(let i=0;i<16;i++){let ang=i*0.4+splash*0.1,r=splash*6;c.beginPath();c.arc(160+Math.cos(ang)*r,104+Math.sin(ang)*r,6,0,7);c.fill();}}};
+    drawS();
+    cv.onpointerdown=()=>{if(!act)return;prog[0]=Math.min(100,prog[0]+3.1);beep(420+prog[0]*3,.04);drawS();if(prog[0]>=100){act=false;clearInterval(loopId);splash=1;let spT=setInterval(()=>{splash++;drawS();if(splash>14){clearInterval(spT);finish('Gąbka HARD',true,b,4,' (100%!)');}},45);}};
+    $('sp-go').onclick=async()=>{if(act)return;b=takeBet();if(!b)return;act=true;prog=[0,0,0,0];splash=0;names4=[P.nick,'Bot Marek','Bot Kasia','Bot Olek'];avs4=[P.av,'🤖','🦊','🐺'];
+      if($('g-mode').value==='online'){await syncOnline(false);let others=Object.values(onlineCache.users||{}).filter(u=>u.id!==P.id);for(let i=1;i<=3;i++)if(others[i-1]){names4[i]=others[i-1].nick;avs4[i]=others[i-1].av||'😎';}}
+      loopId=setInterval(()=>{if(!act)return;for(let i=1;i<=3;i++)prog[i]=Math.min(100,prog[i]+(1.9+Math.random()*2.5));drawS();let winBot=prog.findIndex((v,idx)=>idx>0&&v>=100);if(winBot>0){act=false;clearInterval(loopId);splash=1;let spT=setInterval(()=>{splash++;drawS();if(splash>14){clearInterval(spT);finish('Gąbka HARD',false,b,1,` (Wygrał ${names4[winBot]})`);}},45);}},130);
+    };
+  }
+  else if(g==='cage'){
+    st.innerHTML=`<p style="font-size:.82rem;color:var(--gold2);margin-bottom:6px">Zbij 12 szybkich czarnych! Dotknięcie białego = przegrana (x3.5)!</p><canvas id="cg-c" width="320" height="210"></canvas><button class="btn" id="cg-go" style="max-width:220px;margin-top:8px">Start Klatki HARD</button>`;
+    const cv=$('cg-c'),c=cv.getContext('2d');let guys=[],act=false,b=0,opp=null;
+    const drawC=()=>{c.fillStyle='#091124';c.fillRect(0,0,320,210);guys.forEach(u=>{c.fillStyle=u.bad?'#111827':'#f8fafc';c.strokeStyle=u.bad?'#ef4444':'#38bdf8';c.lineWidth=2;c.beginPath();c.arc(u.x,u.y,13,0,7);c.fill();c.stroke();c.font='13px sans-serif';c.fillText(u.bad?'🥷':'😇',u.x-7,u.y+5);});};
+    cv.onpointerdown=e=>{if(!act)return;let r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e,x=(t.clientX-r.left)*(320/r.width),y=(t.clientY-r.top)*(210/r.height);for(let i=guys.length-1;i>=0;i--){let u=guys[i];if(Math.hypot(u.x-x,u.y-y)<17){if(!u.bad){act=false;clearInterval(loopId);return finish('Klatka HARD',false,b,1,' (Biały!)');}guys.splice(i,1);beep(600,.04);if(!guys.some(z=>z.bad)){act=false;clearInterval(loopId);return finish('Klatka HARD',true,b,3.5,opp?` (vs ${opp.nick})`:'');}break;}}};
+    $('cg-go').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;opp=getOpp();guys=[];for(let i=0;i<18;i++)guys.push({x:25+Math.random()*270,y:25+Math.random()*160,vx:(Math.random()-.5)*6.2,vy:(Math.random()-.5)*6.2,bad:i<12});loopId=setInterval(()=>{guys.forEach(u=>{u.x+=u.vx;u.y+=u.vy;if(u.x<15||u.x>305)u.vx*=-1;if(u.y<15||u.y>195)u.vy*=-1;});drawC();},22);};
+  }
+  else if(g==='slots'){
+    st.innerHTML=`<div class="slot-row"><div class="reel" id="sl1">🍒</div><div class="reel" id="sl2">🍋</div><div class="reel" id="sl3">7️⃣</div></div><button class="btn" id="sl-go" style="max-width:220px">🎰 Zakręć HARD (x8–x100)</button>`;
+    const syms=['🍒','🍋','🍇','🔔','💎','7️⃣'];
+    $('sl-go').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),r=[0,0,0].map(()=>syms[Math.floor(Math.random()*syms.length)]);$('sl1').textContent=r[0];$('sl2').textContent=r[1];$('sl3').textContent=r[2];let win=r[0]===r[1]&&r[1]===r[2],m=r[0]==='7️⃣'?100:r[0]==='💎'?30:8;finish('Automat HARD',win,b,m,opp?` (vs ${opp.nick})`:'');};
+  }
+  else if(g==='coin'){
+    st.innerHTML=`<div class="coin" id="cn-el">2x SERIA</div><div style="display:flex;gap:8px;margin-bottom:10px"><button class="c-btn sel" data-s="ORZEŁ" style="background:#b45309">2x Orzeł (x3.8)</button><button class="c-btn" data-s="RESZKA" style="background:#374151">2x Reszka (x3.8)</button></div><button class="btn" id="cn-go" style="max-width:220px">Rzuć 2 Razy</button>`;
+    let side='ORZEŁ';st.querySelectorAll('.c-btn').forEach(b=>b.onclick=()=>{st.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');side=b.dataset.s;});
+    $('cn-go').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),r1=Math.random()<.5?'ORZEŁ':'RESZKA',r2=Math.random()<.5?'ORZEŁ':'RESZKA';$('cn-el').textContent=r1+'+'+r2;$('cn-el').style.fontSize='.85rem';finish('Moneta HARD',r1===side&&r2===side,b,3.8,opp?` (vs ${opp.nick})`:'');};
+  }
+  else if(g==='poker'){
+    st.innerHTML=`<p id="pk-hint" style="font-size:.82rem;color:var(--gold2)">HARD: Wygrywa od Dwóch Par (x2.5), Trójka (x4), Strit (x7), Kolor (x9), Full (x15), Kareta (x40), Poker (x80)!</p><div class="p-cards" id="pk-c"></div><button class="btn" id="pk-go" style="max-width:220px">Rozdaj Karty</button>`;
+    let hand=[],held=[0,0,0,0,0],step=0,b=0,opp=null;
+    const drawP=()=>{let box=$('pk-c');box.innerHTML='';hand.forEach((c,i)=>{let d=document.createElement('div');d.className='p-card'+(held[i]?' held':'');d.style.color=(c.s==='♥'||c.s==='♦')?'#dc2626':'#0f172a';d.textContent=c.l+c.s;d.onclick=()=>{if(step===1){held[i]^=1;drawP();}};box.appendChild(d);});};
+    $('pk-go').onclick=()=>{
+      if(step===0){b=takeBet();if(!b)return;step=1;opp=getOpp();held=[0,0,0,0,0];let dk=[];['♠','♥','♦','♣'].forEach(s=>{for(let v=2;v<=14;v++)dk.push({v,s,l:v===11?'J':v===12?'Q':v===13?'K':v===14?'A':''+v});});dk.sort(()=>Math.random()-.5);hand=dk.slice(0,5);window._pkDk=dk.slice(5);drawP();$('pk-go').textContent='Wymień i Sprawdź';$('pk-hint').textContent='Zatrzymaj karty (HOLD) — wymagane minimum Dwie Pary!';}
+      else{for(let i=0;i<5;i++)if(!held[i])hand[i]=window._pkDk.pop();step=0;drawP();$('pk-go').textContent='Nowe Rozdanie';
+        let cnt={},suits={};hand.forEach(c=>{cnt[c.v]=(cnt[c.v]||0)+1;suits[c.s]=(suits[c.s]||0)+1;});let vals=Object.values(cnt).sort((a,z)=>z-a),vs=hand.map(c=>c.v).sort((a,z)=>a-z),str=vs.every((v,i)=>i===0||v===vs[i-1]+1),fl=Object.keys(suits).length===1;
+        let m=0,nm='Za słaby układ';if(str&&fl){m=80;nm='Poker!';}else if(vals[0]===4){m=40;nm='Kareta!';}else if(vals[0]===3&&vals[1]===2){m=15;nm='Full House!';}else if(fl){m=9;nm='Kolor!';}else if(str){m=7;nm='Strit!';}else if(vals[0]===3){m=4;nm='Trójka!';}else if(vals[0]===2&&vals[1]===2){m=2.5;nm='Dwie Pary!';}
+        $('pk-hint').textContent='Wynik: '+nm;finish('Poker HARD',m>0,b,m,opp?` (${nm} vs ${opp.nick})`:` (${nm})`);}
+    };
+  }
+  else if(g==='wheel'){
+    st.innerHTML=`<div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wh-el"></div></div><div style="display:flex;gap:8px;margin-bottom:8px"><button class="c-btn sel" data-c="red" style="background:#ef4444">Czerwony (x2.5)</button><button class="c-btn" data-c="blk" style="background:#111827">Czarny (x2.5)</button></div><button class="btn" id="wh-go" style="max-width:220px">Zakręć (z pułapkami)</button>`;
+    let col='red',deg=0;st.querySelectorAll('.c-btn').forEach(b=>b.onclick=()=>{st.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');col=b.dataset.c;});
+    $('wh-go').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),add=900+Math.floor(Math.random()*360);deg+=add;$('wh-el').style.transform=`rotate(${deg}deg)`;setTimeout(()=>{let norm=(360-(deg%360))%360,sec=Math.floor(norm/30),winCol=sec===0||sec===6?'zero':sec%2===0?'red':'blk';finish('Koło HARD',winCol===col,b,2.5,opp?` (vs ${opp.nick})`:'');},3100);};
+  }
+  else if(g==='planes'){
+    st.innerHTML=`<div id="pl-h" style="font-weight:800;color:var(--gold2);margin-bottom:6px">Zestrzel 22 myśliwce w 10s! (x4)</div><div class="sky" id="pl-sky"></div><button class="btn" id="pl-st" style="max-width:220px;margin-top:8px">✈️ Start Polowania</button>`;
+    $('pl-st').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),hits=0,t=10,sky=$('pl-sky');sky.innerHTML='';$('pl-h').textContent=`Trafienia: 0/22 | Czas: 10s`;
+      let sp=setInterval(()=>{let p=document.createElement('div');p.textContent='✈️';p.style.cssText=`position:absolute;left:-30px;top:${10+Math.random()*170}px;font-size:1.6rem;cursor:pointer;transition:left 1.05s linear`;sky.appendChild(p);requestAnimationFrame(()=>p.style.left='105%');p.onpointerdown=()=>{p.remove();hits++;beep(700,.04);$('pl-h').textContent=`Trafienia: ${hits}/22 | Czas: ${t}s`;if(hits>=22){clearInterval(sp);clearInterval(loopId);sky.innerHTML='';finish('Łowca HARD',true,b,4,opp?` (vs ${opp.nick})`:'');}};setTimeout(()=>p.remove(),1100);},330);
+      loopId=setInterval(()=>{t--;$('pl-h').textContent=`Trafienia: ${hits}/22 | Czas: ${t}s`;if(t<=0){clearInterval(sp);clearInterval(loopId);sky.innerHTML='';finish('Łowca HARD',hits>=22,b,4,opp?` (vs ${opp.nick})`:'');}},1000);
+    };
+  }
+  else if(g==='sniper'){
+    st.innerHTML=`<p style="font-size:.82rem;color:var(--blu);margin-bottom:6px">Szybki myśliwiec z unikami (+1 pkt treningowy)!</p><div class="sky" id="sn-sky"><div id="sn-jet" style="position:absolute;font-size:1.65rem">🛩️</div><div class="ret" id="sn-ret"></div></div>`;
+    let jx=120,jy=100,vx=5.5,vy=4.2,sky=$('sn-sky'),jet=$('sn-jet'),ret=$('sn-ret');
+    loopId=setInterval(()=>{jx+=vx;jy+=vy;if(jx<10||jx>sky.clientWidth-35)vx*=-1;if(jy<10||jy>190)vy*=-1;if(Math.random()<.09){vx=(Math.random()-.5)*13;vy=(Math.random()-.5)*10;}jet.style.left=jx+'px';jet.style.top=jy+'px';},20);
+    sky.onpointerdown=e=>{let r=sky.getBoundingClientRect(),t=e.touches?e.touches[0]:e,x=t.clientX-r.left,y=t.clientY-r.top;ret.style.left=x+'px';ret.style.top=y+'px';if(Math.hypot(x-(jx+14),y-(jy+14))<22){P.trn++;P.xp+=15;beep(800,.06);save();msg('🎯 Trafiony! +1 pkt treningowy');}else beep(140,.08);};
+  }
+  else if(g==='dice'){
+    st.innerHTML=`<div id="dc-v" style="font-size:2.6rem;margin-bottom:10px">🎲 🎲</div><button class="btn" id="dc-go" style="max-width:220px">Rzuć Kośćmi (10+ = x3)</button>`;
+    $('dc-go').onclick=()=>{let b=takeBet();if(!b)return;let opp=getOpp(),a=1+Math.floor(Math.random()*6),c=1+Math.floor(Math.random()*6),oSum=6+Math.floor(Math.random()*6);$('dc-v').textContent=`🎲 ${a}+${c}=${a+c}${opp?' vs '+opp.nick+': '+oSum:''}`;let win=opp?(a+c>oSum):(a+c>=10);finish('Kości HARD',win,b,3,opp?` (${a+c} vs ${oSum})`:` (${a+c})`);};
+  }
+  else if(g==='guess'){
+    st.innerHTML=`<p id="gs-i" style="font-size:.85rem;color:var(--gold2);margin-bottom:8px">Odgadnij liczbę 1–100 w zaledwie 4 próbach (x3.5)!</p><div style="display:flex;gap:6px"><input type="number" id="gs-in" min="1" max="100" style="width:90px;text-align:center"><button class="btn-s" id="gs-try">Sprawdź</button><button class="btn-s" id="gs-go">Nowa Gra</button></div>`;
+    let sec=0,tries=0,act=false,b=0,opp=null;
+    $('gs-go').onclick=()=>{if(act)return;b=takeBet();if(!b)return;act=true;opp=getOpp();sec=1+Math.floor(Math.random()*100);tries=4;$('gs-i').textContent='Wpisz liczbę (pozostały 4 próby)';};
+    $('gs-try').onclick=()=>{if(!act)return;let v=Number($('gs-in').value);if(!v)return;tries--;if(v===sec){act=false;finish('Szyfr HARD',true,b,3.5,opp?` (vs ${opp.nick})`:'');}else if(tries<=0){act=false;finish('Szyfr HARD',false,b,1,` (Było ${sec})`);}else $('gs-i').textContent=`${v<sec?'Za mało ⬆️':'Za dużo ⬇️'} (prób: ${tries})`;};
+  }
+  else if(g==='target'){
+    st.innerHTML=`<div id="tg-i" style="font-weight:800;color:var(--gold2);margin-bottom:8px">Zatrzymaj pasek na środku (min. 92/100 pkt, x3.5)!</div><div style="width:260px;height:28px;background:#1e293b;border:2px solid var(--gold);border-radius:14px;position:relative;overflow:hidden;margin-bottom:10px"><div style="position:absolute;left:45%;width:10%;height:100%;background:#10b98188"></div><div id="tg-bar" style="position:absolute;top:0;width:8px;height:100%;background:#fde047;left:0"></div></div><button class="btn" id="tg-go" style="max-width:220px">Start / Zatrzymaj</button>`;
+    let act=false,x=0,dir=1,b=0,opp=null;
+    $('tg-go').onclick=()=>{if(!act){b=takeBet();if(!b)return;act=true;opp=getOpp();x=0;loopId=setInterval(()=>{x+=dir*8.5;if(x>=252||x<=0)dir*=-1;$('tg-bar').style.left=x+'px';},15);}else{clearInterval(loopId);act=false;let sc=Math.max(0,Math.round(100-Math.abs(126-x)*1.4)),oSc=85+Math.floor(Math.random()*12);$('tg-i').textContent=`Wynik: ${sc}/100${opp?' vs '+opp.nick+': '+oSc:''}`;let win=opp?(sc>=oSc&&sc>=85):(sc>=92);finish('Tarcza HARD',win,b,3.5,` (${sc} pkt)`);}};
+  }
 }
 
-function runPl(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let goal=isEventLive()?15:18,h=0,tl=11;
-  $('stage').innerHTML=`<div>Trafienia: <b id="ph">0</b>/${goal} | Czas: <b id="pt">${tl}</b>s</div><div id="ps" class="sky" style="margin-top:8px"></div>`;
-  let sp=setInterval(()=>{let e=document.createElement('div');e.textContent='✈️';e.style.cssText=`position:absolute;font-size:1.55rem;cursor:pointer;left:${Math.random()*84}%;top:${Math.random()*78}%`;e.onpointerdown=ev=>{if(!ev.isTrusted)return;beep(820);h++;$('ph').textContent=h;e.remove()};$('ps').appendChild(e);setTimeout(()=>e.remove(),620)},390);
-  tmr=setInterval(()=>{tl--;$('pt').textContent=tl;if(tl<=0){clearInterval(sp);clearInterval(tmr);let w=h>=goal;if(h>P.rec.p)P.rec.p=h;end('Podniebny Łowca',w,w?b*3:0,h+'/'+goal);$('stage').innerHTML=`<h3>Wynik: ${h}/${goal} (${w?'Wygrana x3!':'Przegrana'})</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('planes')">Zagraj ponownie</button>`}},1000);
-}
-
-function runSn(){
-  roundBusy=true;let h=0,tl=18;
-  $('stage').innerHTML=`<div>Trafienia: <b id="sh">0</b> | Czas: <b id="st">${tl}</b>s</div><div id="sk" class="sky"><div id="sp" style="position:absolute;font-size:1.6rem;transform:translate(-50%,-50%)">✈️</div><div id="sr" class="ret"></div></div><button id="sf" class="btn" style="max-width:180px;margin-top:10px;background:#ef4444;color:#fff">🔥 OGIEŃ!</button>`;
-  let rx=120,ry=100,px=40,py=50,vx=4.8,vy=3.7,sk=$('sk');
-  sk.onpointermove=sk.onpointerdown=e=>{let rc=sk.getBoundingClientRect();rx=e.clientX-rc.left;ry=e.clientY-rc.top};
-  function lp(){if(Math.random()<0.04){vx=(Math.random()<.5?-1:1)*(4+Math.random()*3);vy=(Math.random()<.5?-1:1)*(3+Math.random()*2.5)}px+=vx;py+=vy;if(px<18||px>sk.clientWidth-18)vx=-vx;if(py<18||py>sk.clientHeight-18)vy=-vy;$('sp').style.left=px+'px';$('sp').style.top=py+'px';$('sr').style.left=rx+'px';$('sr').style.top=ry+'px';raf=requestAnimationFrame(lp)}lp();
-  $('sf').onpointerdown=e=>{if(!e.isTrusted)return;if(Math.hypot(rx-px,ry-py)<26){beep(850);h++;$('sh').textContent=h;msg('💥 Trafiony!');px=25+Math.random()*(sk.clientWidth-50);py=25+Math.random()*(sk.clientHeight-50)}};
-  tmr=setInterval(()=>{tl--;$('st').textContent=tl;if(tl<=0){cancelAnimationFrame(raf);clearInterval(tmr);if(h>P.rec.s)P.rec.s=h;end('Celownik HARD',h>0,h*12,h+' traf.',true);$('stage').innerHTML=`<h3>Koniec! +${h*12} pkt treningowych</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('sniper')">Trenuj ponownie</button>`}},1000);
-}
-
-function runGs(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let s=Math.ceil(Math.random()*100),pr=0,maxPr=isEventLive()?6:5;
-  $('stage').innerHTML=`<p id="gh">Liczba 1–100 (Próba 1/${maxPr})</p><input id="gi" type="number" style="margin:10px;width:110px"><button id="gb" class="btn" style="max-width:160px">Sprawdź</button>`;
-  $('gb').onclick=()=>{let v=Math.floor(+$('gi').value);if(!v||v<1||v>100)return;pr++;if(v===s){end('Szyfr Sejfu',true,b*2,'W '+pr+' próbie');$('stage').innerHTML='<h3>Otwarte! Wygrana x2!</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play(\'guess\')">Zagraj ponownie</button>'}else if(pr>=maxPr){end('Szyfr Sejfu',false,0,'Kod '+s);$('stage').innerHTML=`<h3>Koniec! Kod to ${s}</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('guess')">Zagraj ponownie</button>`}else $('gh').textContent=(v<s?'Za mało!':'Za dużo!')+` (${pr+1}/${maxPr})`};
-}
-
-function runTg(){
-  let b=getBet();if(!b)return;roundBusy=true;activeBet=b;P.pts-=b;save();
-  let a=0,reqPts=isEventLive()?80:85;
-  $('stage').innerHTML=`<div id="tb" style="width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ef4444 16%,#f9e29c 17%,#f9e29c 45%,#121d3b 46%);position:relative;cursor:pointer"><div id="ta" style="width:16px;height:16px;border:3px solid #10b981;border-radius:50%;position:absolute;transform:translate(-50%,-50%)"></div></div>`;
-  function lp(){a+=.115;let rad=84*Math.sin(a*.85);$('ta').style.left=(100+Math.cos(a)*rad)+'px';$('ta').style.top=(100+Math.sin(a)*rad)+'px';raf=requestAnimationFrame(lp)}lp();
-  $('tb').onpointerdown=e=>{if(!e.isTrusted)return;cancelAnimationFrame(raf);let d=Math.hypot(parseFloat($('ta').style.left)-100,parseFloat($('ta').style.top)-100),pts=Math.max(0,Math.round(100-d));let w=pts>=reqPts;end('Mistrz Tarczy',w,w?b*2:0,pts+' pkt');$('stage').innerHTML=`<h3>Wynik: ${pts}/${reqPts} pkt (${w?'Wygrana x2!':'Pudło'})</h3><button class="btn" style="max-width:190px;margin-top:10px" onclick="play('target')">Zagraj ponownie</button>`};
-}
-
-setInterval(updateEventClock,1000);
-setInterval(()=>syncOnline(false),6000);
-applyTheme(P.curTheme);
-updateEventClock();
-syncOnline(true);
+applyTheme(P.theme);updateEventClock();syncOnline(true);
 </script>
 </body>
 </html>
