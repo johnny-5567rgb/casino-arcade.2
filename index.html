@@ -302,7 +302,8 @@ async function chkAdm(){
   }else if(h==='20901d4a9d445c4fc0deaa30'){
     if(Date.now()<P.trCdUntil)return msg('Troll Panel dostępny co 2 dni (blokada 48h aktywna)!');
     P.trEnd=Date.now()+15*60*1000;P.trCdUntil=P.trEnd+48*3600*1000;save();$('adm').style.display='none';openTroll();msg('😈 Mega Troll aktywny na 15 minut!');
-      }else if(h==='05c9f10b6a65d888b173c859'){
+        }else if(h==='8c8b6589ba32e703208502cf'){
+    
     $('adm').style.display='none';recoverOldAccount();
     
   }else if(caseH[h]){
