@@ -201,7 +201,8 @@ canvas{border-radius:12px;border:2px solid var(--gold);touch-action:none;max-wid
     <button class="btn-s" onclick="P.xp+=500;save();msg('+500 XP')">⭐ +500 XP</button>
     <button class="btn-s" onclick="P.trn+=50;save();msg('+50 Tren.')">🎯 +50 Tren.</button>
     <button class="btn-s" onclick="P.themes=Object.keys(THEMES);P.avs=AVATARS.map(a=>a.i);save();msg('Odblokowano motywy!')">🎨 Motywy/Avatary</button>
-    <button class="btn-s" onclick="forceEv=!forceEv;updateEventClock();msg(forceEv?'🔥 Wymuszono Event x3.5!':'Event normalny')">🔥 Przełącz Event x3.5</button>
+    <button class="btn-s" onclick="forceEv=!forceEv;updateEventClock();msg(forceEv?'🔥 Wymuszono Event x3.5!':'Event normalny')">🔥 Przełącz Event x3.5</button><button class="btn-s" style="grid-column:span 2;border-color:#10b981;color:#6ee7b7" onclick="recoverOldAccount()">📥 Przywróć moje stare konto z Rankingu</button>
+    
   </div>
   <hr style="border-color:#ffffff22;margin:8px 0">
   <p style="font-size:.8rem;color:var(--gold2);margin-bottom:5px">🌐 Zarządzaj Graczami Online (w ramach limitu 50k/dzień):</p>
@@ -325,6 +326,20 @@ async function admUser(op){
   if(op==='add'){let left=50000-P.admAdded;if(left<=0)return msg('Wykorzystano dzienny limit 50 000 pkt!');v=Math.min(v,left);P.admAdded+=v;save();}
   await sendTroll(uid,'adm_pts',{op,val:v});msg('Wysłano polecenie Admina!');
 }
+  async function recoverOldAccount(){
+  await syncOnline(false);
+  let oldNick=prompt('Podaj dokładny nick starego konta z Rankingu:');
+  if(!oldNick)return;
+  let found=Object.values(onlineCache.users||{}).find(u=>u.nick.toLowerCase()===oldNick.trim().toLowerCase()&&u.id!==P.id);
+  if(!found)return msg('Nie znaleziono takiego konta w Rankingu!');
+  P.nick=found.nick;P.pts=found.pts;P.xp=(found.lvl||1)*250;if(found.av)P.av=found.av;
+  let r=await fetch(_U).then(x=>x.json());
+  if(r.users&&r.users[found.id])delete r.users[found.id];
+  r.users[P.id]={id:P.id,nick:P.nick,av:P.av,pts:P.pts,lvl:lvl(),ts:Date.now()};
+  await fetch(_U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+  save();syncOnline(false);msg(`🎉 Przywrócono konto ${P.nick} (${P.pts} pkt)!`);
+}
+
 function openCase(id,free=false){
   if(cSpin)return;let c=CASES.find(x=>x.id===id);if(!c)return;
   if(!free){if(P.dayWon<c.req||P.cases[id])return msg('Skrzynia zablokowana lub już odebrana dziś!');P.cases[id]=true;}
