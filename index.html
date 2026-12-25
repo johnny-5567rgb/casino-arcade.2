@@ -354,7 +354,8 @@ function openCase(id,free=false){
   let win=items[28];items.forEach(it=>{let d=document.createElement('div');d.className='cs-item';d.style.color=it.t==='th'?'#f472b6':'#fde68a';d.textContent=it.l;st.appendChild(d)});
   let off=28*104-($('case-arena').clientWidth/2-70)+(Math.random()*40-20);
   requestAnimationFrame(()=>{st.style.transition='transform 3.5s cubic-bezier(.12,.85,.22,1)';st.style.transform=`translateX(-${Math.max(0,off)}px)`});
-  setTimeout(()=>{cSpin=false;if(win.t==='pts')P.pts+=win.v;else if(win.t==='xp')P.xp+=win.v;else if(win.t==='th'){if(!P.themes.includes(win.v))P.themes.push(win.v);applyTheme(win.v);}addHist(c.n,win.l,'Nagroda');fxBurst('🎁',25);$('cs-res').textContent='🎉 Trafiono: '+win.l;$('cs-res').style.color='var(--grn)';save();},3700);
+  setTimeout(()=>{cSpin=false;if(win.t==='pts')P.pts+=win.v;else if(win.t==='xp')P.xp+=win.v;else if(win.t==='th'){if(!P.themes.includes(win.v))P.themes.push(win.v);applyTheme(win.v);}addHist(c.n,win.l,'Nagroda');fxBurst('🎁',25);$('cs-res').textContent='🎉 Trafiono: '+win.l;$('cs-res').style.color='var(--grn)';save();syncOnline(true);},3700);
+  
 }
 function buyCase(id){let c=CASES.find(x=>x.id===id);if(!c||cSpin)return;if(P.pts<c.cost)return msg('Za mało punktów!');P.pts-=c.cost;save();openCase(id,true);}
 function openTroll(){if(Date.now()>P.trEnd)return msg('Sesja Trolla wygasła!');$('troll-m').style.display='flex';loadTrollTargets();}
@@ -430,7 +431,8 @@ function ui(){
 }
 function renderRank(){let arr=Object.values(onlineCache.users||{});if(!arr.find(x=>x.id===P.id))arr.push({id:P.id,nick:P.nick,av:P.av,pts:P.pts,lvl:lvl()});arr.sort((a,b)=>b.pts-a.pts);$('t-rank').innerHTML=arr.slice(0,15).map((u,i)=>`<tr style="${u.id===P.id?'color:var(--gold2);font-weight:800':''}"><td>${i+1}</td><td>${u.av||'😎'} ${u.nick}</td><td>${u.lvl||1}</td><td>${u.pts}</td></tr>`).join('');}
 function getOpp(){if($('g-mode').value!=='online')return null;let list=Object.values(onlineCache.users||{}).filter(u=>u.id!==P.id);if(!list.length)return{nick:'Mistrz Online',av:'👑'};return list[Math.floor(Math.random()*list.length)];}
-function takeBet(){let b=Math.floor(Number($('r-in').value));if(!b||b<1||b>P.pts){msg('Wpisz poprawną stawkę!');return 0;}P.pts-=b;roundBusy=true;save();return b;}
+function takeBet(){if(roundBusy)return 0;let b=Math.floor(Number($('r-in').value));
+                   (Number($('r-in').value));if(!b||b<1||b>P.pts){msg('Wpisz poprawną stawkę!');return 0;}P.pts-=b;roundBusy=true;save();return b;}
 function back(){clearInterval(loopId);roundBusy=false;$('arena').style.display='none';$('lobby').style.display='grid';}
 function play(g){
   clearInterval(loopId);roundBusy=false;$('lobby').style.display='none';$('arena').style.display='block';
